@@ -299,7 +299,7 @@ Milestones are evidence gates, not deadlines. The project should move forward wh
 
 **Research charter established; formal development not yet initialized.**
 
-This repository is currently an empty starting point. No theorem, implementation, benchmark, or mathematical breakthrough is claimed here. The architecture and milestones above describe the intended program. They will be revised as formal results reveal what the theory actually needs.
+The repository currently contains this charter; the formal development has not yet been initialized. No theorem, implementation, benchmark, or mathematical breakthrough is claimed here. The architecture and milestones above describe the intended program. They will be revised as formal results reveal what the theory actually needs.
 
 The first concrete deliverable is a minimal, reproducible Lean project. The first intellectual deliverable is a precise foundational model whose definitions distinguish the object under study from the representations and observations through which it is approached.
 
