@@ -61,6 +61,7 @@ theorem unitObserver_merges_values :
 /-- The underlying identity representation still distinguishes them. -/
 theorem identityBool_retains_distinction :
     identityBool.encode true ≠ identityBool.encode false := by
+  change true ≠ false
   decide
 
 /-- A coherent transformation from the identity codes to the constant code. -/
