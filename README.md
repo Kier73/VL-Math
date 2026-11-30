@@ -302,7 +302,7 @@ The initial kernel distinguishes an underlying carrier, an encoding into represe
 
 The first formal results state that:
 - an encoding is injective exactly when every predicate on the source carrier can be represented by a predicate on its codes;
-- a non-injective encoding necessarily loses at least one source predicate;
+- a non-faithful encoding cannot make all source predicates expressible;
 - equal representation codes always produce equal observer views, while an injective observer preserves all distinctions between codes;
 - an injective, encoding-compatible code transformation carries faithfulness from a source representation to its target.
 

@@ -63,7 +63,7 @@ The forward direction constructs a code predicate by asking whether a code is th
 
 For the reverse direction, assume every source predicate is representable. Apply that assumption to the singleton predicate identifying one chosen object. If two objects have the same code, the represented singleton predicate forces them to be equal.
 
-The companion theorem `nonfaithful_iff_exists_unrepresentable_property` states the contrapositive research interpretation: a non-faithful encoding necessarily loses the ability to express at least one source predicate.
+The companion theorem `nonfaithful_iff_not_every_property_is_representable` states that a non-faithful encoding cannot make all source properties representable. It is kept in negated-universal form so this core result does not introduce classical choice merely to extract an existential witness.
 
 **Scope limitation:** predicates here range over all Lean propositions. This is an extensional, set-level expressibility result. It does not establish that a representing predicate is decidable, computable, efficiently evaluable, definable in a restricted language, or constructible from finite data. Those are separate notions of effective expressibility and remain open for later formalization.
 
@@ -140,7 +140,7 @@ After a local build, inspect theorem dependencies with commands such as:
 
 ~~~lean
 #print axioms VLMath.Representation.faithful_iff_every_property_is_representable
-#print axioms VLMath.Representation.nonfaithful_iff_exists_unrepresentable_property
+#print axioms VLMath.Representation.nonfaithful_iff_not_every_property_is_representable
 #print axioms VLMath.Observer.same_view_iff_same_code
 #print axioms VLMath.RepresentationTransformation.target_faithful_of_injective_map
 ~~~

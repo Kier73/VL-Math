@@ -41,7 +41,7 @@ value is true: its sole code is shared by both source values.
 theorem isTrue_not_representable_by_constant :
     ¬ constantBool.represents isTrue := by
   rintro ⟨Q, hQ⟩
-  have hTrue : Q () := (hQ true).2 rfl
+  have hTrue : Q () := (hQ true).1 rfl
   have hFalse : false = true := (hQ false).2 hTrue
   cases hFalse
 

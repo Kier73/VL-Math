@@ -50,7 +50,7 @@ theorem faithful_iff_every_property_is_representable :
       exact hProperty
   · intro h x y hCode
     obtain ⟨Q, hQ⟩ := h (fun z => z = x)
-    have hxQ : Q (R.encode x) := (hQ x).2 rfl
+    have hxQ : Q (R.encode x) := (hQ x).1 rfl
     have hyQ : Q (R.encode y) := by
       rw [← hCode]
       exact hxQ
@@ -60,20 +60,16 @@ theorem faithful_iff_every_property_is_representable :
 A representation is non-faithful exactly when at least one source property
 cannot be represented by any predicate on its codes.
 -/
-theorem nonfaithful_iff_exists_unrepresentable_property :
+theorem nonfaithful_iff_not_every_property_is_representable :
     ¬ R.faithful ↔
-      ∃ property : S.Carrier → Prop, ¬ R.represents property := by
+      ¬ ∀ property : S.Carrier → Prop, R.represents property := by
   constructor
-  · intro hNotFaithful
-    have hNotAll : ¬ ∀ property : S.Carrier → Prop,
-        R.represents property := by
-      intro hAll
-      exact hNotFaithful
-        (faithful_iff_every_property_is_representable.mp hAll)
-    exact not_forall.mp hNotAll
-  · rintro ⟨property, hNotRepresentable⟩ hFaithful
-    exact hNotRepresentable
-      ((faithful_iff_every_property_is_representable.mp hFaithful) property)
+  · intro hNotFaithful hAll
+    exact hNotFaithful
+      (faithful_iff_every_property_is_representable.mpr hAll)
+  · intro hNotAll hFaithful
+    exact hNotAll
+      (faithful_iff_every_property_is_representable.mp hFaithful)
 
 end Representation
 end VLMath
