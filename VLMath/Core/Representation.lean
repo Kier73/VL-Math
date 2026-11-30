@@ -66,10 +66,10 @@ theorem nonfaithful_iff_not_every_property_is_representable :
   constructor
   · intro hNotFaithful hAll
     exact hNotFaithful
-      (faithful_iff_every_property_is_representable.mpr hAll)
+      ((faithful_iff_every_property_is_representable).mpr hAll)
   · intro hNotAll hFaithful
     exact hNotAll
-      (faithful_iff_every_property_is_representable.mp hFaithful)
+      ((faithful_iff_every_property_is_representable).mp hFaithful)
 
 end Representation
 end VLMath
