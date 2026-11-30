@@ -171,6 +171,7 @@ The architecture should evolve in response to mathematical necessity. The initia
 ~~~text
 VL-Math/
 ├── README.md
+├── CONTRIBUTING.md
 ├── lean-toolchain
 ├── lakefile.lean
 ├── lake-manifest.json
@@ -179,21 +180,17 @@ VL-Math/
 │   ├── Core/
 │   │   ├── Structure.lean
 │   │   ├── Representation.lean
-│   │   ├── Observer.lean
-│   │   ├── Transformation.lean
-│   │   └── Invariant.lean
-│   ├── Foundations/
-│   ├── Theory/
-│   ├── Computation/
+│   │   ├── RepresentationTransformation.lean
+│   │   └── Observer.lean
 │   └── Examples/
+│       └── Finite.lean
 ├── docs/
-│   ├── research-program.md
-│   ├── mathematical-foundations.md
-│   ├── architecture.md
-│   ├── glossary.md
-│   └── decisions/
-├── experiments/
-└── papers/
+│   ├── FOUNDATIONS.md
+│   └── DECISIONS/
+│       └── 0001-carrier-level-core.md
+└── .github/
+    └── workflows/
+        └── lean.yml
 ~~~
 
 ### Intended boundaries
@@ -297,11 +294,21 @@ Milestones are evidence gates, not deadlines. The project should move forward wh
 
 ## 11. Current status
 
-**Research charter established; formal development not yet initialized.**
+**Initial formal environment established; carrier-level representation and observation kernel implemented.**
 
-The repository currently contains this charter; the formal development has not yet been initialized. No theorem, implementation, benchmark, or mathematical breakthrough is claimed here. The architecture and milestones above describe the intended program. They will be revised as formal results reveal what the theory actually needs.
+The repository now contains a Lean 4 project pinned to **Lean 4.36.0** and **Mathlib 4.36.0**, with resolved dependency revisions recorded in `lake-manifest.json`. GitHub Actions builds the Lean library on pushes and pull requests to `main`.
 
-The first concrete deliverable is a minimal, reproducible Lean project. The first intellectual deliverable is a precise foundational model whose definitions distinguish the object under study from the representations and observations through which it is approached.
+The initial kernel distinguishes an underlying carrier, an encoding into representation codes, and an observer map from codes into an observer-specific view. It deliberately does not yet model prediction or inference.
+
+The first formal results state that:
+- an encoding is injective exactly when every predicate on the source carrier can be represented by a predicate on its codes;
+- a non-injective encoding necessarily loses at least one source predicate;
+- equal representation codes always produce equal observer views, while an injective observer preserves all distinctions between codes;
+- an injective, encoding-compatible code transformation carries faithfulness from a source representation to its target.
+
+Finite Boolean examples exercise both representation-level and observer-level information loss. The mathematical interpretation, scope limitations, and proof-audit instructions are documented in [docs/FOUNDATIONS.md](docs/FOUNDATIONS.md).
+
+These are foundational results, not a claim that the larger research questions have been solved. The current model is carrier-level and the property-expressibility theorem is extensional; computability, restricted languages, prediction, and richer mathematical signatures remain open work.
 
 ---
 

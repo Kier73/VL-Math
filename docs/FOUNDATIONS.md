@@ -1,0 +1,155 @@
+# Initial formal foundations
+
+**Status:** Initial core definitions and theorem statements are committed. The first CI build is the verification gate for this revision.
+
+This note explains the mathematical interpretation of the first Lean modules. It is deliberately narrower than the full research program: the present development is about information carried by representations and observations, not yet about prediction, inference, or a complete model of an observer.
+
+## 1. The carrier-level starting point
+
+~~~lean
+structure Structure where
+  Carrier : Type u
+~~~
+
+`VLMath.Structure` is currently a carrier-level domain: a type of objects. It does not yet encode operations, relations, a signature, topology, metric, or any other internal mathematical structure.
+
+This minimal choice gives us a neutral domain on which to study encodings and predicates. It is not intended to replace richer mathematical structures. As the theory develops, structures with operations and relations can be added through explicit signatures or specialized constructions rather than silently assumed here.
+
+## 2. Representation
+
+For a domain `S`, a representation consists of a code type and an encoding function:
+
+~~~lean
+structure Representation (S : Structure.{u}) where
+  Code : Type v
+  encode : S.Carrier → Code
+~~~
+
+The encoding is not required to be injective. This is essential: a lossy encoding is not malformed by definition; it is a mathematical object whose limits can be studied.
+
+### Faithfulness
+
+A representation is faithful exactly when its encoding is injective:
+
+~~~lean
+def faithful : Prop :=
+  Function.Injective R.encode
+~~~
+
+Thus, two source objects have the same code only when they are equal.
+
+### Expressibility of a property
+
+A source property is a predicate `P : S.Carrier → Prop`. It is represented when there is a predicate on codes that agrees with it on every encoded object:
+
+~~~lean
+def represents (property : S.Carrier → Prop) : Prop :=
+  ∃ codeProperty : R.Code → Prop,
+    ∀ x, property x ↔ codeProperty (R.encode x)
+~~~
+
+### First theorem: faithfulness and unrestricted property expressibility
+
+`faithful_iff_every_property_is_representable` proves:
+
+~~~text
+R.encode is injective
+    ↔
+every predicate on the source carrier
+can be represented by a predicate on codes
+~~~
+
+The forward direction constructs a code predicate by asking whether a code is the encoding of some source object satisfying the property. Injectivity ensures that a code cannot ambiguously refer to source objects on which the property differs.
+
+For the reverse direction, assume every source predicate is representable. Apply that assumption to the singleton predicate identifying one chosen object. If two objects have the same code, the represented singleton predicate forces them to be equal.
+
+The companion theorem `nonfaithful_iff_exists_unrepresentable_property` states the contrapositive research interpretation: a non-faithful encoding necessarily loses the ability to express at least one source predicate.
+
+**Scope limitation:** predicates here range over all Lean propositions. This is an extensional, set-level expressibility result. It does not establish that a representing predicate is decidable, computable, efficiently evaluable, definable in a restricted language, or constructible from finite data. Those are separate notions of effective expressibility and remain open for later formalization.
+
+## 3. Observer
+
+An observer is defined relative to a representation. It maps codes to values in an observer-specific view type:
+
+~~~lean
+structure Observer (R : Representation S) where
+  View : Type w
+  observe : R.Code → View
+~~~
+
+The view of an underlying object is the composition of encoding and observation:
+
+~~~text
+S.Carrier --encode--> R.Code --observe--> O.View
+~~~
+
+Two source objects are indistinguishable to an observer when their views are equal.
+
+### Second theorem: information cannot reappear after a collapse
+
+`indistinguishable_of_equal_codes` proves that equal representation codes necessarily yield equal observer views. This follows by congruence of equality under the observer map.
+
+The observer cannot reconstruct a distinction that the representation has already erased.
+
+The theorem `same_view_iff_same_code` sharpens this statement: when the observer map is injective, equality of views is equivalent to equality of codes. If the observer map is not injective, the observer may collapse additional distinctions.
+
+This yields two separate information-loss boundaries:
+
+1. the encoding from source objects to representation codes;
+2. the observation from codes to observer views.
+
+They must not be conflated.
+
+## 4. Transformations between representations
+
+A `RepresentationTransformation` is a code map between two representations of the same source domain, together with a commuting condition stating that the map respects the source encodings.
+
+The theorem `target_faithful_of_injective_map` establishes a sufficient preservation result: if the source representation is faithful and the code transformation is injective, then the target representation is faithful.
+
+This is intentionally stated as a sufficient condition, not an equivalence. We should not claim necessity without a counterexample analysis and a separate theorem.
+
+## 5. Executable finite examples
+
+`VLMath.Examples.Finite` gives the concepts a concrete model over `Bool`:
+
+- the identity representation is faithful;
+- a constant representation maps both Boolean values to the same `Unit` code and is not faithful;
+- the predicate “is true” cannot be represented by that constant code;
+- an observer can collapse two distinct codes even when the underlying representation is faithful.
+
+These are Lean theorems, not numerical experiments. The module is included by the library root so that the ordinary project build checks the examples alongside the definitions.
+
+## 6. What this foundation does not yet model
+
+The current core does **not** define:
+
+- a prediction task, prediction rule, or epistemic error;
+- an inference system or observer beliefs;
+- computational or resource-bounded expressibility;
+- a general signature of operations and relations on structures;
+- topological, metric, geometric, probabilistic, or categorical structure;
+- a universal reconstruction procedure.
+
+In particular, the distinction between a wrong prediction and an inadequate representation is not yet formalized as a theorem. The present code establishes the representation/observation side needed to ask that question precisely.
+
+## 7. Verification and audit
+
+The project pins Lean 4.36.0 and Mathlib 4.36.0. The dependency manifest records exact revisions. CI runs the Lean project build on pushes and pull requests to `main`.
+
+After a local build, inspect theorem dependencies with commands such as:
+
+~~~lean
+#print axioms VLMath.Representation.faithful_iff_every_property_is_representable
+#print axioms VLMath.Representation.nonfaithful_iff_exists_unrepresentable_property
+#print axioms VLMath.Observer.same_view_iff_same_code
+#print axioms VLMath.RepresentationTransformation.target_faithful_of_injective_map
+~~~
+
+Any later use of project-specific axioms must be isolated, justified, and documented. A theorem's Lean proof and its mathematical interpretation must both be reviewed.
+
+## 8. Next formal questions
+
+1. Introduce a distinction between unrestricted predicates and predicates expressible in a specified language or computable by a specified evaluator.
+2. Define observation equivalence and information ordering between observers in a way that composes cleanly.
+3. Formalize predictors and prediction tasks separately from representations, so epistemic error cannot be mistaken for representational insufficiency.
+4. Study when a family of partial representations jointly determines a source object or a chosen class of its properties.
