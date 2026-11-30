@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "vl-math",
+  "name": "vlMath",
   "lakeDir": ".lake",
   "fixedToolchain": true
 }
