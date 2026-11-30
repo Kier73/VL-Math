@@ -20,3 +20,6 @@ jobs:
 
       - name: Install toolchain and build
         uses: leanprover/lean-action@v1
+        with:
+          # The current core imports Lean only; enable this cache when Mathlib modules are imported.
+          use-mathlib-cache: false
