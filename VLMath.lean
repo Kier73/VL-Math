@@ -2,6 +2,7 @@ import VLMath.Core.Structure
 import VLMath.Core.Representation
 import VLMath.Core.RepresentationTransformation
 import VLMath.Core.RepresentationFamily
+import VLMath.Core.RepresentationFamilyDynamics
 import VLMath.Core.Observer
 import VLMath.Examples.Finite
 import VLMath.Core.Prediction
@@ -13,6 +14,7 @@ import VLMath.Examples.Refinement
 import VLMath.Core.ObserverProduct
 import VLMath.Examples.ObserverProduct
 import VLMath.Examples.RepresentationFamily
+import VLMath.Examples.RepresentationFamilyDynamics
 import VLMath.Core.ObserverAlgebra
 import VLMath.Core.ObserverFamily
 import VLMath.Core.RepresentationObserverBridge
