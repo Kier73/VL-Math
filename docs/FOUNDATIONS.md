@@ -411,7 +411,20 @@ lattice instance retain the explicit nonempty-code assumption. The lattice
 is not yet claimed to be distributive or complete. See
 [docs/OBSERVER_QUOTIENT.md](OBSERVER_QUOTIENT.md).
 
-## 14. What this foundation does not yet model
+## 14. Non-distributivity of the general observer lattice
+
+The quotient observer lattice is not distributive in general. The module
+`VLMath.Examples.ObserverLattice` formalizes three two-block observers on
+the identity representation of `Fin 3`. Their pairwise joins and meets form
+an M₃ configuration, and
+`observer_information_lattice_not_distributive` proves a concrete failure
+of the distributive law.
+
+This is a negative result about the unrestricted observer lattice. It does
+not rule out distributive sublattices arising from restricted observer
+families. See [docs/OBSERVER_QUOTIENT.md](OBSERVER_QUOTIENT.md).
+
+## 15. What this foundation does not yet model
 
 The current core does **not** yet define:
 
@@ -419,7 +432,7 @@ The current core does **not** yet define:
   learnability from finite samples;
 - probabilistic prediction, uncertainty, calibration, stochastic validity,
   or partial/ambiguous targets;
-- common coarsenings and a complete lattice of observer configurations;
+- complete lattices of observer configurations;
 - products across heterogeneous representations or asynchronous observers;
 - topological, metric, geometric, probabilistic, or categorical structure;
 - a universal reconstruction or adaptive observer-refinement procedure
@@ -427,7 +440,7 @@ The current core does **not** yet define:
 
 The deterministic task-relative results are foundations, not a complete
 account of intelligence, inference, or safety.
-## 15. Verification and audit
+## 16. Verification and audit
 
 The project pins Lean 4.36.0 and Mathlib 4.36.0. The dependency manifest records exact revisions. CI runs the Lean project build on pushes and pull requests to `main`.
 
@@ -442,9 +455,9 @@ After a local build, inspect theorem dependencies with commands such as:
 
 Any later use of project-specific axioms must be isolated, justified, and documented. A theorem's Lean proof and its mathematical interpretation must both be reviewed.
 
-## 16. Next formal questions
+## 17. Next formal questions
 
 1. Introduce a distinction between unrestricted predicates and predicates expressible in a specified language or computable by a specified evaluator.
 2. Define observation equivalence and information ordering between observers in a way that composes cleanly.
 3. Extend refinement monotonicity to restricted and stochastic policy classes, including resource budgets.
-4. Extend meets to indexed observer families and determine when the observer lattice is distributive or complete.
+4. Characterize distributive sublattices of observer families and extend meets to indexed observer families.

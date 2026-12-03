@@ -1,4 +1,5 @@
 import Mathlib.Order.Defs.Lattice
+import Mathlib.Data.Quot
 import VLMath.Core.ObserverCoarsening
 
 universe u v w
@@ -313,6 +314,23 @@ noncomputable instance [Nonempty R.Code] : Lattice (Class.{u, v, w} R) :=
       intro D O₁ O₂ h₁ h₂
       exact (commonCoarsening_is_meet O₁ O₂).2.2 D h₁ h₂
   }
+
+/-- A product observer computes the join of two canonical observer classes. -/
+@[simp] theorem ofObserver_sup (O₁ O₂ : Observer.{u, max v w, v} R) :
+    ofObserver O₁ ⊔ ofObserver O₂ =
+      ofObserver (Observer.product O₁ O₂) := by
+  change sup (ofObserver O₁) (ofObserver O₂) =
+    ofObserver (Observer.product O₁ O₂)
+  simp [sup, ofObserver]
+
+/-- A lifted common coarsening computes the meet of two canonical observer classes. -/
+@[simp] theorem ofObserver_inf
+    (O₁ O₂ : Observer.{u, max v w, v} R) [Nonempty R.Code] :
+    ofObserver O₁ ⊓ ofObserver O₂ =
+      ofObserver (commonCoarseningLifted O₁ O₂) := by
+  change inf (ofObserver O₁) (ofObserver O₂) =
+    ofObserver (commonCoarseningLifted O₁ O₂)
+  simp [inf, ofObserver]
 
 end Class
 end Observer
