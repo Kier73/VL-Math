@@ -84,7 +84,7 @@ common-coarsening observer is equivalent to the constant observer.
 theorem lifted_common_coarsening_equivalent_to_constant
     (O₁ O₂ : Observer threePointIdentity)
     (hConnected : ∀ code,
-      Observer.CommonCoarsening.GeneratedRelation O₁ O₂ code 0) :
+      Observer.CommonCoarsening.GeneratedRelation O₁ O₂ code (0 : Fin 3)) :
     Observer.equivalent
       (Observer.Class.commonCoarseningLifted O₁ O₂)
       threePointConstantObserver := by
