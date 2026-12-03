@@ -80,10 +80,40 @@ the Boolean examples exercise the standard `sup_le` and `le_inf` laws.
 - The equivalence and order are relative to one fixed representation.
   Heterogeneous representations require explicit cross-representation maps.
 
-## 6. Next frontier
+## 6. A concrete non-distributive sublattice
+
+The finite example `VLMath.Examples.ObserverLattice` uses the identity
+representation of `Fin 3`. It defines three Boolean-valued observers:
+
+- A merges states 0 and 1, separating 2;
+- B merges states 0 and 2, separating 1;
+- C merges states 1 and 2, separating 0.
+
+Each pair of these kernels connects all three states, so the pairwise
+greatest common coarsening is equivalent to the constant observer. The B/C
+product, conversely, distinguishes all three states and is equivalent to
+the identity observer.
+
+The theorem `observer_information_lattice_not_distributive` proves the
+specific failure
+
+```text
+A ⊓ (B ⊔ C) ≠ (A ⊓ B) ⊔ (A ⊓ C).
+```
+
+The left side is A, while the right side is the constant observer. A itself
+is not equivalent to the constant observer because it distinguishes 0
+from 2.
+
+This is a finite M₃ configuration inside the observer information lattice.
+It shows that the lattice is not distributive in general. It does **not**
+show that every restricted subfamily of observers is non-distributive, nor
+does it characterize which observer families induce distributive
+sublattices.
+
+## 7. Next frontier
 
 1. Extend the meet construction to indexed observer families.
-2. Determine whether the information lattice is distributive and characterize
-   the observer conditions under which distributivity holds.
+2. Characterize the observer families that induce distributive sublattices.
 3. Add resource/cost labels to refinement arrows and study Pareto frontiers
    in the information lattice.
