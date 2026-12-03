@@ -1,5 +1,6 @@
 import VLMath.Core.ObserverQuotient
 import Mathlib.Tactic.FinCases
+import Mathlib.Data.Fintype.Basic
 
 namespace VLMath.Examples
 
@@ -15,28 +16,28 @@ def threePointIdentity : Representation threePointDomain where
   encode := id
 
 local instance : Nonempty threePointIdentity.Code := ⟨(0 : Fin 3)⟩
-local instance : Fintype threePointIdentity.Code := inferInstance
+local instance : Fintype threePointIdentity.Code := Fin.fintype 3
 
 /--
 A merges 0 and 1 while separating 2. Its kernel is the edge 0—1.
 -/
 def observerA : Observer threePointIdentity where
   View := Bool
-  observe := fun code => decide (code = (2 : Fin 3))
+  observe := fun code => code.val == 2
 
 /--
 B merges 0 and 2 while separating 1. Its kernel is the edge 0—2.
 -/
 def observerB : Observer threePointIdentity where
   View := Bool
-  observe := fun code => decide (code = (1 : Fin 3))
+  observe := fun code => code.val == 1
 
 /--
 C merges 1 and 2 while separating 0. Its kernel is the edge 1—2.
 -/
 def observerC : Observer threePointIdentity where
   View := Bool
-  observe := fun code => decide (code = (0 : Fin 3))
+  observe := fun code => code.val == 0
 
 /-- The top observer: it distinguishes all three codes. -/
 def threePointIdentityObserver : Observer threePointIdentity where
@@ -191,8 +192,11 @@ theorem observerA_not_equivalent_to_constant :
   have hTwo := refinement.preserves (2 : Fin 3)
   change observerA.observe (0 : Fin 3) = refinement.mapView () at hZero
   change observerA.observe (2 : Fin 3) = refinement.mapView () at hTwo
-  have hFalseTrue : (false : Bool) = true := hZero.trans hTwo.symm
-  cases hFalseTrue
+  have hZero' : (false : Bool) = refinement.mapView () := by
+    simpa [observerA] using hZero
+  have hTwo' : (true : Bool) = refinement.mapView () := by
+    simpa [observerA] using hTwo
+  exact Bool.noConfusion (hZero'.trans hTwo'.symm)
 
 /-- The A and constant observer classes are distinct. -/
 theorem observerA_class_ne_constant :

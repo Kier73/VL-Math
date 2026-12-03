@@ -339,6 +339,12 @@ Milestones are evidence gates, not deadlines. The project should move forward wh
 
 The repository is pinned to Lean 4.36.0 and Mathlib 4.36.0. GitHub Actions builds the formal library on pushes and pull requests to main.
 
+**Research contribution — future-observer completion (draft PR #19).** The new module `VLMath.Core.FutureObserver` closes a representation family under every finite future action word. It proves the future kernel is the greatest relation contained in the present observer kernel that is preserved by every declared action; each action therefore induces a quotient transition, and every future observation factors through the quotient. The original single-step transition is a special case. A worked counterexample reuses the existing two-bit system: the static observer merges states whose hidden coordinate later becomes visible, while the future quotient correctly separates them and admits the induced transition. This connects generic VL-Math quotient theory to VLD's multi-observer law acquisition, Navigable-Compute NCR-006/007, and VL-Buildout's Moore, affine and weighted-residual constructions. The module, example and docs are on a draft branch pending the pinned Lean CI build and review; see [Future-observer dynamics](docs/FUTURE_OBSERVER_DYNAMICS.md). The theorem is conditional on declared transitions and observers; it is not a law-inference result.
+
+**Research programme — dynamic local-to-global observation.** VLD and VL-Buildout already contain exact cellular-sheaf/cohomology implementations, while the new future quotient supplies the temporal counterpart. [Dynamic local-to-globality](docs/DYNAMIC_LOCAL_GLOBALITY.md) proposes the chain-map condition under which observer compatibility complexes evolve, their (H^1) obstruction classes acquire dynamics, and the all-future quotient can be formed on the globally consistent state space. This is an agenda, not yet a Lean-verified theorem.
+
+The broader [VL-Utility mathematical landscape](docs/ECOSYSTEM_MATHEMATICS_MAP.md) maps the mathematics and implementations across all 14 repositories, distinguishes abstract theorem targets from finite algorithmic realizations and evidence-bearing runtimes, and records the next formalization priorities.
+
 The core distinguishes source carriers, encodings, observer views, and task semantics. Its theorem families now establish:
 - faithfulness exactly characterizes unrestricted predicate expressibility over representation codes;
 - equal representation codes induce equal observer views;
