@@ -1,6 +1,6 @@
 # VL-Utility mathematical landscape
 
-**Status:** first-pass ecosystem survey for the VL-Math formalization programme, 3 December 2026. This covers all 14 repositories at the repository/README level and examines targeted mathematical documents and source modules across the ecosystem. It is a research map, not a claim that every line in the very large E-CPU or The-Virtual-Layer codebases has been audited.
+**Status:** evolving ecosystem survey for the VL-Math formalization programme, updated 4 December 2026. This covers all 14 repositories at the repository/README level and examines targeted mathematical documents and source modules across the ecosystem. It is a research map, not a claim that every line in the very large E-CPU or The-Virtual-Layer codebases has been audited.
 
 ## 1. The central mathematical spine
 
@@ -80,10 +80,8 @@ PR #22 adds the finite GF(2) certificate boundary in `VLMath.Core.BinaryAffineCe
 
 Two further formal extensions are now merged on `main`:
 
-- **Non-autonomous future-observer completion** ([PR #38](https://github.com/VL-utility/VL-Math/pull/38), merge `cae14d15`): `VLMath.Core.TimeVaryingFutureObserver` composes future completion with `RepresentationFamilyEvolution`. For schedule (t_{n+1}=\tau(t_n)) and source trajectory (x_{n+1}=S_{t_n}(x_n)), it defines
-  [
-  x\sim_t^+y \iff \forall n,i,\quad R_{t_n,i}(x_n)=R_{t_n,i}(y_n).
-  ]
+- **Non-autonomous future-observer completion** ([PR #38](https://github.com/VL-utility/VL-Math/pull/38), merge `cae14d15`): `VLMath.Core.TimeVaryingFutureObserver` composes future completion with `RepresentationFamilyEvolution`. For schedule `t[n+1] = next(t[n])` and source trajectory `x[n+1] = step(t[n], x[n])`, it defines the evolving future kernel
+  `x ~⁺ₜ y iff for every finite horizon n and observer i, R[t[n],i](x[n]) = R[t[n],i](y[n])`.
   It proves exact characterization, refinement of the present kernel, transition compatibility across changing observer frames, a quotient transition between adjacent future quotients, and maximality among all time-indexed stable relations contained in the present kernels. The assumptions are a fixed carrier and observer index/code types with deterministic total scheduled transitions.
 - **Nested affine observer row spaces** ([PR #32](https://github.com/VL-utility/VL-Math/pull/32), merge `729f1b7f`): `VLMath.Core.AffineObserverSubspace` treats arbitrary pullback-invariant covector subspaces as feature spaces. It proves exact affine source-step intertwining, surjectivity of feature-code restriction along row-space inclusions, injectivity iff the row spaces coincide, kernel monotonicity, and commutation of restriction with the induced affine action.
 
