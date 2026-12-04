@@ -84,6 +84,7 @@ Two further formal extensions are now merged on `main`:
   `x ~⁺ₜ y iff for every finite horizon n and observer i, R[t[n],i](x[n]) = R[t[n],i](y[n])`.
   It proves exact characterization, refinement of the present kernel, transition compatibility across changing observer frames, a quotient transition between adjacent future quotients, and maximality among all time-indexed stable relations contained in the present kernels. The assumptions are a fixed carrier and observer index/code types with deterministic total scheduled transitions.
 - **Nested affine observer row spaces** ([PR #32](https://github.com/VL-utility/VL-Math/pull/32), merge `729f1b7f`): `VLMath.Core.AffineObserverSubspace` treats arbitrary pullback-invariant covector subspaces as feature spaces. It proves exact affine source-step intertwining, surjectivity of feature-code restriction along row-space inclusions, injectivity iff the row spaces coincide, kernel monotonicity, and commutation of restriction with the induced affine action.
+- **Finite-field affine certificates** ([PR #39](https://github.com/VL-utility/VL-Math/pull/39), merge \`10bd524a\`): \`VLMath.Core.FiniteAffineCertificate\` generalizes the checked affine quotient packet from GF(2) to any declared finite field. A packet carries an exact future-observable basis, right-inverse independence witness, induced affine operators and offsets, observer decoders, and finite-future generation witnesses. Lean proves exact row-space span, rank minimality, equivalence between coordinate equality and all-finite-future observer equality, and exact quotient transition. An F₃ shear example exercises a non-binary scalar. This verifies the declared finite-field system; it does not authenticate an empirical source or establish physical law identity.
 
 These results connect the abstract relational quotient to changing observation frames and to the algebraic affine realization layer without conflating the three constructions.
 
@@ -97,13 +98,13 @@ The next frontier is to generalize the checked certificate and canonical produce
 
 ## 5. Priority order for the next formal developments
 
-1. Generalize proof-carrying finite-field certificates toward the VL-Buildout F_p construction; measure witness growth, packet size, checker complexity and graceful refusal under declared budgets.
-2. Dynamic local-to-globality: formalize two-term cochain complexes and chain maps; prove induced maps on global sections and the H1 obstruction quotient.
-3. Finite-horizon convergence: formalize partition refinement, strict refinement bounds, and exact Moore stabilization for finite state carriers.
-4. Weighted realization bridge: prove what can and cannot be recovered from Hankel rank compared with deterministic future classes.
-5. Layered contraction: formalize congruence gain, selector-state eventual periodicity, and safe jump-ahead bounds for the restricted VL-K instruction family.
-6. Active observer acquisition: formalize minimax selection over finite feasible Ground sets and keep probability-based information gain as a separate model-dependent theory.
-7. Evidence boundary: formalize certificates tying declared operators to source-pinned observations, while keeping empirical validation, identity, authorization, and semantic correctness as distinct contracts.
+1. **Non-autonomous affine observability:** specialize time-varying future-observer completion to affine transitions \(S_t(x)=A_tx+b_t\). Define the time-indexed future row space \(W_t^+\), prove the pullback recursion \(W_t^+=\operatorname{span}(H_t\cup A_t^*W_{\tau(t)}^+)\), and construct the induced affine transition between dual feature codes at adjacent times.
+2. **Dynamic local-to-globality:** formalize two-term cochain complexes and chain maps; prove induced maps on global sections and the H1 obstruction quotient.
+3. **Finite-horizon convergence:** formalize partition refinement, strict refinement bounds, and exact Moore stabilization for finite state carriers.
+4. **Weighted realization bridge:** prove what can and cannot be recovered from Hankel rank compared with deterministic future classes.
+5. **Layered contraction:** formalize congruence gain, selector-state eventual periodicity, and safe jump-ahead bounds for the restricted VL-K instruction family.
+6. **Active observer acquisition:** formalize minimax selection over finite feasible Ground sets and keep probability-based information gain as a separate model-dependent theory.
+7. **Evidence boundary:** formalize certificates tying declared operators to source-pinned observations, while keeping empirical validation, identity, authorization, and semantic correctness as distinct contracts.
 
 ## 6. Evidence and limitations
 
