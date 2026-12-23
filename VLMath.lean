@@ -55,3 +55,4 @@ import VLMath.Examples.OperationalLogic
 import VLMath.Core.OperationalLTS
 import VLMath.Examples.OperationalLTS
 import VLMath.Core.CrossWaveCompanion
+import VLMath.Core.FactoredKoopman
