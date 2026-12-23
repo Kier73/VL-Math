@@ -57,3 +57,4 @@ import VLMath.Examples.OperationalLTS
 import VLMath.Core.CrossWaveCompanion
 import VLMath.Core.FactoredKoopman
 import VLMath.Core.ObstructionCoveringExtension
+import VLMath.Core.IntentionReframingSoundness
