@@ -1,0 +1,307 @@
+# Frontier mathematics synthesis programme
+
+**Status:** active research programme; initial cross-source synthesis recorded 2026-12-25.
+
+## Purpose
+
+Use the Virtual Layer as a mathematical environment for extracting, recombining,
+re-expressing, and extending ideas from frontier mathematical research. The
+programme is not a paper-import pipeline. It is a disciplined process for
+turning source results into structural questions, new definitions, conjectures,
+counterexamples, executable experiments, and kernel-checked theorems.
+
+The central research question is:
+
+> Can changing the representation, observer, or computational coordinates of
+> a mathematical problem expose useful structure that is difficult to see in
+> its original formulation?
+
+A source theorem is never upgraded in status merely by being translated into
+VL-MATH. Each result retains its original attribution, assumptions, scope,
+formalization status, and known deviations.
+
+## Source reservoirs and provenance
+
+### OpenAI mathematical manuscript collection
+
+- Local fork: https://github.com/Kier73/math
+- Upstream: https://github.com/openai/math
+- Inspected upstream/fork head: 25d68c071b4859f800ddbe07a3d51f37830104d2
+- Latest inspected research addition: December 19, 2026, family 386.
+- Catalogue at inspected revision: 756 manuscripts in 381 families.
+- Repository README describes the manuscripts as raw research data at varying
+  verification stages; approximately 42% of top-line results are formalized.
+
+The December 19 family concerns the Birch–Swinnerton-Dyer rank conjecture for
+elliptic curves over Q, finiteness of Tate–Shafarevich groups, an elliptic
+Riemann-hypothesis statement, and the Tate conjecture for divisors in positive
+characteristic. The associated formalization note is
+[lean/docs/386.md](https://github.com/Kier73/math/blob/main/lean/docs/386.md).
+
+Important scope distinctions from that note:
+
+- The rank equality for elliptic curves over Q is formalized.
+- The higher-symmetric-power extension of the elliptic Riemann hypothesis is
+  outside the stated Lean scope.
+- The function-field BSD formalization is stated for its documented setting.
+- The Tate-divisor formalization covers smooth projective schemes of dimension
+  at most two over finite fields, not the full arbitrary-dimensional statement
+  in the accompanying manuscript.
+
+The comparator Challenge files intentionally contain placeholders; the
+corresponding Solution developments and comparator configuration are the
+objects to inspect when assessing formal proof coverage. Manuscript claims,
+formal statements, and comparator-verified proofs must be tracked separately.
+
+Primary references:
+- https://github.com/openai/math/commit/da599f2cecbc41da346df8a6f7af76ef37f27771
+- https://github.com/Kier73/math/blob/main/lean/OAI/NumberTheory/BSD/WeakBSD.lean
+- https://github.com/Kier73/math/blob/main/lean/docs/386.md
+
+### Anthropic formal-math collection
+
+- Local fork: https://github.com/Kier73/formal-math
+- Upstream: https://github.com/anthropics/formal-math
+- Inspected fork/upstream head: 6bb031d7ecd6f25331359cd20e5d4333f389da9b
+- Fork and upstream were identical at inspection.
+
+Two especially relevant areas:
+
+1. The invariant-subspace result on l²: a bounded operator is constructed
+   with no non-trivial closed invariant subspaces. The Lean development
+   separates the statement, construction, limit argument, and final theorem.
+   Its DEVIATIONS.md records where the formal proof route differs from the
+   paper. This is a rich source for studying invariant subspaces, operator
+   dynamics, and the difference between an invariant object and an observer's
+   restricted view.
+2. Four lattice papers, with 132 main statements and 190 further statements
+   checked by the comparator. The repository documents weaker or omitted
+   statements and distinguishes the challenge statements from their solutions.
+
+Primary references:
+- https://github.com/anthropics/formal-math/commit/9d13dac5bac6f5906b044da4b0d7fb114271117b
+- https://github.com/Kier73/formal-math/tree/main/isp-hilbert-spaces
+- https://github.com/Kier73/formal-math/tree/main/lattices
+
+### Google DeepMind Formal Papers
+
+- Local fork: https://github.com/Kier73/formal-papers
+- Upstream: https://github.com/google-deepmind/formal-papers
+- Inspected local fork head: 6fbdced1be1cb1154052f19f5ca64052e32dc819
+- Upstream comparison at inspection: 54 commits ahead, zero commits behind.
+
+The upstream additions from December 20–24 include results and proof
+developments in probabilistic combinatorics, additive combinatorics, analytic
+number theory, Ramsey theory, dynamical systems, game semantics, and Lean
+proof engineering. Examples include:
+- Positive-density coloring sumsets by refinement.
+- Asymptotic Steiner triple existence without a large intermediate theorem.
+- A fixed-prime eventual Korobov bound by folding.
+- Strong bisimulation game fixed-point characterization derived through
+  complement determinacy.
+- Removal of unnecessary axioms and duplicated proof dependencies.
+
+The local fork has not yet received these 54 commits. Do not treat it as a
+current mirror of upstream. Selective mathematical extraction is independent
+of the separate task of updating the fork and migrating its Lean toolchain.
+
+Primary references:
+- https://github.com/google-deepmind/formal-papers/compare/main...google-deepmind:main
+- https://github.com/google-deepmind/formal-papers/commit/6871b7e393f549f692ab6213a82c26224b7cd876
+- https://github.com/google-deepmind/formal-papers/commit/b56612b24d2b854722a4a5e19dff015e638221a0
+- https://github.com/google-deepmind/formal-papers/commit/bbd1c3399bbe92fab9f7b7da9e0548a7ed79d273
+
+## First synthesis: game semantics, bisimulation, and future observers
+
+### Source structure
+
+DeepMind's PaperLib/Logic/Bisimulation/StrongGame.lean relates
+Spoiler/Duplicator winning regions to apartness and strong bisimilarity. Its
+December 24 proof refactor derives a Duplicator greatest-fixed-point
+characterization using complement determinacy and the existing
+Spoiler/apartness correspondence.
+
+### VL-MATH structure
+
+VL-MATH already defines an evidence-carrying OperationalLTS with:
+- Four-valued evidence guards.
+- Distinct refusal reasons (refutation, neither, conflict).
+- Fail-closed execution.
+- Finite action-word execution.
+- Future-observational equivalence.
+
+It also has observer refinement, observer quotient, and future-observer
+foundations.
+
+### New formal bridge
+
+VLMath/Core/OperationalBisimulation.lean defines an
+outcome-sensitive bisimulation for the evidence-carrying LTS. Related states
+must have equal current observations; accepted steps must lead to related
+successors; refused steps must have exactly matching refusal reasons.
+
+The initial theorem proves:
+
+> Outcome-sensitive operational bisimulation implies equality of every
+> finite-horizon future observation.
+
+This is deliberately a one-way soundness result. It does not assert that
+future-observational equivalence implies outcome-sensitive bisimulation.
+The fail-closed projection can hide refusal distinctions, so the stronger
+relation preserves them explicitly.
+
+This is a first translation of a DeepMind proof idea into the Virtual Layer's
+operational semantics, not a claim that the source theorem has been imported
+or that the full game/fixed-point theory has been reproduced.
+
+### Follow-on questions
+
+1. Characterize the greatest outcome-sensitive bisimulation as a greatest
+   fixed point of a monotone operator.
+2. Relate its complement to an evidence-carrying notion of apartness.
+3. Establish finite-depth approximants and conditions under which finite
+   branching or finite state spaces yield bounded witnesses.
+4. Compare the resulting quotient with VL-MATH's observer information
+   quotient. Determine when operational bisimulation classes refine or
+   coincide with future-observer classes.
+5. Add explicit counterexamples showing why forgetting refusal reasons is
+   unsound for evidence-sensitive equivalence.
+
+## Further cross-source research hypotheses
+
+These are research prompts, not established theorems.
+
+### Invariant subspaces and observer subspaces
+
+The Anthropic l² construction provides a substantial operator-theoretic
+example in which non-trivial closed invariant subspaces do not exist.
+VL-MATH has affine observer subspaces and observer quotients.
+
+Investigate the distinction between:
+- An operator-invariant subspace of the underlying state space.
+- A subspace induced by an observer's accessible distinctions.
+- A quotient that preserves the action of an operator.
+- A representation that is sufficient for a task without being invariant.
+
+The target is a precise criterion for when an observer quotient descends
+through a linear or bounded operator, and when a changing observer requires
+a transported or time-varying representation.
+
+### Arithmetic local-to-global structure and observer families
+
+The OpenAI BSD/Tate material repeatedly relates local factors, global
+objects, cohomological realizations, cycle maps, and obstructions.
+
+Investigate whether the Virtual Layer's observer-family and sheaf machinery
+can provide a useful language for:
+- Local mathematical observations and compatibility maps.
+- Reconstruction of global objects from compatible local data.
+- Obstruction classes measuring failure of global realization.
+- Distinguishing a failure of local evidence from a genuine global
+  representational obstruction.
+
+Any such translation must preserve the precise arithmetic hypotheses and
+cannot replace the original number-theoretic proof.
+
+### Symmetry breaking, quotient representations, and refinement
+
+DeepMind's Ramsey, sumset, coloring, and refinement developments can be
+compared with VL-MATH's observer quotient and the Virtual Layer's symmetry
+breaking work.
+
+Investigate when quotienting by a symmetry group preserves satisfiability,
+when a canonical representative can be chosen, and when refinement exposes
+structure that is invisible in the original coloring or encoding.
+
+## Research protocol
+
+Every candidate follows this sequence:
+
+1. Source audit: identify exact paper, revision, theorem, assumptions,
+   proof artifacts, attribution, and formalization status.
+2. Structural extraction: identify objects, morphisms, invariants, observers,
+   obstructions, fixed points, and proof dependencies.
+3. Representation alternatives: construct at least one faithful
+   translation and, where possible, a distinct alternative formulation.
+4. Composition search: identify shared structures across papers and
+   formulate the exact compatibility conditions required to combine them.
+5. Counterexample search: test boundary cases and deliberately attempt to
+   break the proposed generalization.
+6. Formalization: implement definitions and prove the strongest justified
+   lemmas in Lean.
+7. Independent verification: build with pinned dependencies, inspect
+   theorem axioms, and distinguish the formal statement from its intended
+   mathematical interpretation.
+8. Research logging: preserve rejected conjectures, proof deviations,
+   source hashes, experiment outputs, and remaining questions.
+
+### Result status vocabulary
+
+- Source result: claim made by the cited paper or repository.
+- Source formalization: theorem actually represented in the source Lean
+  development.
+- VL translation: a faithful re-expression, not yet a new result.
+- Conjecture: a precise unproved claim.
+- Experimental evidence: finite computation, examples, or simulation.
+- Verified lemma/theorem: kernel-checked in this repository.
+- New mathematical result: a result whose novelty and relation to prior
+  work have been reviewed; Lean verification alone does not establish
+  novelty.
+
+## Immediate next steps
+
+- Compile and refine the operational-bisimulation bridge.
+- Develop the greatest-fixed-point operator and finite-depth approximants.
+- Inspect the Anthropic invariant-subspace proof deviations and connect its
+  operator construction to observer-subspace theory.
+- Select one arithmetic local-to-global question from the OpenAI BSD/Tate
+  family for a careful structural audit.
+- Produce a controlled update plan for the 54-commit DeepMind fork gap,
+  keeping the Lean 4.37 migration separate from VL-MATH's Lean 4.36 work.
+
+
+## Second synthesis: finite-horizon observer approximants
+
+The existing FutureObserver development already constructs the complete
+action-future family, indexed by every finite action word and every original
+observer coordinate. It also proves that this full future kernel is the
+greatest action-stable subrelation of the present observation kernel.
+
+The new module `VLMath/Core/FiniteHorizonObserver.lean` adds the missing
+finite-depth presentation:
+
+- A bounded action-future family retains observations after all action words
+  of length at most a chosen natural-number horizon.
+- Its indistinguishability relation is characterized exactly by agreement
+  over those bounded words.
+- Increasing the horizon can only refine indistinguishability.
+- The complete action-future relation is exactly the intersection of all
+  finite-horizon relations: every finite word is covered at the horizon equal
+  to its length.
+
+This is a mathematical bridge between a global greatest-stable abstraction
+and a sequence of finite observations. It does not yet assert finite
+stabilization for arbitrary systems. Such a claim requires additional
+hypotheses, for example a finite state space or a finite bound on relevant
+distinguishing depth.
+
+### Immediate consequences to investigate
+
+1. **Bounded witness theorem.** Under finite branching and suitable
+   assumptions, determine when failure of behavioural equivalence has a
+   finite-depth witness.
+2. **Finite stabilization.** For finite state systems, derive a computable
+   horizon at which the descending sequence of equivalence relations
+   stabilizes, with a bound in terms of state-space cardinality.
+3. **Refinement algorithm.** Use a counterexample word to split an observer
+   class, preserving the evidence and refusal labels that caused the split.
+4. **Greatest-fixed-point correspondence.** Prove that the limit of finite
+   approximants coincides with the greatest fixed point of the behavioural
+   refinement operator under explicit assumptions.
+5. **Operational completeness gap.** Compare ordinary future observations
+   with outcome-sensitive operational bisimulation; identify exactly which
+   additional observations are needed to retain refusal reasons.
+
+The finite-horizon module is a VL translation and formal candidate until its
+Lean build passes. The source FutureObserver theorems remain separately
+attributed to the pre-existing VL-MATH development.

@@ -60,3 +60,5 @@ import VLMath.Core.ObstructionCoveringExtension
 import VLMath.Core.IntentionReframingSoundness
 import VLMath.Core.UnwalledFrontierSoundness
 import VLMath.Core.Stage29FrontierSoundness
+import VLMath.Core.OperationalBisimulation
+import VLMath.Core.FiniteHorizonObserver
