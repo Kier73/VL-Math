@@ -28,7 +28,7 @@ variable (F : RepresentationFamily.{u, v, wIndex} S Index)
 
 /-- Two states are distinguishable by an experiment of length at most depth. -/
 def separatedWithin {Label : Type wAction}
-    (step : Label → S.Carrier → S.Carrier → S.Carrier)
+    (step : Label → S.Carrier → S.Carrier)
     (depth : Nat) (x y : S.Carrier) : Prop :=
   ∃ word index,
     word.length ≤ depth ∧
@@ -37,7 +37,7 @@ def separatedWithin {Label : Type wAction}
 
 /-- Finite separation is exactly failure of bounded-horizon indistinguishability. -/
 theorem separatedWithin_iff_not_bounded {Label : Type wAction}
-    (step : Label → S.Carrier → S.Carrier → S.Carrier)
+    (step : Label → S.Carrier → S.Carrier)
     (depth : Nat) (x y : S.Carrier) :
     F.separatedWithin step depth x y ↔
       ¬ (F.boundedActionFutureFamily step depth).indistinguishable x y := by
@@ -59,7 +59,7 @@ theorem separatedWithin_iff_not_bounded {Label : Type wAction}
 
 /-- Increasing the allowed experiment depth preserves every existing separation. -/
 theorem separatedWithin_mono {Label : Type wAction}
-    (step : Label → S.Carrier → S.Carrier → S.Carrier)
+    (step : Label → S.Carrier → S.Carrier)
     {small large : Nat} (hDepth : small ≤ large)
     {x y : S.Carrier}
     (h : F.separatedWithin step small x y) :
@@ -69,7 +69,7 @@ theorem separatedWithin_mono {Label : Type wAction}
 
 /-- Separation is symmetric: the same experiment distinguishes in either direction. -/
 theorem separatedWithin_symm {Label : Type wAction}
-    (step : Label → S.Carrier → S.Carrier → S.Carrier)
+    (step : Label → S.Carrier → S.Carrier)
     (depth : Nat) {x y : S.Carrier}
     (h : F.separatedWithin step depth x y) :
     F.separatedWithin step depth y x := by
@@ -86,7 +86,7 @@ triangle principle: a pair cannot become distinguishable at a scale finer
 than both links through an intermediate state.
 -/
 theorem separatedWithin_ultrametric_triangle {Label : Type wAction}
-    (step : Label → S.Carrier → S.Carrier → S.Carrier)
+    (step : Label → S.Carrier → S.Carrier)
     (depth : Nat) (x y z : S.Carrier)
     (hXZ : F.separatedWithin step depth x z) :
     F.separatedWithin step depth x y ∨
@@ -108,7 +108,7 @@ complete action-future observer family. This identifies the zero-distance
 kernel of the induced non-Archimedean separation geometry.
 -/
 theorem never_separated_iff_actionFutureEquivalent {Label : Type wAction}
-    (step : Label → S.Carrier → S.Carrier → S.Carrier)
+    (step : Label → S.Carrier → S.Carrier)
     (x y : S.Carrier) :
     (∀ depth, ¬ F.separatedWithin step depth x y) ↔
       (F.actionFutureFamily step).indistinguishable x y := by
