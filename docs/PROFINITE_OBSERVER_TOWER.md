@@ -39,7 +39,7 @@ The current Lean module proves:
 - canonical surjective truncation maps;
 - the coherent inverse-limit structure as a type;
 - a canonical tower code for every source state;
-- equality of tower codes iff complete action-future equivalence.
+- equality of tower codes iff complete action-future equivalence;\n- an injective embedding of the complete future-observer quotient into the coherent tower.
 
 It does not yet prove topological compactness, that every coherent tower
 point is approximated by source states, or that every point is realizable.
