@@ -371,3 +371,32 @@ The theorem does not claim an efficient search procedure. When the action
 alphabet or observer index is infinite, the existence proof need not provide
 an executable enumeration. Finite-state/finite-action implementations and
 complexity bounds remain separate work.
+
+
+## Fifth synthesis: executable finite-state refinement
+
+An independent standard-library Python reference implementation now accompanies
+the formal existence theorems:
+
+- `experiments/finite_observer_refinement.py` computes the stable partition
+  of a finite, total, deterministic, action-labelled system.
+- It also searches the finite product graph of state pairs for a shortest
+  distinguishing action word.
+- Each witness carries its observer coordinate and the two outputs, and can
+  be replayed independently against the source system.
+- `experiments/test_finite_observer_refinement.py` checks immediate and
+  delayed distinctions, equivalent states, invalid inputs, the refinement
+  round bound, and randomized systems.
+
+For a system with (N) states, every strict refinement splits at least one
+current equivalence class. Since there can be at most (N) classes, there
+are at most (N-1) strict refinement rounds. The implementation asserts
+this bound. The randomized regression test also checks that every pair's
+partition status agrees with the independently searched witness status, and
+that each returned witness replays correctly with length at most (N-1).
+
+The algorithm assumes a finite action alphabet and finite observer vectors,
+with deterministic total transitions. It does not yet handle partial
+transitions or preserve OperationalLTS refusal reasons; those require an
+outcome-aware signature and transition model. The Python implementation is
+an executable reference, not a proof of asymptotic optimality.
