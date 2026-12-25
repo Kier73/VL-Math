@@ -1,0 +1,63 @@
+# Profinite Observer Towers
+
+**Status:** formal construction under CI verification.
+
+## Construction
+
+For each finite experiment depth n, quotient the source carrier by the
+relation that all observer coordinates agree after every action word of
+length at most n. Denote this quotient by Q_n.
+
+The horizon filtration gives canonical maps
+[
+\pi_n : Q_{n+1} \to Q_n.
+]
+They forget the newest layer of experiments. Every map is surjective: any
+class at depth n has a representative source state, and that same state
+represents a class at depth n+1.
+
+The observer tower is the inverse-limit type
+[
+\widehat S = \{(q_n)_{n\in\mathbb N} : \pi_n(q_{n+1})=q_n\}.
+]
+It contains exactly the coherent sequences of finite-horizon behavioural
+classes. Every source state x has a canonical code
+[
+x \mapsto ([x]_0,[x]_1,[x]_2,\ldots).
+]
+
+The formal theorem canonicalTowerCode_eq_iff_actionFutureEquivalent proves
+that two source states have the same tower code iff they are indistinguishable
+under the complete action-future observer family. Thus the canonical map
+factors injectively through the complete future-observer quotient.
+
+## What this does and does not establish
+
+The current Lean module proves:
+
+- finite-horizon quotient construction;
+- canonical surjective truncation maps;
+- the coherent inverse-limit structure as a type;
+- a canonical tower code for every source state;
+- equality of tower codes iff complete action-future equivalence.
+
+It does not yet prove topological compactness, that every coherent tower
+point is approximated by source states, or that every point is realizable.
+Those questions are distinct:
+
+1. **Compactness:** if every Q_n is finite and discrete, the product is
+   compact; the coherence equations define a closed subset.
+2. **Density:** the canonical source image is dense in the inverse limit
+   when every finite prefix of a coherent point can be represented by a
+   source state. This follows from the quotient construction at a single
+   horizon, but should be formalized as a cylinder-neighborhood theorem.
+3. **Surjectivity / new ideal behaviours:** a coherent tower point may fail
+   to come from any original state. Such points are genuine completion
+   candidates, not automatically realizable computations.
+4. **Finite-state collapse:** the existing Moore-bound theorem says that
+   finite-state systems stabilize at a finite horizon, so their tower adds
+   no new behavioural distinctions.
+
+The main research question is whether infinite systems have nontrivial
+observer completions and what structural conditions make those ideal points
+useful for emulation, prediction, or scientific computation.
