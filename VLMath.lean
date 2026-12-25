@@ -59,3 +59,4 @@ import VLMath.Core.FactoredKoopman
 import VLMath.Core.ObstructionCoveringExtension
 import VLMath.Core.IntentionReframingSoundness
 import VLMath.Core.UnwalledFrontierSoundness
+import VLMath.Core.Stage29FrontierSoundness
