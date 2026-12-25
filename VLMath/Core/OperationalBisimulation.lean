@@ -86,7 +86,7 @@ theorem runWord_preserves_bisimulation
   | cons a rest ih =>
     intro x y hxy
     apply ih
-    exact M.runStep_preserves_bisimulation hBis hxy a
+    exact M.runStep_preserves_bisimulation (R := R) hBis hxy a
 
 /--
 An outcome-sensitive operational bisimulation implies equality of every
@@ -99,7 +99,7 @@ theorem bisimulation_implies_futureEquiv
     (hBis : M.IsBisimulation R) {x y : State} (hxy : R x y) :
     M.futureEquiv x y := by
   intro word
-  exact (hBis (M.runWord_preserves_bisimulation hBis word hxy)).1
+  exact (hBis (M.runWord_preserves_bisimulation (R := R) hBis word hxy)).1
 
 end OperationalLTS
 
