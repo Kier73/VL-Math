@@ -305,3 +305,44 @@ distinguishing depth.
 The finite-horizon module is a VL translation and formal candidate until its
 Lean build passes. The source FutureObserver theorems remain separately
 attributed to the pre-existing VL-MATH development.
+
+
+## Third synthesis: finite-horizon recurrence and greatest fixed point
+
+The next formal layer makes the finite approximation process recursive rather
+than merely extensional.
+
+For a relation (R) on source states, define the one-step refinement operator
+by
+
+[
+\Phi(R)(x,y) \iff
+  F(x)=F(y) \;\land\;
+  \forall a,\ R(\operatorname{step}(a,x),\operatorname{step}(a,y)).
+]
+
+Here (F(x)=F(y)) abbreviates agreement under every present observer
+coordinate. The operator is monotone under pointwise inclusion of relations.
+
+The new module `VLMath/Core/FutureRefinementOperator.lean` formalizes three
+claims:
+
+1. **Finite recurrence:** the horizon-((n+1)) relation is exactly
+   `Φ` applied to the horizon-(n) relation. A pair survives one more
+   horizon precisely when present observations agree and every one-step
+   successor pair survives the preceding horizon.
+2. **Fixed-point equation:** complete action-future indistinguishability is
+   exactly a fixed point of `Φ`.
+3. **Greatest property:** every fixed point of `Φ` is contained in the
+   complete action-future relation. Together with the fixed-point equation,
+   this identifies the complete future relation as the greatest fixed point,
+   stated extensionally without depending on a particular complete-lattice
+   implementation.
+
+This is stronger than the earlier intersection theorem: it exposes the
+recursive structure underlying the limit. It also provides a clean bridge to
+partition-refinement algorithms and coinductive behavioural equivalence.
+
+The result is a formal structural characterization, not yet a finite-state
+complexity theorem. Finite stabilization, algorithmic complexity, and
+outcome-sensitive refusal observations remain separate targets.
