@@ -70,4 +70,10 @@ import VLMath.Core.OperatorQuotientDescent
 import VLMath.Core.Stage30ComputationSoundness
 import VLMath.Core.Stage30WitnessBridge
 import VLMath.Examples.Stage30WitnessCertificates
+import VLMath.Core.Q16NeuralRUPDefs
+import VLMath.Core.Q16NeuralRUPSoundness
+import VLMath.Core.UniversalQ16TransformerDefs
+import VLMath.Core.UniversalQ16TransformerSoundness
+import VLMath.Auto.ChronoVLLoopSoundness
+import VLMath.Auto.TriangularNestedSoundness
 import VLMath.Core.ObserverUltrametric

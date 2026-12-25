@@ -10,3 +10,11 @@ require mathlib from git
 @[default_target]
 lean_lib VLMath where
   roots := #[`VLMath]
+
+lean_lib FrozenTargetSpecs where
+  srcDir := "specs"
+  roots := #[`FrozenTargetSpecs]
+
+lean_lib FrozenUniversalQ16Specs where
+  srcDir := "specs"
+  roots := #[`FrozenUniversalQ16Specs]

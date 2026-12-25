@@ -1,0 +1,19 @@
+{
+  "challenge_module": "FrozenTargetSpecs",
+  "solution_module": "VLMath.Core.Q16NeuralRUPSoundness",
+  "theorem_names": [
+    "VLMath.Q16NeuralRUP.q16_clause_neuron_exact",
+    "VLMath.Q16NeuralRUP.q16_clause_neuron_bool",
+    "VLMath.Q16NeuralRUP.q16_clamp_reLU_exact",
+    "VLMath.Q16NeuralRUP.q16_conflict_from_complement_exact",
+    "VLMath.Q16NeuralRUP.q16_neural_rup_refutation_unsat_sound",
+    "VLMath.Q16NeuralRUP.orthogonal_direct_sum_graft_zero_interference",
+    "VLMath.Q16NeuralRUP.universal_binary_attn_kronecker_exact"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
