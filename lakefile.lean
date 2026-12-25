@@ -18,3 +18,7 @@ lean_lib FrozenTargetSpecs where
 lean_lib FrozenUniversalQ16Specs where
   srcDir := "specs"
   roots := #[`FrozenUniversalQ16Specs]
+
+lean_lib FrozenPhase1HardeningSpecs where
+  srcDir := "specs"
+  roots := #[`FrozenPhase1HardeningSpecs]

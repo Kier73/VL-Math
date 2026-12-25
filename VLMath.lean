@@ -74,6 +74,8 @@ import VLMath.Core.Q16NeuralRUPDefs
 import VLMath.Core.Q16NeuralRUPSoundness
 import VLMath.Core.UniversalQ16TransformerDefs
 import VLMath.Core.UniversalQ16TransformerSoundness
+import VLMath.Core.UniversalQ16BitVec32Defs
+import VLMath.Core.UniversalQ16BitVec32Soundness
 import VLMath.Auto.ChronoVLLoopSoundness
 import VLMath.Auto.TriangularNestedSoundness
 import VLMath.Core.ObserverUltrametric

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "FrozenPhase1HardeningSpecs",
+  "solution_module": "VLMath.Core.UniversalQ16BitVec32Soundness",
+  "theorem_names": [
+    "VLMath.Phase1Hardening.wrapI32_eq_self_of_inI32",
+    "VLMath.Phase1Hardening.universal_q16_clause_i32_no_overflow",
+    "VLMath.Phase1Hardening.universal_q16_block_i32_no_overflow",
+    "VLMath.Phase1Hardening.block_diag_q16_linear_zero_interference"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
