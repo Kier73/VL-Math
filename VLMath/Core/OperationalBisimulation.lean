@@ -1,5 +1,7 @@
 import VLMath.Core.OperationalLTS
 
+universe u v w
+
 /-!
 # Operational bisimulation and future observers
 
