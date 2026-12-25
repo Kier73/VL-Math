@@ -346,3 +346,28 @@ partition-refinement algorithms and coinductive behavioural equivalence.
 The result is a formal structural characterization, not yet a finite-state
 complexity theorem. Finite stabilization, algorithmic complexity, and
 outcome-sensitive refusal observations remain separate targets.
+
+
+## Fourth synthesis: finite distinguishing experiments
+
+The refinement sequence now has a constructive counterexample interface.
+The module `VLMath/Core/DistinguishingWitness.lean` proves:
+
+- If two states are not equivalent under the complete action-future family,
+  there exists a finite action word and an observer coordinate that separate
+  them.
+- Failure at a bounded horizon has a witness whose word length is within that
+  horizon.
+- Every proposed witness is sound: its differing outputs refute complete
+  future equivalence.
+- A witness is exposed no later than the horizon equal to its word length.
+
+This is logically elementary but operationally important. It converts
+non-equivalence into a finite, replayable experiment. A future refinement
+engine can return an explanation rather than only a Boolean answer:
+`(action word, observer coordinate, left output, right output)`.
+
+The theorem does not claim an efficient search procedure. When the action
+alphabet or observer index is infinite, the existence proof need not provide
+an executable enumeration. Finite-state/finite-action implementations and
+complexity bounds remain separate work.
