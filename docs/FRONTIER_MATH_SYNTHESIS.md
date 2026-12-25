@@ -400,3 +400,80 @@ with deterministic total transitions. It does not yet handle partial
 transitions or preserve OperationalLTS refusal reasons; those require an
 outcome-aware signature and transition model. The Python implementation is
 an executable reference, not a proof of asymptotic optimality.
+
+
+## Sixth synthesis: finite stabilization (Moore bound)
+
+Status: **verified lemma/theorem** (kernel-checked in Lean 4.36.0, 0 `sorry`,
+axioms `[propext, Classical.choice, Quot.sound]`).
+
+The module `VLMath/Core/FiniteStabilization.lean` resolves the finite-stabilization
+target from the Second and Fifth syntheses:
+
+- `boundedActionFuture_stable_after_step_eq` & `boundedActionFuture_eq_actionFuture_of_step_eq`:
+  Once `≡_{d+1} ↔ ≡_d`, every larger horizon `d + k` agrees with `d`, and `≡_d`
+  already coincides with the complete infinite-horizon `actionFutureFamily`.
+- `horizonClassCount_lt_of_strict_refinement`:
+  Every strict refinement strictly increases the finite partition class count.
+- `finite_actionFuture_stabilizes_sharp` & `finite_actionFuture_stabilizes`:
+  On any finite carrier `Fintype S.Carrier`, complete action-future equivalence
+  stabilizes no later than horizon `|S| - κ(0) ≤ |S| - 1`.
+- `exists_short_distinguishing_witness_finite`:
+  Any two distinguishable states in a finite system of cardinality `|S|` admit a
+  distinguishing action word of length at most `|S| - 1`.
+
+This formally proves the strict-split bound previously asserted only dynamically
+in `experiments/finite_observer_refinement.py` and `temp-main/tempsynth/finite_observer.py`.
+
+
+## Seventh synthesis: outcome-sensitive bisimulation completeness & refusal counterexample
+
+Status: **verified lemma/theorem** (kernel-checked in Lean 4.36.0, 0 `sorry`,
+axioms `[propext]` / `[propext, Quot.sound]`).
+
+The module `VLMath/Core/BisimulationCompleteness.lean` resolves Follow-on
+Questions 1 and 5 from the First synthesis:
+
+- `bisimOperator`, `bisimilar_fixedPoint_iff`, and `bisimilar_greatestFixedPoint`:
+  Characterizes greatest outcome-sensitive bisimilarity `M.bisimilar` as the exact
+  greatest fixed point of the monotone operator `M.bisimOperator`.
+- `refusalCounterexampleLTS`, `refusalCounterexample_futureEquiv`, and
+  `refusalCounterexample_not_bisimilar`:
+  Constructs an explicit 2-state `OperationalLTS` whose two states share identical
+  present observations and fail-closed self-loops (hence `futureEquiv`), yet fail
+  with distinct refusal reasons (`.refuted` vs `.conflict`), proving that
+  `futureEquiv` does NOT imply `bisimilar`.
+- `outcomeLiftedFamily` & `bisimilar_iff_outcomeLifted_actionFuture`:
+  Proves that augmenting the observer with per-action outcome tags
+  (`none` = accepted, `some r` = refused with reason `r`) yields an exact
+  bidirectional equivalence between outcome-sensitive bisimilarity and complete
+  action-future equivalence under fail-closed `runStep`.
+
+
+## Eighth synthesis: operator-quotient descent, Anthropic `l²` obstruction & Stage 30 computation soundness
+
+Status: **verified lemma/theorem** (kernel-checked in Lean 4.36.0, 0 `sorry`).
+
+1. **`VLMath/Core/OperatorQuotientDescent.lean`** (axioms `[propext, Classical.choice, Quot.sound]`):
+   - `exists_descended_operator_iff_ker_invariant` & `descended_operator_unique`:
+     A linear endomorphism `T : V →ₗ[R] V` descends uniquely through a surjective
+     linear observer `O : V →ₗ[R] W` iff `ker(O)` is `T`-invariant.
+   - `invariantSubspaceFree_observer_dichotomy`:
+     Algebraic bridge to the Anthropic `isp-hilbert-spaces` invariant-subspace-free
+     operator theme: if `T` admits no non-trivial `T`-invariant submodules, then
+     every linear observer with `T`-invariant kernel is either injective (faithful)
+     or identically zero (trivial).
+   - `krylovKer_invariant_of_step_eq` & `krylovKer_greatest_invariant_sub_ker`:
+     When the descending Krylov observer kernel chain stabilizes, it is `T`-invariant
+     and equals the greatest `T`-invariant submodule contained in `ker(O)`.
+2. **`VLMath/Core/Stage30ComputationSoundness.lean`** (axioms `[propext]` / `[propext, Quot.sound]`):
+   - `rup_proof_unsat_sound`: Soundness of Reverse Unit Propagation (RUP) CNF
+     refutations (`ValidRUPProof F P ∧ [] ∈ P → ¬Satisfiable F`), certifying the
+     3-way Rust/Python/0-import-WASM RUP proof engine.
+   - `q16_relu_bilinear_exact`: Exact zero-SGD ReLU bilinear conjunction identity
+     `max 0 (Q·δ_{s,q} + Q·δ_{a,b} - Q) = Q·1[s=q ∧ a=b]`, certifying analytic
+     zero-float `Q16Network` handwriting in `temp-main/tempsynth/handwrite_ai.py`.
+   - `m_adic_affine_shortcut_sound`, `m_adic_residue_shift_sound`, and
+     `antihydra_counter_conservation`: Generalized `m`-adic piecewise-affine
+     cylinder shortcut soundness and Antihydra counter conservation (`Δb = 2N - 3·odds`),
+     certifying Frontier F14 (`vl.busy_beaver_2adic`).

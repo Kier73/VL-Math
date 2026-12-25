@@ -64,3 +64,7 @@ import VLMath.Core.OperationalBisimulation
 import VLMath.Core.FiniteHorizonObserver
 import VLMath.Core.FutureRefinementOperator
 import VLMath.Core.DistinguishingWitness
+import VLMath.Core.FiniteStabilization
+import VLMath.Core.BisimulationCompleteness
+import VLMath.Core.OperatorQuotientDescent
+import VLMath.Core.Stage30ComputationSoundness
