@@ -21,12 +21,17 @@ theorem exists_future_distinguishing_witness {Label : Type wAction}
     ∃ word index,
       (F.component index).encode (actionWordIterate step word x) ≠
         (F.component index).encode (actionWordIterate step word y) := by
-  by_contra hNoWitness
+  classical
+  apply Classical.byContradiction
+  intro hNoWitness
   apply h
   apply (F.actionFutureIndistinguishable_iff step x y).2
   intro word index
-  by_contra hDifferent
-  exact hNoWitness ⟨word, index, hDifferent⟩
+  by_cases hEqual :
+      (F.component index).encode (actionWordIterate step word x) =
+        (F.component index).encode (actionWordIterate step word y)
+  · exact hEqual
+  · exact False.elim (hNoWitness ⟨word, index, hEqual⟩)
 
 /--
 A finite horizon fails exactly when there is a distinguishing action word
@@ -40,12 +45,17 @@ theorem exists_bounded_distinguishing_witness {Label : Type wAction}
       word.length ≤ depth ∧
       (F.component index).encode (actionWordIterate step word x) ≠
         (F.component index).encode (actionWordIterate step word y) := by
-  by_contra hNoWitness
+  classical
+  apply Classical.byContradiction
+  intro hNoWitness
   apply h
   apply (F.boundedActionFutureIndistinguishable_iff step depth x y).2
   intro word index hLength
-  by_contra hDifferent
-  exact hNoWitness ⟨word, index, hLength, hDifferent⟩
+  by_cases hEqual :
+      (F.component index).encode (actionWordIterate step word x) =
+        (F.component index).encode (actionWordIterate step word y)
+  · exact hEqual
+  · exact False.elim (hNoWitness ⟨word, index, hLength, hEqual⟩)
 
 /--
 Conversely, any finite distinguishing experiment certifies that the two
