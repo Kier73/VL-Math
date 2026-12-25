@@ -228,6 +228,60 @@ theorem q16_relu_bilinear_exact
   unfold q16Indicator
   by_cases hs : s = q <;> by_cases ha : a = b <;> simp [hs, ha] <;> omega
 
+/-- Sum of an integer readout function weighted by Layer-1 bilinear ReLU conjunction units. -/
+def q16ReadoutSum {State Action : Type} [DecidableEq State] [DecidableEq Action]
+    (Q : Int) (readout : State → Action → Int) (s : State) (a : Action) :
+    List (State × Action) → Int
+  | [] => 0
+  | (q, b) :: rest =>
+      readout q b * max 0 (q16Indicator Q s q + q16Indicator Q a b - Q) +
+        q16ReadoutSum Q readout s a rest
+
+private theorem q16ReadoutSum_zero_of_not_mem
+    {State Action : Type} [DecidableEq State] [DecidableEq Action]
+    (Q : Int) (hQ : 0 ≤ Q) (readout : State → Action → Int) (s : State) (a : Action)
+    (pairs : List (State × Action)) (hNotMem : (s, a) ∉ pairs) :
+    q16ReadoutSum Q readout s a pairs = 0 := by
+  induction pairs with
+  | nil => rfl
+  | cons p rest ih =>
+      rcases p with ⟨q, b⟩
+      unfold q16ReadoutSum
+      have hNe : ¬ (s = q ∧ a = b) := by
+        rintro ⟨rfl, rfl⟩
+        exact hNotMem (List.mem_cons_self ..)
+      have hNotRest : (s, a) ∉ rest := fun h => hNotMem (List.mem_cons_of_mem _ h)
+      rw [q16_relu_bilinear_exact Q hQ s q a b, ih hNotRest]
+      simp [hNe]
+
+/--
+Full 2-Layer Analytic Zero-SGD Q16 Automaton Readout Theorem:
+Over any duplicate-free enumeration `pairs` containing `(s, a)`, the Layer-2 linear
+readout weighted by the Layer-1 ReLU conjunction activations recovers `readout s a * Q`
+with ZERO approximation error.
+-/
+theorem q16_handwritten_automaton_readout_exact
+    {State Action : Type} [DecidableEq State] [DecidableEq Action]
+    (Q : Int) (hQ : 0 ≤ Q) (readout : State → Action → Int) (s : State) (a : Action)
+    (pairs : List (State × Action)) (hNodup : pairs.Nodup) (hMem : (s, a) ∈ pairs) :
+    q16ReadoutSum Q readout s a pairs = readout s a * Q := by
+  induction pairs with
+  | nil => cases hMem
+  | cons p rest ih =>
+      rcases p with ⟨q, b⟩
+      rcases List.nodup_cons.1 hNodup with ⟨hNotInRest, hRestNodup⟩
+      unfold q16ReadoutSum
+      rcases List.mem_cons.1 hMem with hEq | hInRest
+      · cases hEq
+        have hZero := q16ReadoutSum_zero_of_not_mem Q hQ readout s a rest hNotInRest
+        rw [q16_relu_bilinear_exact Q hQ s s a a, hZero]
+        simp
+      · have hNe : ¬ (s = q ∧ a = b) := by
+          rintro ⟨rfl, rfl⟩
+          exact hNotInRest hInRest
+        rw [q16_relu_bilinear_exact Q hQ s q a b, ih hRestNodup hInRest]
+        simp [hNe]
+
 /-! ## 3. Generalized m-Adic Piecewise-Affine (Antihydra / BB(6)) Shortcut Soundness -/
 
 /-- One exact integer affine transition step `d * x' = a * x + b` (`d > 0`). -/
@@ -350,6 +404,145 @@ theorem antihydra_counter_conservation (w : List Bool) :
   | nil => rfl
   | cons b rest ih =>
       cases b <;> simp [antihydraDeltaB, antihydraOddCount, ih] <;> omega
+
+/-! ## 4. Exact Soundness of Modular Closed-Invariant Non-Halting Certificates -/
+
+/--
+Generalized modulus-`d` counter machine matching `vl.busy_beaver_2adic.GeneralizedCollatzMachine`.
+-/
+structure ModCounterMachine where
+  divisor : Int
+  divisor_pos : 0 < divisor
+  mul : Int → Int
+  add : Int → Int
+  deltaB : Int → Int
+  isHalt : Int → Bool
+  exactDiv : ∀ a : Int, (mul (a % divisor) * a + add (a % divisor)) % divisor = 0
+
+def ModCounterMachine.nextA (m : ModCounterMachine) (a : Int) : Int :=
+  (m.mul (a % m.divisor) * a + m.add (a % m.divisor)) / m.divisor
+
+def ModCounterMachine.nextB (m : ModCounterMachine) (a b : Int) : Int :=
+  b + m.deltaB (a % m.divisor)
+
+def ModCounterMachine.iterState (m : ModCounterMachine) : Nat → Int × Int → Int × Int
+  | 0, st => st
+  | n + 1, (a, b) => m.iterState n (m.nextA a, m.nextB a b)
+
+/--
+Exhaustive modular closed-invariant certificate (mirrors `verify_modular_non_halting_certificate`):
+`d ∣ M`, and for every `r ∈ S` and every lift `val = r + j * M` (`0 ≤ j < d`),
+the branch is non-halting with `deltaB ≥ 0` and maps back into `S (mod M)`.
+-/
+def ModCounterMachine.IsClosedSafeInvariant (m : ModCounterMachine) (M : Int) (S : Int → Prop) : Prop :=
+  0 < M ∧
+  m.divisor ∣ M ∧
+  ∀ r, 0 ≤ r → r < M → S r →
+    m.isHalt (r % m.divisor) = false ∧
+    0 ≤ m.deltaB (r % m.divisor) ∧
+    ∀ j : Int, 0 ≤ j → j < m.divisor →
+      S (m.nextA (r + j * M) % M)
+
+private theorem nextA_mod_eq_of_lift (m : ModCounterMachine) {M : Int}
+    (hDivM : m.divisor ∣ M) (a : Int) :
+    let r := a % M
+    let k := a / M
+    let j := k % m.divisor
+    m.nextA a % M = m.nextA (r + j * M) % M := by
+  intro r k j
+  rcases hDivM with ⟨qM, hM⟩
+  have ha1 : M * k + r = a := Int.mul_ediv_add_emod a M
+  have hk : m.divisor * (k / m.divisor) + j = k := Int.mul_ediv_add_emod k m.divisor
+  have hMk : M * k = m.divisor * ((k / m.divisor) * M) + j * M := by
+    calc
+      M * k = M * (m.divisor * (k / m.divisor) + j) := by rw [hk]
+      _ = M * (m.divisor * (k / m.divisor)) + M * j := Int.mul_add _ _ _
+      _ = m.divisor * ((k / m.divisor) * M) + j * M := by
+            rw [Int.mul_comm M j, Int.mul_comm M (m.divisor * (k / m.divisor)),
+                Int.mul_assoc, Int.mul_comm (k / m.divisor) M]
+  have haDecomp : a = (r + j * M) + m.divisor * ((k / m.divisor) * M) := by
+    omega
+  have hModD : a % m.divisor = (r + j * M) % m.divisor := by
+    rw [haDecomp, Int.add_mul_emod_self_left]
+  unfold ModCounterMachine.nextA
+  rw [← hModD]
+  let p := m.mul (a % m.divisor)
+  let c := m.add (a % m.divisor)
+  change (p * a + c) / m.divisor % M = (p * (r + j * M) + c) / m.divisor % M
+  have hPa : p * a = p * (r + j * M) + m.divisor * (p * (k / m.divisor) * M) := by
+    calc
+      p * a = p * ((r + j * M) + m.divisor * ((k / m.divisor) * M)) := by rw [haDecomp]
+      _ = p * (r + j * M) + p * (m.divisor * ((k / m.divisor) * M)) := Int.mul_add _ _ _
+      _ = p * (r + j * M) + m.divisor * (p * (k / m.divisor) * M) := by
+            rw [← Int.mul_assoc p m.divisor, Int.mul_comm p m.divisor,
+                Int.mul_assoc m.divisor p, Int.mul_assoc p (k / m.divisor) M]
+  have hNum : p * a + c = (p * (r + j * M) + c) + m.divisor * (p * (k / m.divisor) * M) := by
+    omega
+  have hDivNe : m.divisor ≠ 0 := Int.ne_of_gt m.divisor_pos
+  have hEd :
+      (p * a + c) / m.divisor =
+        (p * (r + j * M) + c) / m.divisor + p * (k / m.divisor) * M := by
+    rw [hNum, Int.add_mul_ediv_left _ _ hDivNe]
+  rw [hEd]
+  have hMulM : p * (k / m.divisor) * M = M * (p * (k / m.divisor)) := Int.mul_comm _ M
+  rw [hMulM, Int.add_mul_emod_self_left]
+
+/--
+Master Modular Non-Halting Certificate Soundness Theorem:
+If `S` is a closed safe modular invariant modulo `M` (`d ∣ M`), and `(a0, b0)` enters `S`
+with `b0 ≥ 0`, then for EVERY step `n : Nat`, the trajectory stays inside `S (mod M)`,
+never triggers a halting rule, and maintains `b_n ≥ b0 ≥ 0` forever!
+-/
+theorem modular_closed_invariant_non_halting
+    (m : ModCounterMachine) (M : Int) (S : Int → Prop)
+    (hInv : m.IsClosedSafeInvariant M S)
+    (a0 b0 : Int) (hEnter : S (a0 % M)) (hB0 : 0 ≤ b0) :
+    ∀ n : Nat,
+      let st := m.iterState n (a0, b0)
+      S (st.1 % M) ∧
+      m.isHalt (st.1 % m.divisor) = false ∧
+      0 ≤ st.2 := by
+  rcases hInv with ⟨hMpos, hDivM, hClosed⟩
+  have hStep : ∀ a b, S (a % M) → 0 ≤ b →
+      m.isHalt (a % m.divisor) = false ∧ S (m.nextA a % M) ∧ 0 ≤ m.nextB a b := by
+    intro a b ha hb
+    have hr0 : 0 ≤ a % M := Int.emod_nonneg a (Int.ne_of_gt hMpos)
+    have hrLt : a % M < M := Int.emod_lt_of_pos a hMpos
+    have hModD : a % m.divisor = (a % M) % m.divisor := by
+      rcases hDivM with ⟨qM, hM⟩
+      have h1 : M * (a / M) + a % M = a := Int.mul_ediv_add_emod a M
+      have h2 : M * (a / M) = m.divisor * (qM * (a / M)) := by
+        rw [hM, Int.mul_assoc]
+      have haEq : a = (a % M) + m.divisor * (qM * (a / M)) := by omega
+      calc
+        a % m.divisor = ((a % M) + m.divisor * (qM * (a / M))) % m.divisor :=
+          congrArg (· % m.divisor) haEq
+        _ = (a % M) % m.divisor := Int.add_mul_emod_self_left _ _ _
+    rcases hClosed (a % M) hr0 hrLt ha with ⟨hNoHalt, hDbNonneg, hLifts⟩
+    refine ⟨?_, ?_, ?_⟩
+    · rw [hModD]; exact hNoHalt
+    · rw [nextA_mod_eq_of_lift m hDivM a]
+      have hj0 : 0 ≤ (a / M) % m.divisor := Int.emod_nonneg _ (Int.ne_of_gt m.divisor_pos)
+      have hjLt : (a / M) % m.divisor < m.divisor := Int.emod_lt_of_pos _ m.divisor_pos
+      exact hLifts ((a / M) % m.divisor) hj0 hjLt
+    · unfold ModCounterMachine.nextB
+      rw [hModD]
+      omega
+  have hMain : ∀ n a b, S (a % M) → 0 ≤ b →
+      let st := m.iterState n (a, b)
+      S (st.1 % M) ∧ m.isHalt (st.1 % m.divisor) = false ∧ 0 ≤ st.2 := by
+    intro n
+    induction n with
+    | zero =>
+        intro a b ha hb
+        have hS := hStep a b ha hb
+        exact ⟨ha, hS.1, hb⟩
+    | succ n ih =>
+        intro a b ha hb
+        have hS := hStep a b ha hb
+        exact ih (m.nextA a) (m.nextB a b) hS.2.1 hS.2.2
+  intro n
+  exact hMain n a0 b0 hEnter hB0
 
 end Stage30ComputationSoundness
 

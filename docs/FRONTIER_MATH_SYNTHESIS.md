@@ -470,10 +470,14 @@ Status: **verified lemma/theorem** (kernel-checked in Lean 4.36.0, 0 `sorry`).
    - `rup_proof_unsat_sound`: Soundness of Reverse Unit Propagation (RUP) CNF
      refutations (`ValidRUPProof F P ∧ [] ∈ P → ¬Satisfiable F`), certifying the
      3-way Rust/Python/0-import-WASM RUP proof engine.
-   - `q16_relu_bilinear_exact`: Exact zero-SGD ReLU bilinear conjunction identity
-     `max 0 (Q·δ_{s,q} + Q·δ_{a,b} - Q) = Q·1[s=q ∧ a=b]`, certifying analytic
-     zero-float `Q16Network` handwriting in `temp-main/tempsynth/handwrite_ai.py`.
-   - `m_adic_affine_shortcut_sound`, `m_adic_residue_shift_sound`, and
-     `antihydra_counter_conservation`: Generalized `m`-adic piecewise-affine
-     cylinder shortcut soundness and Antihydra counter conservation (`Δb = 2N - 3·odds`),
-     certifying Frontier F14 (`vl.busy_beaver_2adic`).
+   - `q16_relu_bilinear_exact` & `q16_handwritten_automaton_readout_exact`:
+     Exact zero-SGD ReLU bilinear conjunction identity
+     `max 0 (Q·δ_{s,q} + Q·δ_{a,b} - Q) = Q·1[s=q ∧ a=b]` and full 2-layer readout
+     exactness `q16ReadoutSum Q readout s a pairs = readout s a * Q`, certifying
+     analytic zero-float `Q16Network` handwriting in `temp-main/tempsynth/handwrite_ai.py`.
+   - `m_adic_affine_shortcut_sound`, `m_adic_residue_shift_sound`,
+     `antihydra_counter_conservation`, and `modular_closed_invariant_non_halting`:
+     Generalized `m`-adic piecewise-affine cylinder shortcut soundness, Antihydra
+     counter conservation (`Δb = 2N - 3·odds`), and exact soundness of exhaustive
+     modular closed-invariant non-halting certificates (`d ∣ M`), certifying
+     Frontier F14 (`vl.busy_beaver_2adic`).
