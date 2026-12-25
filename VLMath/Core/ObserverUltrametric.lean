@@ -65,7 +65,7 @@ theorem separatedWithin_mono {Label : Type wAction}
     (h : F.separatedWithin step small x y) :
     F.separatedWithin step large x y := by
   rcases h with ⟨word, index, hLength, hDifferent⟩
-  exact ⟨word, index, le_trans hLength hDepth, hDifferent⟩
+  exact ⟨word, index, Nat.le_trans hLength hDepth, hDifferent⟩
 
 /-- Separation is symmetric: the same experiment distinguishes in either direction. -/
 theorem separatedWithin_symm {Label : Type wAction}
