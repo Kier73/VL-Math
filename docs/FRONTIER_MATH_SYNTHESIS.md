@@ -258,3 +258,50 @@ Every candidate follows this sequence:
   family for a careful structural audit.
 - Produce a controlled update plan for the 54-commit DeepMind fork gap,
   keeping the Lean 4.37 migration separate from VL-MATH's Lean 4.36 work.
+
+
+## Second synthesis: finite-horizon observer approximants
+
+The existing FutureObserver development already constructs the complete
+action-future family, indexed by every finite action word and every original
+observer coordinate. It also proves that this full future kernel is the
+greatest action-stable subrelation of the present observation kernel.
+
+The new module `VLMath/Core/FiniteHorizonObserver.lean` adds the missing
+finite-depth presentation:
+
+- A bounded action-future family retains observations after all action words
+  of length at most a chosen natural-number horizon.
+- Its indistinguishability relation is characterized exactly by agreement
+  over those bounded words.
+- Increasing the horizon can only refine indistinguishability.
+- The complete action-future relation is exactly the intersection of all
+  finite-horizon relations: every finite word is covered at the horizon equal
+  to its length.
+
+This is a mathematical bridge between a global greatest-stable abstraction
+and a sequence of finite observations. It does not yet assert finite
+stabilization for arbitrary systems. Such a claim requires additional
+hypotheses, for example a finite state space or a finite bound on relevant
+distinguishing depth.
+
+### Immediate consequences to investigate
+
+1. **Bounded witness theorem.** Under finite branching and suitable
+   assumptions, determine when failure of behavioural equivalence has a
+   finite-depth witness.
+2. **Finite stabilization.** For finite state systems, derive a computable
+   horizon at which the descending sequence of equivalence relations
+   stabilizes, with a bound in terms of state-space cardinality.
+3. **Refinement algorithm.** Use a counterexample word to split an observer
+   class, preserving the evidence and refusal labels that caused the split.
+4. **Greatest-fixed-point correspondence.** Prove that the limit of finite
+   approximants coincides with the greatest fixed point of the behavioural
+   refinement operator under explicit assumptions.
+5. **Operational completeness gap.** Compare ordinary future observations
+   with outcome-sensitive operational bisimulation; identify exactly which
+   additional observations are needed to retain refusal reasons.
+
+The finite-horizon module is a VL translation and formal candidate until its
+Lean build passes. The source FutureObserver theorems remain separately
+attributed to the pre-existing VL-MATH development.
