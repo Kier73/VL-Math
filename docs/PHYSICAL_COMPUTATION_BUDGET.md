@@ -458,3 +458,79 @@ Do not force path independence. Instead define a path-comparison observable and 
 6. **Physical interpretation:** connect any formal coordinate map to calibrated operational quantities before treating it as a physical energy conversion.
 
 The current Lean theorem proves only the algebraic composition identity under its stated additive-map and interface-agreement assumptions. It does not prove reservoir closure, conservation across arbitrary matter, or any unbounded energy-preservation claim.
+
+
+## 15. Translation networks, path dependence, and holonomy
+
+A material-layer system is more naturally represented as a directed graph or category than as one linear chain. Let objects be layer/state domains and arrows be admissible translations. Composition is defined only when source and target types match. A path is a composable sequence of arrows; a closed path begins and ends at the same layer.
+
+### 15.1 Path transport and exchange cocycles
+
+For a path
+`gamma = (f_1, ..., f_n)`
+with compatible typed energy maps `phi_i` and interface exchanges `delta_i`, the final-coordinate exchange is the ordered transported sum
+
+`Delta_gamma = phi_n ... phi_2(delta_1) + phi_n ... phi_3(delta_2) + ... + phi_n(delta_{n-1}) + delta_n.`
+
+For a one-edge path, this is simply `delta_1`. For two edges it is the composition theorem already formalized in `LayerEnergyTranslation.lean`. This expression is not an untyped sum: every term is transported into the final coordinate space before addition.
+
+The composition law has the structure of a cocycle over path concatenation. If `gamma: A -> B` and `rho: B -> C`, then
+
+`Delta_(rho after gamma) = Phi_rho(Delta_gamma) + Delta_rho.`
+
+Here `Phi_rho` is the composite coordinate map of the second path. This identity is the natural induction invariant for a future arbitrary-finite-path Lean development.
+
+### 15.2 Path independence is a theorem to earn
+
+Suppose `gamma_1` and `gamma_2` have the same source and target. There are at least three distinct comparisons:
+
+1. **State path independence:** the resulting target states are equal.
+2. **Coordinate path independence:** the transported source energy coordinates agree.
+3. **Exchange path independence:** the final-coordinate exchange terms agree.
+
+None implies the others without additional assumptions. Two paths may reach observationally equivalent states but differ in hidden reservoir state; their measured energy coordinates may agree while their internal configurations differ; or their state maps may agree while their declared exchange ledgers differ.
+
+For a closed path `gamma: A -> A`, the composite state map is an endomorphism of the layer state space. Its action is a candidate holonomy. It can have nontrivial fixed points, cycles, or invariant subsets. If the state space has extra algebraic structure, further invariants may be available. In a linear model, for example, similarity-invariant data may characterize the conjugacy class of the loop map. Such mathematical structure does not by itself imply a physical holonomy effect.
+
+### 15.3 Coordinate changes and gauge covariance
+
+A coordinate description should not create a physical effect merely because a different basis or calibration is chosen. If each layer's coordinate system is changed by an invertible map, edge maps and exchange terms must transform coherently. Closed-loop maps then transform by conjugation at the base layer. Consequently, properties invariant under conjugation are candidates for coordinate-independent descriptions.
+
+This gives a stringent test for proposed discoveries: distinguish a genuine path invariant from an artifact of coordinate choice. The appropriate equivalence group depends on the actual admissible coordinate transformations; do not assume every invertible map is physically admissible.
+
+### 15.4 Hidden reservoirs as state augmentation
+
+An observed layer state `x` may fail to determine its own next state. The same observed `x` can evolve differently depending on an unobserved reservoir or interface-memory state `r`. The observed dynamics are then not Markovian:
+
+`x_next = F(x, r).`
+
+An augmented state may restore closure:
+
+`(x_next, r_next) = G(x, r).`
+
+The useful question is not whether a residual should be declared lost or created, but whether there exists a reservoir state space and transition law that makes the augmented dynamics closed and compositionally consistent.
+
+A practical hierarchy:
+- observed closure: next observations depend only on current observations;
+- finite-memory closure: a bounded history suffices;
+- reservoir closure: an explicit latent state suffices;
+- observer-tower closure: increasing observer resolution converges to a state description adequate for the questions being asked.
+
+A successful closure is relative to a specified observer family and model class. It is not proof that all physically relevant degrees of freedom have been found.
+
+### 15.5 Observer-relative path equivalence
+
+For observer family `F`, define two paths to be equivalent at resolution `n` when every observer/action probe of depth at most `n` gives the same result after either path. This yields a nested family of path-equivalence relations. Their inverse-limit quotient can represent distinctions that persist at every finite observational resolution.
+
+This creates a bridge to the existing finite-horizon observer and inverse-limit work. It also raises a subtle issue: path equivalence at every finite depth need not imply equality of microscopic states. It implies equality only with respect to the chosen observer/action language. The limiting object is therefore an observer-completion, not automatically a complete physical ontology.
+
+### 15.6 Formalization milestones
+
+1. Define typed paths as composable arrows and prove the transported-exchange cocycle by induction on path length.
+2. Define parallel-path equivalence separately for state maps, coordinate maps, and exchange ledgers.
+3. Define loop endomorphisms and prove coordinate covariance under admissible changes of coordinates.
+4. Add a reservoir-state extension and prove a sufficient condition for observed dynamics to become Markovian after augmentation.
+5. Define finite-horizon observer equivalence on paths and prove refinement with increasing horizon.
+6. Relate the inverse-limit path quotient to the state observer quotient, stating exactly which observation language is retained.
+
+The first formal theorem should be algebraic and assumption-transparent. Physical interpretation and empirical validation remain separate obligations.
