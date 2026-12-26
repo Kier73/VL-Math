@@ -262,3 +262,131 @@ The resource-observer connection suggests certificates that are useful during ex
 A key caution: separate per-resource feasibility certificates do not necessarily imply joint feasibility because resources are coupled. The joint certificate must account for shared power, heat, and time budgets.
 
 This yields a more ambitious VL-Math objective: construct a sound, observer-based viability monitor that can certify a computation's remaining feasible region and identify which resource constraint will become active first.
+
+
+## 16. Layered translation: do not assume a closed or bounded energy model
+
+The preceding resource model is intentionally not the final ontology. It is a conventional baseline for a specified physical implementation. It must not be used to impose an a priori ceiling on energy preservation, transfer, storage, or recoverability across material layers of translation.
+
+A translation between layers can mean at least two different things, and they must not be conflated:
+
+1. **Representational translation:** the same physical process or state is described in another language, coordinate system, encoding, or observer basis. A change of description is not, by itself, a physical energy expenditure or transfer.
+2. **Physical inter-layer process:** one material subsystem acts on another, exchanges work or heat, changes internal state, or couples to a reservoir. This is a physical process and requires an explicit dynamical and accounting model.
+
+A model that treats every representational translation as a physical operation will overcount costs. A model that treats every physical translation as a free change of coordinates will undercount them.
+
+### 16.1 Layer graph and state spaces
+
+Let a system have a directed layer graph G = (V, E). Each vertex i in V has a state space X_i. Each directed edge e : i -> j has:
+
+- a translation or coupling map tau_e : X_i × C_e -> X_j × C'_e;
+- an interface state C_e, which may include fields, carriers, control signals, or shared degrees of freedom;
+- an optional ledger of exchanged work, heat, matter, and information;
+- a declared domain of validity and observer access.
+
+Do not assume that X_i is finite, compact, bounded, or even represented in the same mathematical category as X_j. A translation may be partial, many-to-one, one-to-many, stochastic, history-dependent, or state-augmenting. Those are separate model choices, not defects to erase by definition.
+
+A path through G composes the declared translations only where their interfaces are compatible. A cycle can be especially informative: it tests whether a round trip is identity, merely observationally equivalent, dissipative, hysteretic, or capable of returning hidden state to a reservoir.
+
+### 16.2 Energy is a family of typed quantities before it is a scalar total
+
+For each layer i, begin with an energy-accounting map E_i : X_i -> A_i, where A_i is the appropriate quantity space for that model. Do not force all A_i to be the same scalar field until a physically justified conversion or comparison map has been specified.
+
+A cross-layer accounting model may include:
+
+- energy stored in each material layer;
+- energy carried by fields or propagating modes;
+- work transferred across interfaces;
+- heat and entropy production;
+- chemical, elastic, gravitational, electromagnetic, nuclear, or other relevant internal reservoirs;
+- energy temporarily inaccessible to a selected observer;
+- energy exchanged with the environment;
+- uncertainty or calibration bounds in the measurements.
+
+Where a common accounting system is justified, introduce maps into a shared ledger space A and define a total only after stating the assumptions that make the sum meaningful. A residual in one observer's ledger is not automatically destruction, dissipation, or an upper bound. It may be an unmeasured channel, a changed reference frame, a conversion into another reservoir, or a failure of the chosen accounting map.
+
+### 16.3 Conditional conservation law, not an axiom imposed on every edge
+
+For a physically closed composite system with a valid common energy ledger, the familiar balance has the form:
+
+    E_total(after) = E_total(before).
+
+For an open subsystem, a ledger may instead read:
+
+    E_observed(after) - E_observed(before)
+      = E_in - E_out + E_exchange_with_unmodeled_layers.
+
+The last term must remain explicit until it is measured, derived, or bounded. Setting it to zero is an additional closure assumption. Likewise, declaring it nonnegative, bounded, or negligible requires evidence or a theorem under stated hypotheses.
+
+Conservation laws are powerful constraints, but their applicability depends on the system boundary, dynamics, symmetries, reference frame, and definition of the energy observable. This research must state those conditions. It must not generalize a local or model-specific conservation result into an unsupported universal bound on all possible layer translations.
+
+### 16.4 Translation maps need not preserve a chosen energy coordinate
+
+For an edge e : i -> j, define a discrepancy observable only after choosing a comparison map c_e : A_i -> A_j:
+
+    delta_e(x) = E_j(project_j(tau_e(x))) - c_e(E_i(x)).
+
+The value delta_e is not automatically energy lost or gained. It is a coordinate discrepancy relative to c_e. To interpret it physically, the model must include interface work, field flux, reservoirs, and the relevant measurement convention.
+
+A translation can preserve one invariant while changing another observable. It can also appear nonconservative under one projection while the enlarged system—including its environment or latent degrees of freedom—obeys a conservation law. Conversely, an apparently balanced scalar ledger can conceal a change in entropy, accessibility, coherence, or usable work.
+
+### 16.5 No fixed upper bound from present representational capacity
+
+The state spaces, number of layers, number of channels, and magnitude of admissible exchange are not to be capped merely because current devices or observers cannot instantiate or measure them. This is not a claim that arbitrary energy amplification is physically possible. It is a methodological rule: do not insert a bound without deriving it from an explicit physical theory, a declared model class, or an empirical measurement with a stated domain.
+
+Every proposed bound must be tagged as one of:
+- **theorem:** follows from stated mathematical assumptions;
+- **physical law application:** follows when the relevant physical theory and boundary conditions apply;
+- **empirical bound:** measured over a stated range and uncertainty;
+- **engineering bound:** imposed by a particular implementation;
+- **conjecture:** plausible but not established;
+- **unknown:** no justified bound is currently available.
+
+The absence of a known bound is not evidence of unbounded physical capacity. Equally, the absence of a known mechanism is not evidence that a broader model is impossible.
+
+### 16.6 Observer-relative accounting and latent reservoirs
+
+Let O_i be an observer on layer i. Its reading is a projection:
+
+    o_i : X_i -> Y_i.
+
+Two states can be indistinguishable under o_i while differing in energy-relevant degrees of freedom outside that observer's access. Therefore, an observer quotient is safe for energy feasibility only if the energy and exchange predicates factor through that quotient, or if a sound interval/bound can be proved for every represented equivalence class.
+
+A practical next step is to attach to each quotient class:
+- a certified interval for each measured energy coordinate;
+- a list of unresolved exchange channels;
+- the assumptions under which the interval is sound;
+- a refinement action that can split the class when new observations arrive.
+
+This gives an observer a way to say "not yet accounted for" without prematurely saying "lost", "zero", or "bounded".
+
+### 16.7 Research targets
+
+1. **Layered ledger composition:** prove that compatible edge ledgers compose along paths, and identify exactly which boundary terms survive.
+2. **Round-trip classification:** characterize identity, observational identity, hysteresis, dissipation, and latent-state return for translation cycles.
+3. **Observer-safe quotient:** prove when energy and feasibility predicates descend to a quotient; otherwise construct sound bounds or counterexamples.
+4. **Reservoir refinement:** show how adding an omitted layer or exchange channel changes a previous apparent imbalance.
+5. **Typed energy dimensions:** keep energy, power, heat flux, stored work, entropy, and information measures dimensionally distinct until a valid conversion is supplied.
+6. **No-premature-bound theorem discipline:** require every finite cap to identify its axioms, system boundary, and domain of validity.
+7. **Cross-layer viability:** extend the viability monitor to a network of coupled layers with shared reservoirs and delayed exchanges.
+8. **Representation/physics separation:** prove that a pure recoding of a fixed physical state does not itself imply physical energy transfer, while physical realization of that recoding may have a separate cost.
+
+The immediate objective is not to assert a novel energy source or evade known physics. It is to build an accounting language broad enough to represent known conservation laws, open-system exchange, observer ignorance, and genuinely unknown coupling mechanisms without confusing them.
+
+## 17. Updated modelling commitment
+
+The original resource vector remains useful for a specified computer:
+
+    R = (work, energy, memory, communication, time, precision, heat).
+
+For layered systems, replace the single energy coordinate with a structured state:
+
+    R_layered = (
+      {X_i, E_i, O_i}_{i in V},
+      {tau_e, interface_e, ledger_e}_{e in E},
+      reservoirs,
+      unresolved_channels,
+      global_constraints
+    ).
+
+Only after the layer graph, interfaces, and common accounting assumptions are explicit should a scalar planetary budget be computed. The conventional Earth-energy estimates in this note remain valid illustrations of present-day aggregate energy flows; they are not a ceiling on the mathematical state space or a proof that every possible cross-layer translation has been enumerated.
