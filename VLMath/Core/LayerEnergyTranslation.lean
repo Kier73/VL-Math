@@ -2,6 +2,8 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
 import VLMath.Core.RepresentationFamily
 
+universe u v wIndex
+
 /-!
 # Layered translation with an explicit exchange ledger
 
