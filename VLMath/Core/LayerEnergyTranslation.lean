@@ -102,14 +102,6 @@ theorem energy_budget_factors_iff_observer_invariant
         (energy x ≤ budget ↔ energy y ≤ budget) := by
   classical
   constructor
-  · intro hInvariant
-    let quotientPredicate : F.sourceQuotient → Prop :=
-      Quotient.lift (fun source => energy source ≤ budget) (by
-        intro x y hxy
-        exact propext (hInvariant x y hxy))
-    refine ⟨quotientPredicate, ?_⟩
-    intro source
-    rfl
   · rintro ⟨quotientPredicate, hFactors⟩ x y hxy
     have hQuotient :
         Quotient.mk F.setoid x = Quotient.mk F.setoid y :=
@@ -119,6 +111,14 @@ theorem energy_budget_factors_iff_observer_invariant
           quotientPredicate (Quotient.mk F.setoid y) := by
       rw [hQuotient]
     exact (hFactors x).symm.trans (hPredicate.trans (hFactors y))
+  · intro hInvariant
+    let quotientPredicate : F.sourceQuotient → Prop :=
+      Quotient.lift (fun source => energy source ≤ budget) (by
+        intro x y hxy
+        exact propext (hInvariant x y hxy))
+    refine ⟨quotientPredicate, ?_⟩
+    intro source
+    rfl
 
 end VLMath
 
