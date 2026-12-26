@@ -1,0 +1,79 @@
+import Mathlib.Data.Real.Basic
+
+/-!
+# Layered translation with an explicit exchange ledger
+
+This module isolates one deliberately modest algebraic fact: when two
+translations use a common energy ledger and their interface coordinates
+agree, their exchange terms compose additively.
+
+No positivity, finite upper bound, compactness, or fixed magnitude is assumed
+for the exchange function. This is an accounting identity under the declared
+common-ledger hypothesis, not a claim that every physical translation obeys
+that hypothesis.
+-/
+
+namespace VLMath
+
+/--
+A translation between two state spaces, together with energy coordinates
+expressed in one common real-valued ledger and an explicit signed exchange
+term. The exchange term is unrestricted: it may be positive, negative, or
+vary without a declared global bound.
+-/
+structure LayerEnergyTranslation (Source Target : Type*) where
+  translate : Source → Target
+  energyBefore : Source → ℝ
+  energyAfter : Target → ℝ
+  exchange : Source → ℝ
+  balance : ∀ source,
+    energyAfter (translate source) =
+      energyBefore source + exchange source
+
+/--
+Two adjacent translations compose when the energy coordinate measured at
+the first translation's output agrees with the coordinate used at the
+second translation's input.
+-/
+theorem LayerEnergyTranslation.compose_balance
+    {A B C : Type*}
+    (first : LayerEnergyTranslation A B)
+    (second : LayerEnergyTranslation B C)
+    (interface_agrees :
+      ∀ middle, first.energyAfter middle = second.energyBefore middle)
+    (source : A) :
+    second.energyAfter (second.translate (first.translate source)) =
+      first.energyBefore source + first.exchange source +
+        second.exchange (first.translate source) := by
+  calc
+    second.energyAfter (second.translate (first.translate source)) =
+        second.energyBefore (first.translate source) +
+          second.exchange (first.translate source) :=
+      second.balance (first.translate source)
+    _ = first.energyAfter (first.translate source) +
+          second.exchange (first.translate source) := by
+      rw [interface_agrees]
+    _ = first.energyBefore source + first.exchange source +
+          second.exchange (first.translate source) := by
+      rw [first.balance source]
+
+/--
+A chain of two translations has no additional unexplained term beyond the
+sum of its declared interface exchanges. This theorem makes no bound on
+either exchange term and does not assume that either term is nonnegative.
+-/
+theorem LayerEnergyTranslation.compose_exchange
+    {A B C : Type*}
+    (first : LayerEnergyTranslation A B)
+    (second : LayerEnergyTranslation B C)
+    (interface_agrees :
+      ∀ middle, first.energyAfter middle = second.energyBefore middle)
+    (source : A) :
+    second.energyAfter (second.translate (first.translate source)) -
+        first.energyBefore source =
+      first.exchange source + second.exchange (first.translate source) := by
+  rw [LayerEnergyTranslation.compose_balance
+    first second interface_agrees source]
+  ring
+
+end VLMath
