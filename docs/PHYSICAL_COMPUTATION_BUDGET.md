@@ -534,3 +534,56 @@ This creates a bridge to the existing finite-horizon observer and inverse-limit 
 6. Relate the inverse-limit path quotient to the state observer quotient, stating exactly which observation language is retained.
 
 The first formal theorem should be algebraic and assumption-transparent. Physical interpretation and empirical validation remain separate obligations.
+
+
+## 16. Computational capability is not identical to an energy coordinate
+
+A central conceptual separation is necessary. A translation can preserve computational capability without preserving a particular scalar energy coordinate, and equality of energy coordinates does not guarantee preservation of computational capability.
+
+For a layer state (s), define its finite-horizon observable behavior language (L(s)) as the set of traces that can be produced by admissible action sequences and the declared observer family. The language depends on the action alphabet, observer set, horizon, and acceptance criterion; those choices must be recorded.
+
+A translation (T:A\to B) is behavior-preserving relative to an observation map when every source trace can be matched by a target trace:
+
+`L_A(s) subseteq L_B(T(s)).`
+
+Equality gives observational equivalence. Reverse inclusion is a separate condition, not implied by forward preservation. This is a relational, task-facing notion of capacity; it is not a thermodynamic energy measurement.
+
+For stateful systems, the stronger approach is a simulation relation (R) between source and target states. A forward simulation requires:
+- related initial states;
+- preservation or matching of observable outputs;
+- every source transition to be matched by an admissible target transition;
+- the successor states to remain related.
+
+A bisimulation requires matching in both directions. Bisimulation is often stronger than necessary for preserving a one-way computational capability, but it is useful when claiming full behavioral equivalence.
+
+### 16.1 Why this matters for layered preservation
+
+A material translation might:
+- preserve all task-relevant traces while changing internal representation;
+- expose additional behaviors in the target;
+- preserve a selected observer family while changing unobserved degrees of freedom;
+- preserve the energy ledger while losing a computationally relevant distinction;
+- change the measured ledger while preserving the task language;
+- require an augmented reservoir state to preserve future behavior.
+
+These cases must not be collapsed into one scalar notion of efficiency. Track at least three independent questions: ledger balance, behavioral capability, and observer adequacy.
+
+### 16.2 Predictive state and minimal sufficient augmentation
+
+Given a transition system and observer language, define two states to be predictively equivalent when every future admissible action sequence yields the same observations. The quotient by this equivalence is a minimal state description for predicting the declared observations, under the chosen transition semantics.
+
+This is the natural bridge to the finite-horizon observer tower:
+- finite horizon (n): states agree on all probes up to depth (n);
+- increasing horizons: the equivalence relations refine;
+- limiting equivalence: states agree on every finite probe in the chosen language;
+- quotient: retain exactly the distinctions needed for future-observation prediction.
+
+This quotient need not identify microscopic states. It is minimal only relative to the declared probes and observations. Adding new observers or actions can refine it.
+
+The reservoir question can now be made sharper: does adding a candidate reservoir coordinate refine the state until the observed transition becomes Markovian? A sufficient exact condition is that the augmented transition is a well-defined function of the augmented current state. A quotient is predictive only if its equivalence relation is a transition congruence for the chosen actions.
+
+### 16.3 No premature capacity ceiling
+
+No fixed numerical upper bound on cross-layer preservation is introduced here. The formal model allows arbitrary carrier sets, arbitrary additive coordinate groups, and unrestricted exchange functions. The behavioral model compares trace languages and simulation relations rather than assigning a universal scalar capacity.
+
+This openness is not a claim that physical resources are unlimited. It means that any finite bound must be derived from explicit assumptions about a specified physical model, admissible controls, environment, observers, and time horizon. A bound for one model is not silently promoted to a theorem about all possible material translations.
