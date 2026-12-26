@@ -396,7 +396,9 @@ Only after the layer graph, interfaces, and common accounting assumptions are ex
 
 The existing VLMath.Core.RepresentationFamily development already contains the general quotient criterion RepresentationFamily.predicate_factors_iff_compatible: a source predicate descends to the observer quotient exactly when it is invariant on every pair of states that the observer family identifies. This is the right starting point for proving that a resource-feasibility predicate can safely be evaluated on an observer quotient.
 
-A new module, VLMath/Core/LayerEnergyTranslation.lean, adds a first algebraic ledger result:
+A new module, VLMath/Core/LayerEnergyTranslation.lean, adds a first algebraic ledger result and an observer-safety theorem:
+
+- a fixed energy-budget predicate factors through the observer quotient if and only if the observer never merges states on opposite sides of that budget (the theorem energy_budget_factors_iff_observer_invariant);
 
 - each translation declares its before/after energy coordinates and a signed exchange function;
 - adjacent translations compose when their interface energy coordinates agree;
