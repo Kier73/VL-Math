@@ -408,3 +408,53 @@ A new module, VLMath/Core/LayerEnergyTranslation.lean, adds a first algebraic le
 This formal result is deliberately conditional. It assumes a common real-valued energy ledger at the interface. It does not prove that arbitrary physical layers admit such a scalar ledger, nor does it assert that energy can be amplified without limit. Its purpose is to make the interface assumptions visible and prevent an unmodeled residual from being silently set to zero.
 
 **Verification status:** the new Lean source and root import were committed, and the repository file was fetched back to confirm the committed contents. No GitHub Actions run or status check was returned for the new source commit, so compilation and CI remain unverified. The prior inverse-limit commit's successful Lean and Python checks do not verify this new module.
+
+
+## 14. Typed ledgers and cross-layer translation
+
+A common scalar ledger is a useful special case, not a universal premise. Different material layers may expose different coordinate systems, units, state variables, or experimentally accessible observables. The formal module `VLMath/Core/LayerEnergyTranslation.lean` now includes a typed translation structure:
+
+- each source layer has an additive energy-coordinate type;
+- each target layer has its own additive coordinate type;
+- a declared additive map transports the source coordinate into the target coordinate;
+- a signed exchange term accounts for the declared interface contribution.
+
+For two adjacent translations, the composed balance transports the first interface exchange through the second coordinate map before adding the second exchange. The formal identity is conditional on intermediate-coordinate agreement. It does **not** assert that every physical interface admits such a map, that the map is unique, or that all relevant interactions are additive.
+
+The coordinate map is not assumed to be bounded, norm-preserving, order-preserving, positive, or surjective. This is intentional: those are possible properties to investigate in particular models, not universal axioms to impose on the research space.
+
+### 14.1 Reservoirs and hidden state
+
+A layer's state may be enlarged to include reservoirs, modes, internal degrees of freedom, and interface memory. If a balance appears not to close, the residual is initially an *unresolved accounting term*. It is not automatically energy destruction, creation, or a violation of conservation.
+
+A useful modeling progression is:
+
+1. write the observed-layer balance;
+2. retain the residual as an explicit unknown;
+3. introduce candidate reservoir coordinates only when justified;
+4. test whether an augmented balance closes;
+5. state the physical assumptions under which the augmented balance is conserved.
+
+This keeps observer incompleteness distinct from physical nonconservation.
+
+### 14.2 Path dependence and translation holonomy
+
+If a state can travel between two layers by multiple translation paths, compare the resulting target coordinates and states. A discrepancy between paths may indicate:
+- genuine path-dependent interaction;
+- an omitted reservoir or memory variable;
+- a coordinate calibration mismatch;
+- noncommuting transformations;
+- measurement error or finite-resolution effects.
+
+Do not force path independence. Instead define a path-comparison observable and investigate its invariants. In a suitable model, a closed translation loop may induce a nontrivial transformation of the internal state or ledger; this is a useful analogue of holonomy, not evidence of a new physical effect by itself.
+
+### 14.3 Open formal questions
+
+1. **Typed path composition:** generalize the two-edge theorem to arbitrary finite paths with dependent layer-specific coordinate types.
+2. **Reservoir closure:** characterize when adding a reservoir state turns an observed balance into an exact conserved quantity.
+3. **Path comparison:** formalize conditions for path independence and quantify the obstruction when two paths disagree.
+4. **Nonlinear interfaces:** replace additive coordinate maps with explicitly specified nonlinear coupling laws, without assuming a universal linearization.
+5. **Observer adequacy:** determine which finite family of layer observers can detect a budget violation or distinguish path-dependent outcomes.
+6. **Physical interpretation:** connect any formal coordinate map to calibrated operational quantities before treating it as a physical energy conversion.
+
+The current Lean theorem proves only the algebraic composition identity under its stated additive-map and interface-agreement assumptions. It does not prove reservoir closure, conservation across arbitrary matter, or any unbounded energy-preservation claim.
