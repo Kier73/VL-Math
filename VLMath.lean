@@ -81,3 +81,6 @@ import VLMath.Core.UniversalQ16BitVec32Soundness
 import VLMath.Auto.ChronoVLLoopSoundness
 import VLMath.Auto.TriangularNestedSoundness
 import VLMath.Core.ObserverUltrametric
+import VLMath.Core.Phase2DiscoveryDefs
+import VLMath.Core.Phase2DiscoverySoundness
+import VLMath.Examples.Phase2DiscoveryCertificates

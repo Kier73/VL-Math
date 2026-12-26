@@ -1,0 +1,26 @@
+{
+  "challenge_module": "FrozenPhase2DiscoverySpecs",
+  "solution_module": "VLMath.Core.Phase2DiscoverySoundness",
+  "theorem_names": [
+    "VLMath.Phase2Discovery.cube_and_conquer_unsat_sound",
+    "VLMath.Phase2Discovery.checkLRATTree_unsat_sound",
+    "VLMath.Phase2Discovery.checkCTLCert_non_halting_sound",
+    "VLMath.Phase2Discovery.checkTranslatedCyclerCert_non_halting_sound",
+    "VLMath.Phase2Discovery.hydra_init_reaches_canonical",
+    "VLMath.Phase2Discovery.hydra_macro_step_odd",
+    "VLMath.Phase2Discovery.hydra_macro_step_even_succ",
+    "VLMath.Phase2Discovery.hydra_macro_step_even_zero_halts",
+    "VLMath.Phase2Discovery.antihydra_init_reaches_canonical",
+    "VLMath.Phase2Discovery.antihydra_macro_step_even",
+    "VLMath.Phase2Discovery.antihydra_macro_step_odd_succ",
+    "VLMath.Phase2Discovery.antihydra_macro_step_odd_zero_halts",
+    "VLMath.Phase2Discovery.checkDMonoLowerCert_sound",
+    "VLMath.Phase2Discovery.checkDMonoUpperCert_sound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
