@@ -100,8 +100,25 @@ theorem energy_budget_factors_iff_observer_invariant
           energy source ≤ budget)) ↔
       ∀ x y, F.indistinguishable x y →
         (energy x ≤ budget ↔ energy y ≤ budget) := by
-  exact F.predicate_factors_iff_compatible
-    (fun source => energy source ≤ budget)
+  classical
+  constructor
+  · intro hInvariant
+    let quotientPredicate : F.sourceQuotient → Prop :=
+      Quotient.lift (fun source => energy source ≤ budget) (by
+        intro x y hxy
+        exact propext (hInvariant x y hxy))
+    refine ⟨quotientPredicate, ?_⟩
+    intro source
+    rfl
+  · rintro ⟨quotientPredicate, hFactors⟩ x y hxy
+    have hQuotient :
+        Quotient.mk F.setoid x = Quotient.mk F.setoid y :=
+      Quotient.sound hxy
+    have hPredicate :
+        quotientPredicate (Quotient.mk F.setoid x) ↔
+          quotientPredicate (Quotient.mk F.setoid y) := by
+      rw [hQuotient]
+    exact (hFactors x).symm.trans (hPredicate.trans (hFactors y))
 
 end VLMath
 
@@ -216,7 +233,20 @@ def compose
   exchange := fun source =>
     second.coordinateMap (first.exchange source) +
       second.exchange (first.translate source)
-  balance := compose_balance first second interface_agrees
+  balance := by
+    intro source
+    calc
+      second.energyAfter (second.translate (first.translate source)) =
+          (second.coordinateMap.comp first.coordinateMap)
+              (first.energyBefore source) +
+            second.coordinateMap (first.exchange source) +
+            second.exchange (first.translate source) :=
+        compose_balance first second interface_agrees source
+      _ = (second.coordinateMap.comp first.coordinateMap)
+              (first.energyBefore source) +
+            (second.coordinateMap (first.exchange source) +
+              second.exchange (first.translate source)) := by
+        rw [add_assoc]
 
 /-- The packaged composite retains the expected translated exchange. -/
 theorem compose_exchange
