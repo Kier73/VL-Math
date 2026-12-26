@@ -183,3 +183,27 @@ The central question becomes:
 > Can an infinite mathematical or computational system be understood as the dense image of its observable behaviour inside a compact space of all coherent finite-resolution states?
 
 This is the next target for definitions, counterexamples, Lean formalization, and independent review.
+
+
+## 11. A metric on the inverse limit
+
+The inverse limit admits its own canonical first-disagreement distance. For distinct coherent sequences q and r, let
+
+    m(q,r) := least n such that q_n != r_n,
+    d_hat(q,r) := 2^(-m(q,r)),
+
+and set d_hat(q,q) = 0.
+
+Coherence implies that once two coordinates differ, every later coordinate differs: equality at a later level would map to equality at the earlier level. Thus the least disagreement coordinate exists for every distinct pair.
+
+The standard first-disagreement argument gives the ultrametric inequality:
+
+    d_hat(q,s) <= max(d_hat(q,r), d_hat(r,s)).
+
+For source states, the first coordinate at which eta(x) and eta(y) differ is exactly the least distinguishing horizon delta(x,y). Therefore:
+
+    d_hat(eta_bar([x]), eta_bar([y])) = d(x,y).
+
+This is the isometric-embedding target. Since the inverse limit is compact and metrizable under the finite-level assumptions, it is complete. Combined with density, it would establish that the inverse limit is the metric completion of the observable quotient, not merely a compactification candidate.
+
+The proof must still be formalized in Lean, including the topology/metric compatibility and the isometry statement. The mathematical argument is elementary once the quotient tower and its inverse-limit topology are in place, but the formal interfaces should make the index conventions and zero-distance quotient explicit.
