@@ -196,4 +196,38 @@ theorem compose_net_exchange
   rw [compose_balance first second interface_agrees source]
   abel
 
+
+/--
+Compose two compatible typed translations into a single typed translation.
+This packages the two-edge balance theorem as a reusable arrow, so longer
+paths can be built by repeated composition. The interface agreement is an
+explicit argument rather than an implicit identification of coordinates.
+-/
+def compose
+    (first : TypedLayerEnergyTranslation A B EA EB)
+    (second : TypedLayerEnergyTranslation B C EB EC)
+    (interface_agrees :
+      ∀ middle, first.energyAfter middle = second.energyBefore middle) :
+    TypedLayerEnergyTranslation A C EA EC where
+  translate := fun source => second.translate (first.translate source)
+  energyBefore := first.energyBefore
+  energyAfter := second.energyAfter
+  coordinateMap := second.coordinateMap.comp first.coordinateMap
+  exchange := fun source =>
+    second.coordinateMap (first.exchange source) +
+      second.exchange (first.translate source)
+  balance := compose_balance first second interface_agrees
+
+/-- The packaged composite retains the expected translated exchange. -/
+theorem compose_exchange
+    (first : TypedLayerEnergyTranslation A B EA EB)
+    (second : TypedLayerEnergyTranslation B C EB EC)
+    (interface_agrees :
+      ∀ middle, first.energyAfter middle = second.energyBefore middle)
+    (source : A) :
+    (compose first second interface_agrees).exchange source =
+      second.coordinateMap (first.exchange source) +
+        second.exchange (first.translate source) := by
+  rfl
+
 end TypedLayerEnergyTranslation
