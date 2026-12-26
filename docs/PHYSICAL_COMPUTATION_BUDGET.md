@@ -587,3 +587,101 @@ The reservoir question can now be made sharper: does adding a candidate reservoi
 No fixed numerical upper bound on cross-layer preservation is introduced here. The formal model allows arbitrary carrier sets, arbitrary additive coordinate groups, and unrestricted exchange functions. The behavioral model compares trace languages and simulation relations rather than assigning a universal scalar capacity.
 
 This openness is not a claim that physical resources are unlimited. It means that any finite bound must be derived from explicit assumptions about a specified physical model, admissible controls, environment, observers, and time horizon. A bound for one model is not silently promoted to a theorem about all possible material translations.
+
+
+## 17. Predictive-state minimality and the memory boundary
+
+The observer and translation programmes meet at a useful theorem about state
+compression. Let a deterministic abstraction be a map
+
+`q : X \to Q`
+
+and let `step_a : X \to X` be the source transition for each admissible
+action `a`. Define its kernel by
+
+`x R_q y  iff  q(x) = q(y).`
+
+Assume:
+
+1. **Present-observation adequacy:** if `q(x) = q(y)`, then every current
+   observer in the declared family gives the same result on `x` and `y`.
+2. **Transition congruence:** if `q(x) = q(y)`, then
+   `q(step_a(x)) = q(step_a(y))` for every declared action `a`.
+
+Then equality under `q` implies equality under every finite future action
+word and every observer coordinate. In symbols,
+
+`R_q subseteq ~_future.`
+
+The proof is induction over action words: the base case is present-observation
+adequacy; the inductive step uses transition congruence to keep the abstract
+states equal after the first action, then applies the induction hypothesis to
+the remaining suffix.
+
+This gives a precise minimality statement. The all-future observer relation is
+the **coarsest transition-congruent refinement of the present observer
+kernel**. Any other deterministic abstraction that preserves current
+observations and has well-defined abstract transitions may keep additional
+distinctions, but it cannot merge states that the all-future observer can
+separate. Conversely, the future-observer quotient itself admits the induced
+action transitions, as established in `FutureObserver.lean`.
+
+The new theorem
+`RepresentationFamily.predictive_abstraction_refines_future` packages this
+criterion for an arbitrary abstract-state map. The general relation theorem
+and quotient transition construction remain in `FutureObserver.lean` and
+`FiniteHorizonObserver.lean`. The existing finite example in
+`Examples/FutureObserver.lean` is a witness: `(false, false)` and
+`(false, true)` agree under an observer of the first coordinate, but a
+transition that copies the second coordinate into the first distinguishes
+them. This is an exact finite counterexample, not a physical reservoir
+experiment.
+
+### 17.1 The memory boundary
+
+This result suggests a disciplined rule for computational memory:
+
+> A distinction may be discarded from predictive state only when no
+> admissible future action and no declared future observer can expose it.
+
+That rule is always relative to a declared action alphabet and observer
+family. A finite-horizon test establishes only horizon-relative safety. New
+actions, observers, external inputs, or mutable dependencies may refine the
+future kernel and make an earlier compression inadequate.
+
+This is directly relevant to several system architectures:
+
+- **Intelligent Emulation:** the emulator's compact state should preserve
+  every distinction that can affect future instruction execution, I/O,
+  control flow, or observable failure. The theorem gives a target for state
+  minimization; it does not prescribe a particular bytecode or emulator.
+- **E-CPU:** a checkpoint is sufficient only if resuming from it preserves
+  future execution and evidence behavior under the declared continuation
+  actions. Execution state alone may be insufficient when external
+  dependencies or source versions can change.
+- **FileVisor:** a resumable observation should retain the interpreter state,
+  verified observations, source identity/version evidence, and dependency
+  information needed for future reads. It need not silently materialize the
+  entire remote source, but it must revalidate when the source's identity or
+  mutability invalidates the checkpoint assumptions.
+- **In-Formation-Space:** a rolling cache can discard transient data when its
+  predictive contribution is represented elsewhere. Structural memory should
+  retain distinctions that still change future classification, action, or
+  measurement. This is a criterion for safe forgetting, not a claim that
+  current models can compute the exact quotient at scale.
+
+### 17.2 Three levels of compression claim
+
+Keep these claims separate:
+
+1. **Finite-horizon compression:** no distinction is exposed by the tested
+   action words up to depth `n`.
+2. **All-finite-future compression:** no finite word in the declared action
+   language exposes a distinction.
+3. **Physical-state completeness:** every physically relevant distinction is
+   represented.
+
+The first is a bounded certificate. The second is a mathematical statement
+relative to a fixed model and observer language. Neither implies the third.
+A future observer quotient is therefore a minimal predictive state for the
+specified task, not an assertion that the quotient exhausts physical reality.
