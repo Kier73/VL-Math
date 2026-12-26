@@ -390,3 +390,19 @@ For layered systems, replace the single energy coordinate with a structured stat
     ).
 
 Only after the layer graph, interfaces, and common accounting assumptions are explicit should a scalar planetary budget be computed. The conventional Earth-energy estimates in this note remain valid illustrations of present-day aggregate energy flows; they are not a ceiling on the mathematical state space or a proof that every possible cross-layer translation has been enumerated.
+
+
+## 18. Formal bridge now present in VL-Math
+
+The existing VLMath.Core.RepresentationFamily development already contains the general quotient criterion RepresentationFamily.predicate_factors_iff_compatible: a source predicate descends to the observer quotient exactly when it is invariant on every pair of states that the observer family identifies. This is the right starting point for proving that a resource-feasibility predicate can safely be evaluated on an observer quotient.
+
+A new module, VLMath/Core/LayerEnergyTranslation.lean, adds a first algebraic ledger result:
+
+- each translation declares its before/after energy coordinates and a signed exchange function;
+- adjacent translations compose when their interface energy coordinates agree;
+- the composite discrepancy is exactly the sum of the declared exchange terms along the path;
+- no positivity or finite upper bound is assumed for those exchange terms.
+
+This formal result is deliberately conditional. It assumes a common real-valued energy ledger at the interface. It does not prove that arbitrary physical layers admit such a scalar ledger, nor does it assert that energy can be amplified without limit. Its purpose is to make the interface assumptions visible and prevent an unmodeled residual from being silently set to zero.
+
+**Verification status:** the new Lean source and root import were committed, and the repository file was fetched back to confirm the committed contents. No GitHub Actions run or status check was returned for the new source commit, so compilation and CI remain unverified. The prior inverse-limit commit's successful Lean and Python checks do not verify this new module.
