@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
+import VLMath.Core.RepresentationFamily
 
 /-!
 # Layered translation with an explicit exchange ledger
@@ -78,3 +79,22 @@ theorem LayerEnergyTranslation.compose_exchange
   ring
 
 end VLMath
+
+/--
+A fixed energy-budget predicate can be evaluated on an observer quotient
+exactly when the observer never merges states on opposite sides of that
+budget. This is an application of the general predicate-factorization
+criterion for representation families.
+-/
+theorem energy_budget_factors_iff_observer_invariant
+    {S : Structure.{u}} {Index : Type wIndex}
+    (F : RepresentationFamily.{u, v, wIndex} S Index)
+    (energy : S.Carrier → ℝ) (budget : ℝ) :
+    (∃ quotientPredicate : F.sourceQuotient → Prop,
+      ∀ source,
+        (quotientPredicate (Quotient.mk F.setoid source) ↔
+          energy source ≤ budget)) ↔
+      ∀ x y, F.indistinguishable x y →
+        (energy x ≤ budget ↔ energy y ≤ budget) := by
+  exact F.predicate_factors_iff_compatible
+    (fun source => energy source ≤ budget)
