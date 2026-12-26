@@ -189,3 +189,76 @@ The strongest conclusion is:
 > Earth has an immense energy flow, but no finite energy budget can solve every describable problem. Some problems are undecidable; others require unbounded resources across their input families; and physically realizable computation is constrained by a coupled frontier of energy, time, matter, communication, precision, and heat.
 
 The useful research objective is to map this frontier and discover representations that preserve essential computational behaviour while reducing the resources needed to reach a correct result.
+
+
+## 13. Dynamic energy and heat-rejection model
+
+A planetary computer is not constrained only by the amount of energy it can collect. It must also dispose of entropy and waste heat while maintaining its physical state.
+
+A minimal storage-and-power model is:
+
+    dE_store/dt = eta_capture(t) P_capture(t)
+                  - P_compute(t)
+                  - P_aux(t)
+
+subject to:
+
+    0 <= E_store(t) <= E_store_max
+    0 <= P_capture(t) <= P_capture_max(t)
+    0 <= P_compute(t) <= P_compute_max(t)
+
+Here P_aux includes conversion, control, communication, and cooling-system power. The model is deliberately coarse; a real design must avoid double-counting cooling power and account for where each energy flow is measured.
+
+For a radiator of area A, emissivity epsilon, radiator temperature T_r, and effective background temperature T_bg, the ideal net radiative heat-rejection rate is:
+
+    Qdot_rad = epsilon sigma A (T_r^4 - T_bg^4)
+
+where sigma is the Stefan-Boltzmann constant. The steady-state requirement is:
+
+    Qdot_waste <= Qdot_rad
+
+This is an idealized radiative model. Real systems need geometry, view factors, conductive paths, radiator mass, temperature limits, and environmental coupling. It nevertheless exposes an important bottleneck: increasing computational power without increasing heat-rejection capacity causes the operating temperature to rise or forces throttling.
+
+## 14. Resource dynamics as a VL state-space model
+
+Define a resource state:
+
+    z(t) = (E_store, T_chip, M_live, S_garbage,
+            B_queue, p_error, A_radiator)
+
+and controls:
+
+    u(t) = (P_capture, P_compute, reversible_fraction,
+            parallelism, cooling_control, checkpoint_rate).
+
+A physical execution becomes a constrained dynamical system:
+
+    dz/dt = f(z,u,I)
+
+with admissible states:
+
+    z(t) in Omega_budget.
+
+The set Omega_budget is defined by energy conservation, maximum component temperature, memory capacity, communication capacity, error tolerance, and heat-rejection constraints.
+
+A computation is physically feasible over [0,T] only if there exists a control trajectory u(t) that:
+1. starts from an admissible initial state;
+2. follows the execution semantics and produces the required output;
+3. remains inside Omega_budget for the entire trajectory;
+4. reaches an accepting terminal state by the deadline.
+
+This is stronger than checking whether the total energy integral is large enough. A system can have sufficient total energy but fail because instantaneous power, memory, temperature, or communication constraints are violated.
+
+## 15. New theorem targets: feasibility certificates
+
+The resource-observer connection suggests certificates that are useful during execution, not just after it.
+
+- **Energy viability:** prove that remaining stored energy plus guaranteed future supply is sufficient for a lower bound on remaining work and auxiliaries.
+- **Thermal viability:** prove that the projected waste-heat rate can be rejected without crossing the maximum operating temperature.
+- **Memory viability:** prove that live state plus required checkpoints fits the memory budget.
+- **Communication viability:** prove that pending data movement can complete before its deadline under bandwidth and latency constraints.
+- **Joint viability:** establish that all resource constraints can be satisfied simultaneously, rather than checking each coordinate independently.
+
+A key caution: separate per-resource feasibility certificates do not necessarily imply joint feasibility because resources are coupled. The joint certificate must account for shared power, heat, and time budgets.
+
+This yields a more ambitious VL-Math objective: construct a sound, observer-based viability monitor that can certify a computation's remaining feasible region and identify which resource constraint will become active first.
