@@ -82,6 +82,8 @@ theorem LayerEnergyTranslation.compose_exchange
 
 end VLMath
 
+namespace VLMath
+
 /--
 A fixed energy-budget predicate can be evaluated on an observer quotient
 exactly when the observer never merges states on opposite sides of that
@@ -101,6 +103,7 @@ theorem energy_budget_factors_iff_observer_invariant
   exact F.predicate_factors_iff_compatible
     (fun source => energy source ≤ budget)
 
+end VLMath
 
 /-!
 ## Typed energy ledgers across material layers
