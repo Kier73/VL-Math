@@ -207,3 +207,16 @@ For source states, the first coordinate at which eta(x) and eta(y) differ is exa
 This is the isometric-embedding target. Since the inverse limit is compact and metrizable under the finite-level assumptions, it is complete. Combined with density, it would establish that the inverse limit is the metric completion of the observable quotient, not merely a compactification candidate.
 
 The proof must still be formalized in Lean, including the topology/metric compatibility and the isometry statement. The mathematical argument is elementary once the quotient tower and its inverse-limit topology are in place, but the formal interfaces should make the index conventions and zero-distance quotient explicit.
+
+
+### Resolution-loss bound for actions
+
+Let two inverse-limit profiles first disagree at coordinate m. Their input coordinates agree below m. Since output coordinate n is computed from input coordinate n+1, the two action images agree at every n with n+1 < m. Their first output disagreement is therefore no earlier than m-1.
+
+For the first-disagreement ultrametric this yields:
+
+    d_hat(T_a(q), T_a(r)) <= 2 * d_hat(q,r).
+
+The bound also holds when m is 0 or 1, since the metric is bounded by 1. Thus every extended action is 2-Lipschitz. By composition, a word of length k is at most 2^k-Lipschitz.
+
+This is a quantitative expression of the one-level resolution cost of an action. It should be formalized after the action maps and inverse-limit metric are defined. The bound is an upper bound, not a claim that every action realizes maximal resolution loss.
