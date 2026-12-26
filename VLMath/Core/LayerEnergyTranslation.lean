@@ -100,3 +100,97 @@ theorem energy_budget_factors_iff_observer_invariant
         (energy x ≤ budget ↔ energy y ≤ budget) := by
   exact F.predicate_factors_iff_compatible
     (fun source => energy source ≤ budget)
+
+
+/-!
+## Typed energy ledgers across material layers
+
+The common-real-ledger structure above is useful when a calibrated scalar
+coordinate is justified. This second structure does not require that choice.
+Each layer may use its own additive energy-coordinate type, and a translation
+carries an explicit additive map into the target layer's coordinate system.
+The map is not assumed to be an isometry, order-preserving, bounded, or
+surjective. Those properties must be established for a particular physical
+model rather than imposed universally.
+-/
+
+/--
+A translation between layers with potentially different additive energy
+coordinate spaces. The target-layer balance is expressed after applying the
+declared conversion map to the source coordinate and adding the signed
+interface exchange. The coordinate spaces may be chosen to include explicit
+reservoir or auxiliary-state coordinates.
+-/
+structure TypedLayerEnergyTranslation
+    (Source Target SourceEnergy TargetEnergy : Type*)
+    [AddCommGroup SourceEnergy] [AddCommGroup TargetEnergy] where
+  translate : Source → Target
+  energyBefore : Source → SourceEnergy
+  energyAfter : Target → TargetEnergy
+  coordinateMap : SourceEnergy →+ TargetEnergy
+  exchange : Source → TargetEnergy
+  balance : ∀ source,
+    energyAfter (translate source) =
+      coordinateMap (energyBefore source) + exchange source
+
+namespace TypedLayerEnergyTranslation
+
+variable {A B C EA EB EC : Type*}
+variable [AddCommGroup EA] [AddCommGroup EB] [AddCommGroup EC]
+
+/--
+Two typed translations compose across a calibrated intermediate coordinate.
+The first exchange is transported through the second layer's coordinate map;
+the second exchange is then added in the final layer's coordinates.
+No universal magnitude bound or positivity condition is assumed.
+-/
+theorem compose_balance
+    (first : TypedLayerEnergyTranslation A B EA EB)
+    (second : TypedLayerEnergyTranslation B C EB EC)
+    (interface_agrees :
+      ∀ middle, first.energyAfter middle = second.energyBefore middle)
+    (source : A) :
+    second.energyAfter (second.translate (first.translate source)) =
+      (second.coordinateMap.comp first.coordinateMap)
+          (first.energyBefore source) +
+        second.coordinateMap (first.exchange source) +
+        second.exchange (first.translate source) := by
+  calc
+    second.energyAfter (second.translate (first.translate source)) =
+        second.coordinateMap (second.energyBefore (first.translate source)) +
+          second.exchange (first.translate source) :=
+      second.balance (first.translate source)
+    _ = second.coordinateMap (first.energyAfter (first.translate source)) +
+          second.exchange (first.translate source) := by
+      rw [interface_agrees]
+    _ = second.coordinateMap
+          (first.coordinateMap (first.energyBefore source) +
+            first.exchange source) +
+          second.exchange (first.translate source) := by
+      rw [first.balance source]
+    _ = (second.coordinateMap.comp first.coordinateMap)
+          (first.energyBefore source) +
+          second.coordinateMap (first.exchange source) +
+          second.exchange (first.translate source) := by
+      simp only [map_add, AddMonoidHom.comp_apply]
+
+/--
+The net final-coordinate exchange of a two-layer path is the transported
+first exchange plus the second exchange. This identity is useful when
+comparing alternative paths through different material layers.
+-/
+theorem compose_net_exchange
+    (first : TypedLayerEnergyTranslation A B EA EB)
+    (second : TypedLayerEnergyTranslation B C EB EC)
+    (interface_agrees :
+      ∀ middle, first.energyAfter middle = second.energyBefore middle)
+    (source : A) :
+    second.energyAfter (second.translate (first.translate source)) -
+        (second.coordinateMap.comp first.coordinateMap)
+          (first.energyBefore source) =
+      second.coordinateMap (first.exchange source) +
+        second.exchange (first.translate source) := by
+  rw [compose_balance first second interface_agrees source]
+  abel
+
+end TypedLayerEnergyTranslation
