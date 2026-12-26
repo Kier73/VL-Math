@@ -1,0 +1,191 @@
+# Physical Computation Budget: Energy, Information, Time, and Decidability
+
+**Status:** mathematical research note and quantitative model. The physical bounds below are established principles or explicitly labeled estimates. The proposed VL-Math integration is a research programme, not a theorem about all physical computers.
+
+## 1. The question
+
+Can Earth supply enough energy to solve every computational problem that can be described?
+
+No, if "every problem" includes arbitrary descriptions, arbitrary input sizes, nonterminating computations, and uncomputable functions. There are independent barriers:
+
+1. **Computability:** some well-defined problems have no algorithm that solves all instances (for example, the general halting problem).
+2. **Finite resources:** Earth has finite usable energy, power, time, memory, and material resources over any finite interval.
+3. **Complexity:** computable problems can require resources that grow faster than any practical planetary budget as input size increases.
+4. **Physical implementation:** communication, heat rejection, error correction, precision, and fault tolerance impose costs beyond ideal logical operation counts.
+
+For a fixed instance of a computable problem whose algorithm halts, the required computation is finite in the abstract machine model. That does not imply that it fits within Earth's physical budget. Conversely, a problem may be computable but have no known efficient algorithm.
+
+## 2. Distinguish energy stock, energy flow, and usable work
+
+Let:
+- E_stock be an energy stock available for conversion;
+- P_in(t) be the power flow that can be captured;
+- eta(t) be the fraction converted into usable computational work;
+- E_compute be the energy allocated to computation.
+
+Then:
+
+    E_compute <= integral_0^T eta(t) P_in(t) dt + E_stock,usable
+
+The distinction matters. A large energy flow is not automatically a usable power supply. Capture infrastructure, storage, conversion losses, geography, ecological constraints, and heat rejection all matter.
+
+A useful planetary reference point is the Energy Institute's estimate of 592 EJ global total energy demand in 2024. Averaged over a 365.25-day year, this is about 18.8 TW. This is human energy use, not an estimate of all energy available on Earth.
+
+Earth intercepts approximately 174 PW of solar power at the top of the atmosphere. NASA describes the global-average incoming solar flux and the balance between absorbed and outgoing energy; roughly 29% of incoming solar energy is reflected in its cited energy-budget estimate. The incident solar flow is about 9,300 times the 18.8 TW human primary-energy average, but it is not a realistically capturable computing budget.
+
+## 3. Landauer: a bound on erasure, not on every operation
+
+For a logically irreversible erasure of one unbiased bit into a thermal bath at temperature T:
+
+    E_erase >= k_B T ln(2)
+
+At T = 300 K:
+
+    E_L = 2.871e-21 joules per erased bit.
+
+Using the entire 2024 human primary-energy flow as if it were available to a computer, converted with perfect efficiency and dissipated at 300 K, gives the illustrative ceiling:
+
+    erasures_per_second <= 18.8e12 / E_L
+                         ~= 6.53e33 erasures/second.
+
+Over the full year:
+
+    erasures_per_year <= 592e18 / E_L
+                       ~= 2.06e41 erasures/year.
+
+This is an idealized energy-to-erasure ratio, not a forecast, engineering estimate, or bound on all logical gates. Landauer's principle applies to logically irreversible information loss. Reversible logical operations can in principle avoid this per-operation erasure cost, although real finite-time, noisy, fault-tolerant systems still incur energetic and physical costs.
+
+If the full incident solar power at the top of the atmosphere (174 PW) could be captured and converted with impossible 100% efficiency, the same formal ratio would be about 6.06e37 300-K bit erasures per second. This is a deliberately extreme upper illustration, not a feasible deployment scenario.
+
+## 4. Time and dynamical speed
+
+Energy alone does not specify how fast a computer can evolve. Quantum speed limits constrain the rate of distinguishable state transitions in terms of the system's energy above its ground state (Margolus-Levitin) and/or energy spread (Mandelstam-Tamm).
+
+A commonly quoted Margolus-Levitin form is:
+
+    rate_orthogonal_transitions <= 2 E / (pi hbar)
+
+where E is the mean energy above the ground state under the relevant assumptions. This is not a direct conversion factor from annual energy consumption to useful algorithmic operations. It is a speed bound for a physical system with a specified energy budget. Parallelism, communication, memory access, and the mapping between physical transitions and algorithmic steps must be modeled separately.
+
+## 5. A resource vector for a computational problem
+
+Represent a problem instance I and algorithm A by a resource-demand vector:
+
+    R(A,I) = (W, E, M, B, T, Q, H)
+
+where:
+- W: logical work / transition count;
+- E: dissipated or supplied energy;
+- M: peak working memory;
+- B: communication volume or bandwidth-time demand;
+- T: elapsed time / critical-path depth;
+- Q: precision and error-correction overhead;
+- H: heat that must be rejected.
+
+A physical implementation is feasible only if all resource constraints are met:
+
+    E <= E_budget(T)
+    P(t) <= P_max(t)
+    M <= M_max
+    B <= B_max(T)
+    T <= T_deadline
+    H <= H_rejection(T)
+    error_probability <= epsilon_target
+
+The resource dimensions are coupled. More parallelism may reduce depth but increase peak power, memory, communication, and heat. Lower operating temperature may reduce the Landauer energy per erased bit but increases refrigeration and can slow thermalization; finite-time operation generally costs more than the quasistatic ideal.
+
+## 6. Complexity growth versus a finite planetary budget
+
+Let input size be n and let a selected algorithm require W(n) irreversible bit erasures. Under a simplified 300-K Landauer model:
+
+    E_min(n) >= W(n) k_B T ln(2).
+
+If instead the algorithm is implemented reversibly, this particular lower bound does not apply to every gate. One must account for the amount of information ultimately discarded, workspace cleanup, error correction, and finite-time dissipation.
+
+For a finite energy budget E_max, the irreversible-work condition gives:
+
+    W(n) <= E_max / (k_B T ln(2)).
+
+For any fixed finite E_max, there are input sizes beyond this threshold whenever W(n) is unbounded. Thus no fixed finite terrestrial energy budget can handle every input size for an unbounded-work problem under this irreversible implementation model.
+
+Even if energy per operation could be made arbitrarily small through reversible computation, finite time, finite memory, finite matter, finite communication speed, and undecidability remain independent constraints.
+
+## 7. Computability is a harder boundary than energy
+
+Energy can make a computation expensive; it cannot turn a non-computable function into a computable one.
+
+The halting problem gives a canonical example: there is no general algorithm that correctly decides, for every program and input, whether that program eventually halts. No finite or infinite energy allowance within the ordinary algorithmic model removes this impossibility.
+
+This gives a hierarchy of questions:
+
+1. Is the problem mathematically well-defined?
+2. Is it computable?
+3. Is there a terminating algorithm for this instance?
+4. What are its work, depth, memory, communication, and precision demands?
+5. Can a physical system realize those demands within the available energy, power, time, and heat budgets?
+
+The hierarchy prevents a common category error: confusing "not enough energy to finish" with "no algorithm exists."
+
+## 8. A planetary feasibility frontier
+
+For each problem instance I, define the feasible set:
+
+    F(I) = { (E,M,B,T,Q,H) :
+             there exists a physically admissible implementation
+             of I within those resource bounds }.
+
+The boundary of F(I) is a Pareto frontier. A design is dominated if another design uses no more of any resource and strictly less of at least one.
+
+For a family of instances indexed by n, define a planetary budget vector:
+
+    P_budget = (E_max, M_max, B_max, T_max, Q_max, H_max).
+
+The central question is not whether a single scalar "Earth energy" exceeds a scalar "computation cost." It is whether the resource-demand trajectory intersects the physically admissible budget region at every stage.
+
+This naturally suggests a VL-style observer: each observer measures one resource coordinate or invariant, while a joint observer determines whether the execution remains inside the feasible region.
+
+## 9. Proposed VL-Math connection
+
+The observer quotient and inverse-limit work can represent a computation's resource trajectory at increasing resolution.
+
+Candidate construction:
+- State: a machine configuration augmented with resource counters and physical-environment state.
+- Observers: logical work, irreversible information discarded, memory, communication, energy, power, elapsed time, temperature, and error probability.
+- Finite-horizon quotient: configurations indistinguishable under the chosen resource observers for all action sequences up to horizon n.
+- Observer refinement: increase horizon to reveal delayed costs and hidden resource dependencies.
+- Completion: coherent limiting resource profiles, if finite observer layers satisfy the required compactness hypotheses.
+
+The key research question is whether a resource-observer quotient can preserve enough information to certify feasibility and detect impending budget violation without retaining the entire microscopic machine state.
+
+This must be proven for explicit machine classes; it is not true automatically for arbitrary systems.
+
+## 10. Proposed theorems and experiments
+
+1. **Irreversible-work budget theorem:** formalize the Landauer-derived upper bound on erased bits for fixed bath temperature and energy budget.
+2. **Resource monotonicity:** show which resource counters are monotone under a specified operational semantics and identify reset/reclamation exceptions.
+3. **Parallelism trade-off:** compare work, depth, peak power, memory, communication, and heat for serial versus parallel execution.
+4. **Observer sufficiency:** prove that a chosen finite resource observer family is sufficient to decide budget feasibility for a bounded machine class.
+5. **No universal finite-budget solver:** formalize the distinction between unbounded instance families and a fixed finite physical budget, without claiming Landauer applies to reversible gates.
+6. **Reversible/irreversible accounting:** track garbage bits, uncomputation, and final discarded information separately.
+7. **Thermal model:** include finite-time dissipation and heat-rejection capacity rather than assuming a perfect 300-K bath.
+8. **Robustness:** include error-correction overhead and a target probability of correct output.
+
+## 11. Sources and assumptions
+
+- Energy Institute, *Statistical Review of World Energy 2025*: 2024 global energy demand reported as 592 EJ.
+- NASA Earth Observatory, *Climate and Earth's Energy Budget*: global-average solar flux and Earth energy balance.
+- Landauer principle: minimum heat for logically irreversible erasure, k_B T ln 2, under the stated thermal assumptions.
+- Margolus and Levitin, *The maximum speed of dynamical evolution* (1998): quantum speed limit based on mean energy above the ground state.
+- *Fundamental energy cost of finite-time parallelizable computing*, Nature Communications (2023): finite-time irreversible computation incurs dissipation beyond the quasistatic Landauer term.
+
+All numerical planetary comparisons are order-of-magnitude illustrations. They assume ideal conversion only where explicitly stated and do not account for the climate, ecology, infrastructure, or political constraints required to capture energy at planetary scale.
+
+## 12. Research conclusion
+
+There is no single answer to "how much computation can Earth do?" without specifying the algorithm, input, machine model, time horizon, operating temperature, reversibility, memory, communication, error target, and heat-rejection system.
+
+The strongest conclusion is:
+
+> Earth has an immense energy flow, but no finite energy budget can solve every describable problem. Some problems are undecidable; others require unbounded resources across their input families; and physically realizable computation is constrained by a coupled frontier of energy, time, matter, communication, precision, and heat.
+
+The useful research objective is to map this frontier and discover representations that preserve essential computational behaviour while reducing the resources needed to reach a correct result.
