@@ -3,6 +3,7 @@ import VLMath.Core.Representation
 import VLMath.Core.RepresentationTransformation
 import VLMath.Core.RepresentationFamily
 import VLMath.Core.RepresentationFamilyProduct
+import VLMath.Core.PresentationTransport
 import VLMath.Core.RepresentationFamilyDynamics
 import VLMath.Core.LayerEnergyTranslation
 import VLMath.Core.RepresentationFamilyEvolution
