@@ -55,7 +55,7 @@ theorem secondFactor_does_not_descend :
     intro index
     cases index
     rfl)
-  norm_num [secondLocalFactor] at hSame
+  simp [secondLocalFactor] at hSame
 
 /--
 Even the composite product fails to descend through the first observer:
@@ -69,7 +69,7 @@ theorem compositeLedger_does_not_descend :
     intro index
     cases index
     rfl)
-  norm_num [toyLeadingCoefficient, firstLocalFactor,
+  simp [toyLeadingCoefficient, firstLocalFactor,
     secondLocalFactor] at hSame
 
 /-- The joint two-coordinate family distinguishes every source state. -/
