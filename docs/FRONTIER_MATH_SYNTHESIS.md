@@ -481,3 +481,22 @@ Status: **verified lemma/theorem** (kernel-checked in Lean 4.36.0, 0 `sorry`).
      counter conservation (`Δb = 2N - 3·odds`), and exact soundness of exhaustive
      modular closed-invariant non-halting certificates (`d ∣ M`), certifying
      Frontier F14 (`vl.busy_beaver_2adic`).
+
+ 
+## Ninth synthesis: BSD arithmetic volumes, presentation transport, and local-global obstruction
+
+Status: **active research programme; structural mapping recorded, no new BSD theorem claimed.**
+
+The December 25, 2026 OpenAI Math release adds the strong BSD formula for elliptic curves over ℚ and a wider family of work on abelian varieties, synthetic arithmetic cohomology, periods, heights, regulators, L-functions, and Artin twists. The local source fork `Kier73/math` is synchronized with upstream commit `0364b3e06d1c3b91010358658966a9ae79491f15`.
+
+The source's `lean/docs/387.md` records the formalization scope. For elliptic curves over ℚ, the Lean assembly in `OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean` constructs finite generation, torsion and Tate–Shafarevich finiteness, the height pairing and lattice, minimal equation and Tamagawa data, analytic continuation/rank, and the leading-coefficient identity. Its assembly explicitly transports arithmetic values across changes of Weierstrass equation and identifies the regulator determinant. The comparator challenge file is a separate specification; its placeholders must not be confused with the implementation proof.
+
+The structural bridge into existing VL-MATH is unusually direct:
+
+- **Presentation invariance:** `Representation` and `RepresentationTransformation` can model the underlying curve separately from its equation, basis, and coordinate presentation. Prove invariance of a composite expression only after supplying the actual transport laws for its factors.
+- **Observer sufficiency:** `RepresentationFamily`, `ObserverQuotient`, and quotient dynamics provide the language for asking when partial analytic/arithmetic observations determine a target invariant. The source's higher-integer sampling and twist-cancellation example is a motivating test case, not a license to infer arbitrary L-functions from finite samples.
+- **Local-global obstruction:** Tate–Shafarevich classes motivate a local-section/global-gluing model. First formalize finite abstract covers and obstruction witnesses; do not identify a toy obstruction with Sha without proving the bridge.
+- **Typed measurement ledgers:** `LayerEnergyTranslation` may help model compositional transport of differently typed measurements. Arithmetic volume is not being identified with physical energy; normalization and units remain explicit.
+- **Twist actions:** finite group actions on exact functions or formal series provide a safe first prototype for equivariant observation and cancellation.
+
+The detailed staged plan, source links, candidate conjectures, and falsification obligations are in [BSD_STRUCTURAL_ADAPTATION.md](BSD_STRUCTURAL_ADAPTATION.md). The next formal work should begin with finite exact prototypes for presentation invariance, observer sufficiency, and twist cancellation, followed by a small local-to-global obstruction model. All source claims and formalization boundaries remain attributed and pinned.
