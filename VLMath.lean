@@ -18,6 +18,7 @@ import VLMath.Examples.Refinement
 import VLMath.Core.ObserverProduct
 import VLMath.Examples.ObserverProduct
 import VLMath.Examples.RepresentationFamily
+import VLMath.Examples.BSDObserverDescent
 import VLMath.Examples.RepresentationFamilyDynamics
 import VLMath.Examples.RepresentationFamilyEvolution
 import VLMath.Examples.TimeVaryingFutureObserver
