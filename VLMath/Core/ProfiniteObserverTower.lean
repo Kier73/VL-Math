@@ -51,9 +51,6 @@ def truncateHorizon {Label : Type wAction} (step : Label → S.Carrier → S.Car
 @[simp] theorem truncateHorizon_mk {Label : Type wAction}
     (step : Label → S.Carrier → S.Carrier) (depth : Nat) (x : S.Carrier) :
     F.truncateHorizon step depth (Quotient.mk _ x) = Quotient.mk _ x := by
-  unfold truncateHorizon
-  refine Quotient.inductionOn (Quotient.mk _ x) ?_
-  intro source
   rfl
 
 /--
