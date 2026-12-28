@@ -61,3 +61,12 @@ Those questions are distinct:
 The main research question is whether infinite systems have nontrivial
 observer completions and what structural conditions make those ideal points
 useful for emulation, prediction, or scientific computation.
+
+## Finite-level surjectivity (machine checked)
+
+The Lean module now proves two distinct finite-level statements:
+
+- `truncateHorizon_surjective`: every class at horizon `n` is the truncation of a class at horizon `n+1`.
+- `canonicalTowerCode_level_surjective`: every class in `Q_n` is attained by the depth-`n` coordinate of some canonical source-state tower code.
+
+These results justify surjectivity of the finite quotient maps and show that every finite-coordinate cylinder is hit at that coordinate. They do **not** imply that every coherent infinite tower is the code of one source state; the infinite realization question remains separate.
