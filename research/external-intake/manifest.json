@@ -345,36 +345,46 @@
       "source": {
         "repository": "Kier73/VL-Math",
         "upstream_repository": "Kier73/VL-Math",
-        "commit": "2e44c0098e5d1ecab0b899940c82ecc2cdd4c63d",
+        "commit": "12f49f02bd94644041dfd82cbfefec2acb532bd8",
         "license": "Repository license",
         "license_scope": "Existing VL-MATH project source; no external code copied by this intake.",
         "files": [
           "VLMath/Core/ProfiniteObserverTower.lean",
-          "VLMath/Core/FiniteHorizonObserver.lean"
+          "VLMath/Core/FiniteHorizonObserver.lean",
+          "lean-toolchain",
+          "lakefile.lean",
+          "lake-manifest.json"
         ]
       },
-      "evidence_status": "merged_native_result_ci_failed_repair_open",
+      "evidence_status": "merged_native_result_ci_passed",
       "claim": {
         "summary": "For every coherent observer tower and every finite depth, one source state has a canonical tower code agreeing with the tower at all levels up to that depth.",
         "scope": "The theorem canonicalTowerCode_matches_finite_prefix proves finite-prefix representability through the tower coherence equations. It does not prove that one source state realizes the entire infinite tower.",
-        "source_reported_status": "Merged in VL-MATH PR #12, but the Build Lean project check failed at the merge commit. A focused repair is open in PR #15; the exact-rational invariant-kernel check passed, while the repaired Lean build is still pending.",
+        "source_reported_status": "The theorem repair was merged in PR #15. The mainline Lean build and exact-rational invariant-kernel tests both passed on merge commit 12f49f02bd94644041dfd82cbfefec2acb532bd8. A separate #print axioms report is pending.",
         "formalization": {
           "project_path": "VLMath/Core/ProfiniteObserverTower.lean",
-          "lean_toolchain": null,
-          "mathlib_revision": null,
+          "lean_toolchain": "leanprover/lean4:v4.36.0",
+          "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
           "challenge_module": null,
           "solution_module": "VLMath.RepresentationFamily.canonicalTowerCode_matches_finite_prefix",
           "theorem_names": [
             "VLMath.RepresentationFamily.canonicalTowerCode_matches_finite_prefix"
           ],
           "permitted_axioms": [],
-          "independent_kernel": null,
-          "source_build_policy": "Treat as merged mainline source; confirm the exact mainline build and axiom report before using it as a dependency of new external-intake theorems.",
+          "independent_kernel": false,
+          "source_build_policy": "Mainline Lean build and exact-rational invariant-kernel tests passed on the pinned merge commit. The external audit workflow now builds this module and captures #print axioms; do not treat the empty permitted_axioms array as a zero-axiom claim until that report is reviewed.",
           "notes": [
             "This is a useful mathematical anchor for finite, provenance-bounded evidence slices.",
             "It must not be overextended into global infinite-tower realizability or compactness.",
-            "No theorem-specific axiom report has been captured yet; the empty permitted_axioms array is not a zero-axiom assertion."
-          ]
+            "No theorem-specific axiom report has been captured yet; the empty permitted_axioms array is not a zero-axiom assertion.",
+            "PR #15 repaired the proof/test boundary and was merged; mainline build and exact-rational kernel checks passed on merge commit 12f49f02bd94644041dfd82cbfefec2acb532bd8."
+          ],
+          "lean_toolchain_sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+          "lakefile_sha": "83239de230cdf15a0ae6c208dc6ff6d5eca8702d",
+          "lake_manifest_sha": "c02e0b259081bb62c9e3d373dc5890b3fa9a920b",
+          "build_status": "passed",
+          "comparator_status": "not_run",
+          "axiom_audit_status": "pending"
         }
       },
       "limitations": [
