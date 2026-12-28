@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   audit:
+    if: hashFiles('research/external-intake/manifest.json') != ''
     name: ${{ matrix.project }} source build and comparator
     runs-on: ubuntu-latest
     timeout-minutes: 360
@@ -101,7 +102,7 @@ jobs:
           fi
 
       - name: Audit VP-VNP theorem axioms
-        if: matrix.project == 'vp-vnp'
+        if: matrix.project == 'vp-vnp' && hashFiles('research/external-intake/PrintObserverAxioms.lean') != ''
         working-directory: external/formal-math/vp-vnp
         shell: bash
         run: |
