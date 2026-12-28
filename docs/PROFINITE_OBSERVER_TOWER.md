@@ -1,6 +1,6 @@
 # Profinite Observer Towers
 
-**Status:** finite-level construction and surjectivity lemmas verified under Lean CI; infinite realization remains open.
+**Status:** finite-level construction and surjectivity lemmas are Lean-verified; the new finite-prefix theorem is undergoing a proof repair. Infinite realization remains open.
 
 ## Construction
 
@@ -73,7 +73,7 @@ The Lean module now proves two distinct finite-level statements:
 These results justify surjectivity of the finite quotient maps and show that every finite-coordinate cylinder is hit at that coordinate. They do **not** imply that every coherent infinite tower is the code of one source state; the infinite realization question remains separate.
 
 
-## Finite-prefix approximation (machine checked)
+## Finite-prefix approximation (proof repair pending)
 
 The theorem `canonicalTowerCode_matches_finite_prefix` states that for every
 coherent tower and every finite depth n, there exists one source state whose
@@ -81,7 +81,7 @@ canonical tower code agrees with that tower at every coordinate up to n. The
 proof chooses a representative at level n and repeatedly applies the
 coherence equations to truncate the equality to lower levels.
 
-This is stronger than checking a single coordinate: it proves that every
+The intended result is stronger than checking a single coordinate: it proves that every
 finite cylinder around a coherent tower point is hit by the canonical source
 image. It therefore supplies the algebraic core of density in the inverse-limit
 cylinder topology. It still does not produce one source state matching all
