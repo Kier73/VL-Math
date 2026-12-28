@@ -131,7 +131,8 @@ theorem canonicalTowerCode_matches_finite_prefix {Label : Type wAction}
         have hAtNext :
             (F.canonicalTowerCode step x).level (nextLevel + 1) =
               tower.level (nextLevel + 1) := by
-          simpa [hIndex] using hPrevious
+          rw [← hIndex]
+          exact hPrevious
         have hTruncated := congrArg (F.truncateHorizon step nextLevel) hAtNext
         rw [(F.canonicalTowerCode step x).coherent nextLevel,
           tower.coherent nextLevel] at hTruncated
@@ -139,7 +140,8 @@ theorem canonicalTowerCode_matches_finite_prefix {Label : Type wAction}
   intro level hLevel
   have h := hdown (depth - level) (Nat.sub_le _ _)
   have hIndex : depth - (depth - level) = level := by omega
-  simpa [hIndex] using h
+  rw [hIndex] at h
+  exact h
 
 /--
 Two source states have the same inverse-limit code exactly when every finite
