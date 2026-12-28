@@ -54,16 +54,17 @@
           ],
           "formalization_catalog_path": "lean/formalization.yaml",
           "formalization_catalog_version": "v0.4",
-          "formalization_catalog_sha": "326f0586f9d35c2d46e40f3f18b5d1e84a4c6c2e",
-          "lakefile_sha": "9261f4c9a52b4b4e1e6e0d5b8c3f4a2d9f7b6c10",
-          "lake_manifest_sha": "96a8d3e5f4c1b2a09e8d7c6b5a4f3e2d1c0b9a87",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
           "comparator_config": "lean/ComparatorChallenges/UniqueGamesTheorem.json",
           "comparator_config_sha": "9eafa9cbbd76b1d3bbaa0ad85fe3a6af483cd78b",
           "challenge_file_sha": "5e0e18daac92b039a30dc500decc576b91fddb91",
           "solution_file_sha": "5f568e978156537b8ed92bcceb02943b2751a898",
           "build_status": "not_run",
           "comparator_status": "not_run",
-          "axiom_audit_status": "not_run"
+          "axiom_audit_status": "not_run",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
         }
       },
       "limitations": [
@@ -443,9 +444,9 @@
           ],
           "formalization_catalog_path": "lean/formalization.yaml",
           "formalization_catalog_version": "v0.4",
-          "formalization_catalog_sha": "326f0586f9d35c2d46e40f3f18b5d1e84a4c6c2e",
-          "lakefile_sha": "9261f4c9a52b4b4e1e6e0d5b8c3f4a2d9f7b6c10",
-          "lake_manifest_sha": "96a8d3e5f4c1b2a09e8d7c6b5a4f3e2d1c0b9a87",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
           "comparator_config": "lean/ComparatorChallenges/BSD.json",
           "comparator_config_sha": "4cd80d86e09143bf9c226a3ecd0c3e698abeb920",
           "challenge_file_sha": "c3ea383b41d990a4c104ffecf493d81a6cd90494",
@@ -454,7 +455,8 @@
           "source_paper_path": "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf",
           "build_status": "pending",
           "comparator_status": "pending",
-          "axiom_audit_status": "pending"
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
         },
         "limitations": [
           "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
@@ -526,9 +528,9 @@
           ],
           "formalization_catalog_path": "lean/formalization.yaml",
           "formalization_catalog_version": "v0.4",
-          "formalization_catalog_sha": "326f0586f9d35c2d46e40f3f18b5d1e84a4c6c2e",
-          "lakefile_sha": "9261f4c9a52b4b4e1e6e0d5b8c3f4a2d9f7b6c10",
-          "lake_manifest_sha": "96a8d3e5f4c1b2a09e8d7c6b5a4f3e2d1c0b9a87",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
           "comparator_config": "lean/ComparatorChallenges/StrongBSD.json",
           "comparator_config_sha": "90c7981233a5b4b653cff573c767acc4f77434d7",
           "challenge_file_sha": "33ae176bb407cab59ef944c658bd198a4d292b4d",
@@ -537,7 +539,8 @@
           "source_paper_path": "preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf",
           "build_status": "pending",
           "comparator_status": "pending",
-          "axiom_audit_status": "pending"
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
         },
         "limitations": [
           "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
@@ -612,9 +615,9 @@
           ],
           "formalization_catalog_path": "lean/formalization.yaml",
           "formalization_catalog_version": "v0.4",
-          "formalization_catalog_sha": "326f0586f9d35c2d46e40f3f18b5d1e84a4c6c2e",
-          "lakefile_sha": "9261f4c9a52b4b4e1e6e0d5b8c3f4a2d9f7b6c10",
-          "lake_manifest_sha": "96a8d3e5f4c1b2a09e8d7c6b5a4f3e2d1c0b9a87",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
           "comparator_config": "lean/ComparatorChallenges/NumberFieldBSD.json",
           "comparator_config_sha": "4ef38c0048aace24057b145f387aeb6a8a604f34",
           "challenge_file_sha": "9def5259b3d47525b1ad6841790dbe6d875de410",
@@ -623,7 +626,8 @@
           "source_paper_path": "preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf",
           "build_status": "pending",
           "comparator_status": "pending",
-          "axiom_audit_status": "pending"
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
         },
         "limitations": [
           "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
@@ -697,9 +701,9 @@
           ],
           "formalization_catalog_path": "lean/formalization.yaml",
           "formalization_catalog_version": "v0.4",
-          "formalization_catalog_sha": "326f0586f9d35c2d46e40f3f18b5d1e84a4c6c2e",
-          "lakefile_sha": "9261f4c9a52b4b4e1e6e0d5b8c3f4a2d9f7b6c10",
-          "lake_manifest_sha": "96a8d3e5f4c1b2a09e8d7c6b5a4f3e2d1c0b9a87",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
           "comparator_config": "lean/ComparatorChallenges/FCStrongBSD.json",
           "comparator_config_sha": "deb167e064f81c6e1b7f468677adcfd4744fa0cd",
           "challenge_file_sha": "8e8fb579779532b81b3d2144a49ec14d38d9b9c5",
@@ -708,7 +712,8 @@
           "source_paper_path": "preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf",
           "build_status": "pending",
           "comparator_status": "pending",
-          "axiom_audit_status": "pending"
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
         },
         "limitations": [
           "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
@@ -779,9 +784,9 @@
           ],
           "formalization_catalog_path": "lean/formalization.yaml",
           "formalization_catalog_version": "v0.4",
-          "formalization_catalog_sha": "326f0586f9d35c2d46e40f3f18b5d1e84a4c6c2e",
-          "lakefile_sha": "9261f4c9a52b4b4e1e6e0d5b8c3f4a2d9f7b6c10",
-          "lake_manifest_sha": "96a8d3e5f4c1b2a09e8d7c6b5a4f3e2d1c0b9a87",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
           "comparator_config": "lean/ComparatorChallenges/EquivariantBSDRank.json",
           "comparator_config_sha": "44d9fa1fc54576f18f4decdb69d071dac94f13d6",
           "challenge_file_sha": "092df1c8eb2248dffa1cfb6904a50cd6aa26552c",
@@ -790,7 +795,8 @@
           "source_paper_path": "preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf",
           "build_status": "pending",
           "comparator_status": "pending",
-          "axiom_audit_status": "pending"
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
         },
         "limitations": [
           "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
