@@ -1,3 +1,4 @@
+import Mathlib.Tactic
 import VLMath.Core.FiniteHorizonObserver
 
 /-!
@@ -94,6 +95,51 @@ theorem canonicalTowerCode_level_surjective {Label : Type wAction}
   refine Quotient.inductionOn q ?_
   intro x
   exact ⟨x, rfl⟩
+
+/--
+Every finite prefix of a coherent observer tower is represented by one
+source state: choose a representative at the deepest requested horizon and
+truncate it through the coherence equations. This is the algebraic
+cylinder-density statement; it does not imply realization of the entire
+infinite tower by one source state.
+-/
+theorem canonicalTowerCode_matches_finite_prefix {Label : Type wAction}
+    (step : Label → S.Carrier → S.Carrier)
+    (tower : F.ObserverTower step) (depth : Nat) :
+    ∃ x : S.Carrier, ∀ level, level ≤ depth →
+      (F.canonicalTowerCode step x).level level = tower.level level := by
+  obtain ⟨x, hDepth⟩ :=
+    F.canonicalTowerCode_level_surjective step depth (tower.level depth)
+  refine ⟨x, ?_⟩
+  have hdown : ∀ distance, distance ≤ depth →
+      (F.canonicalTowerCode step x).level (depth - distance) =
+        tower.level (depth - distance) := by
+    intro distance
+    induction distance with
+    | zero =>
+        intro _
+        simpa using hDepth
+    | succ distance ih =>
+        intro hBound
+        have hPreviousBound : distance ≤ depth :=
+          Nat.le_of_succ_le hBound
+        have hPrevious := ih hPreviousBound
+        let nextLevel := depth - (distance + 1)
+        have hIndex : depth - distance = nextLevel + 1 := by
+          dsimp [nextLevel]
+          omega
+        have hAtNext :
+            (F.canonicalTowerCode step x).level (nextLevel + 1) =
+              tower.level (nextLevel + 1) := by
+          simpa [hIndex] using hPrevious
+        have hTruncated := congrArg (F.truncateHorizon step nextLevel) hAtNext
+        rw [(F.canonicalTowerCode step x).coherent nextLevel,
+          tower.coherent nextLevel] at hTruncated
+        exact hTruncated
+  intro level hLevel
+  have h := hdown (depth - level) (Nat.sub_le _ _)
+  have hIndex : depth - (depth - level) = level := by omega
+  simpa [hIndex] using h
 
 /--
 Two source states have the same inverse-limit code exactly when every finite
