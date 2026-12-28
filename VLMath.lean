@@ -87,3 +87,4 @@ import VLMath.Core.ObserverUltrametric
 import VLMath.Core.Phase2DiscoveryDefs
 import VLMath.Core.Phase2DiscoverySoundness
 import VLMath.Examples.Phase2DiscoveryCertificates
+import VLMath.Core.ProfiniteObserverTower
