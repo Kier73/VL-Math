@@ -247,7 +247,8 @@
           "notes": [
             "The repository is a shared library; formalized papers live in separate formal-papers-period repositories.",
             "A megatheorem is not a proved theorem merely because a downstream theorem compiles.",
-            "The source explicitly warns that formalized statements and informal-to-formal translations can contain mistakes."
+            "The source explicitly warns that formalized statements and informal-to-formal translations can contain mistakes.",
+            "The empty permitted_axioms array means no theorem-specific axiom set has been selected or audited; it is not a zero-axiom assertion."
           ]
         }
       },
@@ -353,7 +354,8 @@
           "source_build_policy": "Treat as merged mainline source; confirm the exact mainline build and axiom report before using it as a dependency of new external-intake theorems.",
           "notes": [
             "This is a useful mathematical anchor for finite, provenance-bounded evidence slices.",
-            "It must not be overextended into global infinite-tower realizability or compactness."
+            "It must not be overextended into global infinite-tower realizability or compactness.",
+            "No theorem-specific axiom report has been captured yet; the empty permitted_axioms array is not a zero-axiom assertion."
           ]
         }
       },
