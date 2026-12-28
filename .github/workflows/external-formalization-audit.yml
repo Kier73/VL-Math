@@ -18,7 +18,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate-intake-manifest:
+    name: Validate provenance intake manifest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout intake
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install JSON Schema validator
+        run: python -m pip install --disable-pip-version-check jsonschema==4.23.0
+      - name: Validate manifest against versioned schema
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import jsonschema
+
+          manifest = json.loads(Path("research/external-intake/manifest.json").read_text())
+          schema = json.loads(Path("research/external-intake/schema.json").read_text())
+          jsonschema.Draft202012Validator.check_schema(schema)
+          jsonschema.validate(manifest, schema)
+          print(f"Validated {len(manifest['records'])} intake records against schema {manifest['schema_version']}")
+          PY
+
   audit:
+    needs: validate-intake-manifest
     if: hashFiles('research/external-intake/manifest.json') != ''
     name: ${{ matrix.project }} source build and comparator
     runs-on: ubuntu-latest
@@ -137,6 +163,7 @@ jobs:
 
 
   openai-math-bsd-audit:
+    needs: validate-intake-manifest
     if: hashFiles('research/external-intake/manifest.json') != ''
     name: OpenAI math BSD proof-family audit
     runs-on: ubuntu-latest
