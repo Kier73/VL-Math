@@ -118,6 +118,7 @@ jobs:
         shell: bash
         run: |
           lake exe cache get
+          lake build VLMath.Core.ProfiniteObserverTower
           lake env lean research/external-intake/PrintObserverAxioms.lean 2>&1 | tee "$RUNNER_TEMP/vlmath-observer-axioms.log"
 
       - name: Upload build, axiom and comparator logs
