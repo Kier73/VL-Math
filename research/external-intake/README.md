@@ -34,6 +34,12 @@ The `3sum-apsp` project formalizes five headline claims about a specific word-RA
 
 This project is an excellent test case for preserving machine models, input conventions, quantifiers, exponents, and exclusions during mathematical translation.
 
+## Reproduction workflow
+
+`.github/workflows/external-formalization-audit.yml` reads the pinned fork commit directly from `manifest.json`, checks out the exact `Kier73/formal-math` revision, and runs each project's pinned Lean build. It also runs the source Palomar Comparator/nanoda acceptance script for every declared configuration; the VP-VNP job additionally captures `PrintAxioms.lean`. The workflow runs when this intake changes, on mainline updates, and by manual dispatch. It provides an independent CI execution path even if Actions are unavailable on the external fork itself.
+
+The workflow's tool pins are explicit: elan v4.2.3, the source repository's Comparator, nanoda and landrun commits, plus the toolchain-matched lean4export release resolved by the source script. Logs are retained as workflow artifacts.
+
 ## Intake rules
 
 1. A manuscript, formal statement, proof module, source CI result, independently checked proof, and VL-MATH accepted result are different states.
