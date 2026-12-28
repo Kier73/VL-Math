@@ -230,6 +230,10 @@
                       "failed",
                       "not_run"
                     ]
+                  },
+                  "lean_toolchain_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
                   }
                 },
                 "additionalProperties": false
