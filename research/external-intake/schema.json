@@ -10,7 +10,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "snapshot_date": {
       "type": "string",
@@ -90,7 +90,9 @@
               "shared_library_only",
               "source_inspected_not_executed",
               "merged_native_result_ci_unconfirmed",
-              "merged_native_result_ci_failed_repair_open"
+              "merged_native_result_ci_failed_repair_open",
+              "independently_reproduced_machine_checked_proof",
+              "merged_native_result_ci_passed"
             ]
           },
           "claim": {
@@ -165,6 +167,69 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "formalization_catalog_path": {
+                    "type": "string"
+                  },
+                  "formalization_catalog_version": {
+                    "type": "string"
+                  },
+                  "formalization_catalog_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "lakefile_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "lake_manifest_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "comparator_config": {
+                    "type": "string"
+                  },
+                  "comparator_config_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "challenge_file_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "solution_file_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "source_paper_title": {
+                    "type": "string"
+                  },
+                  "source_paper_path": {
+                    "type": "string"
+                  },
+                  "build_status": {
+                    "enum": [
+                      "pending",
+                      "passed",
+                      "failed",
+                      "not_run"
+                    ]
+                  },
+                  "comparator_status": {
+                    "enum": [
+                      "pending",
+                      "passed",
+                      "failed",
+                      "not_run"
+                    ]
+                  },
+                  "axiom_audit_status": {
+                    "enum": [
+                      "pending",
+                      "passed",
+                      "failed",
+                      "not_run"
+                    ]
                   }
                 },
                 "additionalProperties": false
