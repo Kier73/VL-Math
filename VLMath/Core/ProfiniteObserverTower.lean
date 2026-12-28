@@ -39,11 +39,13 @@ determines a unique class at depth n.
 def truncateHorizon {Label : Type wAction} (step : Label → S.Carrier → S.Carrier)
     (depth : Nat) :
     F.HorizonQuotient step (depth + 1) → F.HorizonQuotient step depth :=
-  Quotient.map'
-    (fun source : S.Carrier => source)
+  Quotient.lift
+    (fun source : S.Carrier =>
+      (Quotient.mk _ source : F.HorizonQuotient step depth))
     (by
       intro x y h
-      exact F.boundedActionFuture_monotone step (Nat.le_succ depth) h)
+      exact Quotient.sound
+        (F.boundedActionFuture_monotone step (Nat.le_succ depth) h))
 
 /-- Truncation of a represented source state is its shallower class. -/
 @[simp] theorem truncateHorizon_mk {Label : Type wAction}
