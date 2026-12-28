@@ -25,7 +25,7 @@
       "claim": {
         "summary": "Family 102 contains the Unique Games Theorem and companion approximation-hardness results for Max-Cut, Vertex Cover, Min-UnCut, and directed feedback vertex set.",
         "scope": "The Unique Games formalization describes a deterministic polynomial-time reduction from binary 3SAT to nonempty unweighted simple bipartite Unique Games, with fixed alphabet depending on the error parameters, completeness at least 1-epsilon and soundness at most delta. Companion reductions establish the stated approximation thresholds.",
-        "source_reported_status": "The source repository includes a formalization catalogue entry and a Comparator configuration. Its family-specific documentation describes the intended scope.",
+        "source_reported_status": "The source repository includes a formalization catalogue entry and a Comparator configuration. Its family-specific documentation describes the intended scope. No GitHub check-run records were attached to the pinned OpenAI/math commit at snapshot time.",
         "formalization": {
           "project_path": "lean/",
           "lean_toolchain": null,
@@ -93,7 +93,7 @@
       "claim": {
         "summary": "The project states superpolynomial arithmetic-circuit lower bounds for the Hamiltonian cycle polynomial over every field and for the permanent outside characteristic two; it derives VP as a proper subset of VNP and a noncontainment result for the closure of VP.",
         "scope": "The formal statement concerns arithmetic circuit size greater than m^(c (log_2 m)^(1/3)) for sufficiently large m, with the permanent restriction at characteristic two. It is an algebraic complexity result.",
-        "source_reported_status": "The source README says the Lean proofs are checked and reports no human mathematician has checked the paper or proof. The project declares a comparator configuration with nanoda enabled.",
+        "source_reported_status": "The source README says the Lean proofs are checked and reports no human mathematician has checked the paper or proof. The project declares a comparator configuration with nanoda enabled. No GitHub check-run records were attached to the pinned formal-math fork commit at snapshot time; the source workflow exists, but this intake has not observed a completed run for that commit.",
         "formalization": {
           "project_path": "vp-vnp",
           "lean_toolchain": "leanprover/lean4:v4.33.1",
@@ -166,7 +166,7 @@
       "claim": {
         "summary": "The project formalizes five headline word-RAM claims, including Exact Triangle, 3SUM, min-plus matrix product, APSP, and zero-weight k-Clique.",
         "scope": "The README reports exponents 3-0.0017 for Exact Triangle, 1.9992 for 3SUM, 2.99942 for min-plus product and APSP, and a k-dependent exponent for zero-weight k-Clique. The formal statement fixes a specific word-RAM model and explicit input/output conventions.",
-        "source_reported_status": "The source README says the five headline claims are proved and describes two Comparator configurations with nanoda enabled. It also explicitly distinguishes the headline word-RAM claims from broader statements in the paper that are not proved for a machine.",
+        "source_reported_status": "The source README says the five headline claims are proved and describes two Comparator configurations with nanoda enabled. It also explicitly distinguishes the headline word-RAM claims from broader statements in the paper that are not proved for a machine. No GitHub check-run records were attached to the pinned formal-math fork commit at snapshot time; the source workflow exists, but this intake has not observed a completed run for that commit.",
         "formalization": {
           "project_path": "3sum-apsp",
           "lean_toolchain": "leanprover/lean4:v4.33.1",
@@ -233,7 +233,7 @@
       "claim": {
         "summary": "PaperLib is a reusable Lean 4 library of mathematical definitions, structures, and theorems built on Mathlib and TauCeti.",
         "scope": "Use as a dependency and discovery source for candidate definitions and established library theorems, not as a single paper-level result.",
-        "source_reported_status": "The source README describes megatheorems as tagged declarations backed by private Lean axioms, with transitive megatheorem-corollary dependencies recorded in each downstream paper's formalization metadata.",
+        "source_reported_status": "The source README describes megatheorems as tagged declarations backed by private Lean axioms, with transitive megatheorem-corollary dependencies recorded in each downstream paper's formalization metadata. On the pinned fork commit, static gates passed while the build job was skipped; no theorem-specific build is claimed.",
         "formalization": {
           "project_path": "PaperLib",
           "lean_toolchain": null,
@@ -288,7 +288,7 @@
       "claim": {
         "summary": "REA is a software-inspection capability intended to help agents inspect applications and software behavior, including native/binary-level evidence.",
         "scope": "Potential evidence source for Structural Vision and Intelligent Emulation; not a mathematical theorem source.",
-        "source_reported_status": "Repository documentation and the artifact-format skill were inspected. No REA analysis was executed and no target artifact was examined.",
+        "source_reported_status": "Repository documentation and the artifact-format skill were inspected. No REA analysis was executed and no target artifact was examined. No GitHub check-run records were attached to the pinned REA source commit; this is not evidence of a failed or passed local analysis.",
         "formalization": {
           "project_path": null,
           "lean_toolchain": null,
@@ -335,11 +335,11 @@
           "VLMath/Core/FiniteHorizonObserver.lean"
         ]
       },
-      "evidence_status": "merged_native_result_ci_unconfirmed",
+      "evidence_status": "merged_native_result_ci_failed_repair_open",
       "claim": {
         "summary": "For every coherent observer tower and every finite depth, one source state has a canonical tower code agreeing with the tower at all levels up to that depth.",
         "scope": "The theorem canonicalTowerCode_matches_finite_prefix proves finite-prefix representability through the tower coherence equations. It does not prove that one source state realizes the entire infinite tower.",
-        "source_reported_status": "Merged in VL-MATH PR #12. This intake has not independently confirmed the merge commit's final CI status.",
+        "source_reported_status": "Merged in VL-MATH PR #12, but the Build Lean project check failed at the merge commit. A focused repair is open in PR #15; the exact-rational invariant-kernel check passed, while the repaired Lean build is still pending.",
         "formalization": {
           "project_path": "VLMath/Core/ProfiniteObserverTower.lean",
           "lean_toolchain": null,
@@ -361,7 +361,7 @@
       },
       "limitations": [
         "Finite-prefix agreement does not imply agreement at every infinite level.",
-        "The exact merge commit's CI status is not confirmed in this intake.",
+        "The merge commit's Lean build failed; repair PR #15 is open and must pass before this result can be treated as a verified dependency.",
         "No external paper or proof is imported by this record."
       ],
       "relations": [
@@ -371,7 +371,7 @@
         "paperlib-shared-library"
       ],
       "next_checks": [
-        "Confirm the merged commit's Lean CI and axiom status.",
+        "Merge PR #15 only after its full Lean build succeeds and confirm the mainline build remains green.",
         "Use the theorem only for finite evidence prefixes with explicit coherence maps.",
         "Formalize a provenance-preserving bridge before importing external formalization claims into VL-MATH."
       ]
