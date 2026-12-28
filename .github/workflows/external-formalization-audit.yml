@@ -4,12 +4,10 @@ on:
   pull_request:
     paths:
       - "research/external-intake/**"
-      - ".github/workflows/external-formalization-audit.yml"
   push:
     branches: [main]
     paths:
       - "research/external-intake/**"
-      - ".github/workflows/external-formalization-audit.yml"
   workflow_dispatch:
 
 permissions:
