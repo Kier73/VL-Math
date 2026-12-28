@@ -39,21 +39,25 @@ determines a unique class at depth n.
 def truncateHorizon {Label : Type wAction} (step : Label → S.Carrier → S.Carrier)
     (depth : Nat) :
     F.HorizonQuotient step (depth + 1) → F.HorizonQuotient step depth :=
-  Quotient.map (fun source => source) (by
-    intro x y h
-    exact F.boundedActionFuture_monotone step (Nat.le_succ depth) h)
+  Quotient.lift
+    (fun source : S.Carrier =>
+      (Quotient.mk _ source : F.HorizonQuotient step depth))
+    (by
+      intro x y h
+      exact Quotient.sound
+        (F.boundedActionFuture_monotone step (Nat.le_succ depth) h))
 
 /-- Truncation of a represented source state is its shallower class. -/
 @[simp] theorem truncateHorizon_mk {Label : Type wAction}
     (step : Label → S.Carrier → S.Carrier) (depth : Nat) (x : S.Carrier) :
     F.truncateHorizon step depth (Quotient.mk _ x) = Quotient.mk _ x := by
-  rfl
+  simp [truncateHorizon]
 
 /--
 The observer tower is the inverse limit of the finite-horizon quotients:
 one class at each depth, with every adjacent truncation agreeing.
 -/
-structure ObserverTower {Label : Type wAction}
+@[ext] structure ObserverTower {Label : Type wAction}
     (step : Label → S.Carrier → S.Carrier) where
   level : (depth : Nat) → F.HorizonQuotient step depth
   coherent : ∀ depth,
@@ -66,7 +70,7 @@ def canonicalTowerCode {Label : Type wAction}
   level := fun depth => Quotient.mk _ x
   coherent := by
     intro depth
-    rfl
+    simp [truncateHorizon]
 
 /--
 Two source states have the same inverse-limit code exactly when every finite
@@ -89,8 +93,7 @@ theorem canonicalTowerCode_eq_iff_actionFutureEquivalent {Label : Type wAction}
     intro depth
     exact Quotient.exact (hLevel depth)
   · intro hEquivalent
-    apply ObserverTower.ext
-    intro depth
+    ext depth
     exact Quotient.sound
       ((F.actionFuture_iff_all_bounded step x y).1 hEquivalent depth)
 
