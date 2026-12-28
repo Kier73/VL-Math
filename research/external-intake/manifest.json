@@ -113,7 +113,7 @@
             "Classical.choice"
           ],
           "independent_kernel": true,
-          "source_build_policy": "The formal-math workflow specifies lake build, rejects sorry outside trusted Challenge statements, and runs the Comparator acceptance workflow with nanoda and landrun. This intake has not rerun that workflow.",
+          "source_build_policy": "VL-MATH .github/workflows/external-formalization-audit.yml reads this source commit from the manifest, runs lake exe cache get and lake build, and invokes the source Comparator/nanoda acceptance script for every declared configuration. The VP-VNP job also captures PrintAxioms.lean. The workflow is configured in this PR; its first run is pending.",
           "notes": [
             "The source README explicitly says the result does not settle P versus NP.",
             "PrintAxioms.lean audits the main theorem, approximate theorem, separation, closure separation, and real permanent result.",
@@ -186,7 +186,7 @@
             "Classical.choice"
           ],
           "independent_kernel": true,
-          "source_build_policy": "The source formal-math workflow specifies pinned Lake builds and Comparator checks with nanoda. This intake has not rerun either configuration.",
+          "source_build_policy": "VL-MATH .github/workflows/external-formalization-audit.yml reads this source commit from the manifest, runs lake exe cache get and lake build, and invokes the source Comparator/nanoda acceptance script for every declared configuration. The VP-VNP job also captures PrintAxioms.lean. The workflow is configured in this PR; its first run is pending.",
           "notes": [
             "The paper source is arXiv:2610.06783v1.",
             "The headline word-RAM statements are separated from additional PaperStatements.",
