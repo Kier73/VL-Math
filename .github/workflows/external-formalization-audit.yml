@@ -113,6 +113,13 @@ jobs:
         run: |
           bash ../.github/scripts/comparator-check.sh
 
+      - name: Audit native VL-MATH observer theorem axioms
+        if: matrix.project == 'vp-vnp'
+        shell: bash
+        run: |
+          lake exe cache get
+          lake env lean research/external-intake/PrintObserverAxioms.lean 2>&1 | tee "$RUNNER_TEMP/vlmath-observer-axioms.log"
+
       - name: Upload build, axiom and comparator logs
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
@@ -121,6 +128,7 @@ jobs:
           path: |
             ${{ runner.temp }}/lake-build.log
             ${{ runner.temp }}/axioms.log
+            ${{ runner.temp }}/vlmath-observer-axioms.log
             ${{ runner.temp }}/comparator-logs/
           if-no-files-found: ignore
           retention-days: 30
