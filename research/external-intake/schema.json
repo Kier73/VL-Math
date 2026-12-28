@@ -89,7 +89,8 @@
               "source_reported_machine_checked_proof",
               "shared_library_only",
               "source_inspected_not_executed",
-              "merged_native_result_ci_unconfirmed"
+              "merged_native_result_ci_unconfirmed",
+              "merged_native_result_ci_failed_repair_open"
             ]
           },
           "claim": {
