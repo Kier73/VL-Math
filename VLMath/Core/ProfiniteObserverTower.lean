@@ -53,6 +53,15 @@ def truncateHorizon {Label : Type wAction} (step : Label → S.Carrier → S.Car
     F.truncateHorizon step depth (Quotient.mk _ x) = Quotient.mk _ x := by
   rfl
 
+/-- Every finite-horizon class has a representative one level deeper. -/
+theorem truncateHorizon_surjective {Label : Type wAction}
+    (step : Label → S.Carrier → S.Carrier) (depth : Nat) :
+    Function.Surjective (F.truncateHorizon step depth) := by
+  intro q
+  refine Quotient.inductionOn q ?_
+  intro x
+  exact ⟨Quotient.mk _ x, F.truncateHorizon_mk step depth x⟩
+
 /--
 The observer tower is the inverse limit of the finite-horizon quotients:
 one class at each depth, with every adjacent truncation agreeing.
@@ -71,6 +80,20 @@ def canonicalTowerCode {Label : Type wAction}
   coherent := by
     intro depth
     exact F.truncateHorizon_mk step depth x
+
+/--
+Every finite-horizon quotient class occurs as the corresponding coordinate
+of a canonical source-state tower code. This is finite-coordinate
+surjectivity, not surjectivity onto the entire inverse limit.
+-/
+theorem canonicalTowerCode_level_surjective {Label : Type wAction}
+    (step : Label → S.Carrier → S.Carrier) (depth : Nat) :
+    Function.Surjective
+      (fun x : S.Carrier => (F.canonicalTowerCode step x).level depth) := by
+  intro q
+  refine Quotient.inductionOn q ?_
+  intro x
+  exact ⟨x, rfl⟩
 
 /--
 Two source states have the same inverse-limit code exactly when every finite
