@@ -51,7 +51,7 @@ def truncateHorizon {Label : Type wAction} (step : Label → S.Carrier → S.Car
 @[simp] theorem truncateHorizon_mk {Label : Type wAction}
     (step : Label → S.Carrier → S.Carrier) (depth : Nat) (x : S.Carrier) :
     F.truncateHorizon step depth (Quotient.mk _ x) = Quotient.mk _ x := by
-  simp [truncateHorizon]
+  exact Quotient.lift_mk _ _ _
 
 /--
 The observer tower is the inverse limit of the finite-horizon quotients:
@@ -70,7 +70,7 @@ def canonicalTowerCode {Label : Type wAction}
   level := fun depth => Quotient.mk _ x
   coherent := by
     intro depth
-    simp [truncateHorizon]
+    exact F.truncateHorizon_mk step depth x
 
 /--
 Two source states have the same inverse-limit code exactly when every finite
