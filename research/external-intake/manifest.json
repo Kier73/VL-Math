@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_date": "2026-12-27",
+  "records": [
+    {
+      "record_id": "openai-unique-games-family-102",
+      "kind": "manuscript_collection",
+      "title": "OpenAI math family 102: The Unique Games Conjecture and optimal approximation thresholds",
+      "source": {
+        "repository": "Kier73/math",
+        "upstream_repository": "openai/math",
+        "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+        "license": "Apache-2.0",
+        "license_scope": "Repository-level license; verify individual manuscript and third-party source rights before copying or redistributing manuscript content.",
+        "files": [
+          "CONTENTS.md",
+          "lean/formalization.yaml",
+          "lean/docs/102.md",
+          "lean/ComparatorChallenges/UniqueGamesTheorem.json",
+          "lean/ComparatorChallenges/UniqueGamesTheorem.lean",
+          "lean/OAI/Computability/UniqueGames/Main.lean"
+        ]
+      },
+      "evidence_status": "source_reported_formalization",
+      "claim": {
+        "summary": "Family 102 contains the Unique Games Theorem and companion approximation-hardness results for Max-Cut, Vertex Cover, Min-UnCut, and directed feedback vertex set.",
+        "scope": "The Unique Games formalization describes a deterministic polynomial-time reduction from binary 3SAT to nonempty unweighted simple bipartite Unique Games, with fixed alphabet depending on the error parameters, completeness at least 1-epsilon and soundness at most delta. Companion reductions establish the stated approximation thresholds.",
+        "source_reported_status": "The source repository includes a formalization catalogue entry and a Comparator configuration. Its family-specific documentation describes the intended scope.",
+        "formalization": {
+          "project_path": "lean/",
+          "lean_toolchain": null,
+          "mathlib_revision": null,
+          "challenge_module": "ComparatorChallenges.UniqueGamesTheorem",
+          "solution_module": "OAI.Computability.UniqueGames.Main",
+          "theorem_names": [
+            "OAI.UniqueGamesTheorem.theorem11"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": false,
+          "source_build_policy": "Comparator configuration exists; nanoda is disabled for this challenge. No local reproduction or independent semantic review has been performed in this intake.",
+          "notes": [
+            "The family-specific Lean documentation describes the formalized Unique Games and companion hardness results.",
+            "The comparator configuration identifies the theorem name and permitted axioms.",
+            "The source formalization is a research artifact, not a VL-MATH-verified theorem."
+          ]
+        }
+      },
+      "limitations": [
+        "Unique Games hardness and approximation-hardness results are not a proof that P differs from NP.",
+        "A Lean theorem proves its encoded statement; correspondence with the manuscript's informal theorem still requires review.",
+        "The comparator configuration has enable_nanoda=false, so this entry does not claim an independent nanoda kernel check.",
+        "The repository-level license does not replace review of per-manuscript and third-party rights."
+      ],
+      "relations": [
+        "formal-math-vp-vnp",
+        "formal-math-3sum-apsp",
+        "vlmath-observer-tower-finite-prefix"
+      ],
+      "next_checks": [
+        "Pin the Lean library toolchain and transitive dependency manifest used for the selected challenge.",
+        "Build the selected source modules from the pinned commit.",
+        "Compare the formal statement and all hypotheses with the paper version referenced by family 102.",
+        "Audit the transitive axioms and document the reason nanoda is disabled."
+      ]
+    },
+    {
+      "record_id": "formal-math-vp-vnp",
+      "kind": "formalization_project",
+      "title": "VP != VNP over every field",
+      "source": {
+        "repository": "Kier73/formal-math",
+        "upstream_repository": "anthropics/formal-math",
+        "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+        "license": "Apache-2.0",
+        "license_scope": "Project-level LICENSE and NOTICE in vp-vnp; retain notices and dependency licenses.",
+        "files": [
+          "vp-vnp/README.md",
+          "vp-vnp/Statement.lean",
+          "vp-vnp/Challenge.lean",
+          "vp-vnp/Solution.lean",
+          "vp-vnp/scripts/PrintAxioms.lean",
+          "vp-vnp/comparator.json",
+          "vp-vnp/lean-toolchain",
+          "vp-vnp/lakefile.toml",
+          "vp-vnp/lake-manifest.json"
+        ]
+      },
+      "evidence_status": "source_reported_machine_checked_proof",
+      "claim": {
+        "summary": "The project states superpolynomial arithmetic-circuit lower bounds for the Hamiltonian cycle polynomial over every field and for the permanent outside characteristic two; it derives VP as a proper subset of VNP and a noncontainment result for the closure of VP.",
+        "scope": "The formal statement concerns arithmetic circuit size greater than m^(c (log_2 m)^(1/3)) for sufficiently large m, with the permanent restriction at characteristic two. It is an algebraic complexity result.",
+        "source_reported_status": "The source README says the Lean proofs are checked and reports no human mathematician has checked the paper or proof. The project declares a comparator configuration with nanoda enabled.",
+        "formalization": {
+          "project_path": "vp-vnp",
+          "lean_toolchain": "leanprover/lean4:v4.33.1",
+          "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "challenge_module": "Challenge",
+          "solution_module": "Solution",
+          "theorem_names": [
+            "Solution.mainTheorem",
+            "Solution.mainTheoremApprox",
+            "Solution.separation",
+            "Solution.separationClosure",
+            "Solution.permanent_over_real"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": true,
+          "source_build_policy": "The formal-math workflow specifies lake build, rejects sorry outside trusted Challenge statements, and runs the Comparator acceptance workflow with nanoda and landrun. This intake has not rerun that workflow.",
+          "notes": [
+            "The source README explicitly says the result does not settle P versus NP.",
+            "PrintAxioms.lean audits the main theorem, approximate theorem, separation, closure separation, and real permanent result.",
+            "The challenge module contains sorry by design; the solution module supplies the proofs."
+          ]
+        }
+      },
+      "limitations": [
+        "This is an algebraic complexity result, not a resolution of P versus NP.",
+        "The source explicitly reports that no human mathematician has checked the paper or proof.",
+        "Machine checking does not by itself establish that the formal definitions and theorem statements exactly capture the intended informal result.",
+        "VL-MATH has not reproduced the build or independently reviewed the theorem correspondence."
+      ],
+      "relations": [
+        "openai-unique-games-family-102",
+        "formal-math-3sum-apsp",
+        "paperlib-shared-library"
+      ],
+      "next_checks": [
+        "Rebuild from the pinned toolchain and lake-manifest.",
+        "Capture the exact output of PrintAxioms.lean and compare it with the permitted axiom set.",
+        "Review the paper-to-Statement.lean translation and the proof's principal dependencies.",
+        "Re-run the declared Comparator/nanoda check at the pinned commit."
+      ]
+    },
+    {
+      "record_id": "formal-math-3sum-apsp",
+      "kind": "formalization_project",
+      "title": "Truly Subquadratic 3SUM and Truly Subcubic APSP via Triangles in Sparse Lopsided Graphs",
+      "source": {
+        "repository": "Kier73/formal-math",
+        "upstream_repository": "anthropics/formal-math",
+        "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+        "license": "Apache-2.0",
+        "license_scope": "Project-level LICENSE and NOTICE in 3sum-apsp; retain notices and dependency licenses.",
+        "files": [
+          "3sum-apsp/README.md",
+          "3sum-apsp/EndStatement.lean",
+          "3sum-apsp/PaperStatements.lean",
+          "3sum-apsp/Challenge/EndStatement.lean",
+          "3sum-apsp/Solution/EndStatement.lean",
+          "3sum-apsp/comparator-endstatement.json",
+          "3sum-apsp/comparator-paperstatements.json",
+          "3sum-apsp/lean-toolchain",
+          "3sum-apsp/lakefile.toml",
+          "3sum-apsp/lake-manifest.json"
+        ]
+      },
+      "evidence_status": "source_reported_machine_checked_proof",
+      "claim": {
+        "summary": "The project formalizes five headline word-RAM claims, including Exact Triangle, 3SUM, min-plus matrix product, APSP, and zero-weight k-Clique.",
+        "scope": "The README reports exponents 3-0.0017 for Exact Triangle, 1.9992 for 3SUM, 2.99942 for min-plus product and APSP, and a k-dependent exponent for zero-weight k-Clique. The formal statement fixes a specific word-RAM model and explicit input/output conventions.",
+        "source_reported_status": "The source README says the five headline claims are proved and describes two Comparator configurations with nanoda enabled. It also explicitly distinguishes the headline word-RAM claims from broader statements in the paper that are not proved for a machine.",
+        "formalization": {
+          "project_path": "3sum-apsp",
+          "lean_toolchain": "leanprover/lean4:v4.33.1",
+          "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "challenge_module": "Challenge.EndStatement",
+          "solution_module": "Solution.EndStatement",
+          "theorem_names": [
+            "ThreeSumApsp.endStatement_theorem_19",
+            "ThreeSumApsp.endStatement_theorem_22_3SUM",
+            "ThreeSumApsp.endStatement_theorem_22_MinPlus",
+            "ThreeSumApsp.endStatement_theorem_22_APSP",
+            "ThreeSumApsp.endStatement_corollary_39_zeroWeight"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": true,
+          "source_build_policy": "The source formal-math workflow specifies pinned Lake builds and Comparator checks with nanoda. This intake has not rerun either configuration.",
+          "notes": [
+            "The paper source is arXiv:2610.06783v1.",
+            "The headline word-RAM statements are separated from additional PaperStatements.",
+            "The source README explicitly lists running-time claims and real-input results that are not proved for any machine in this formalization."
+          ]
+        }
+      },
+      "limitations": [
+        "The word-RAM model has explicit conventions and some generous assumptions; these must be carried into every derived claim.",
+        "The source does not claim that all results or all running-time statements in the paper are formalized.",
+        "The README says several real-input and Section 5.1 running-time claims are not proved for any machine.",
+        "VL-MATH has not reproduced the pinned build or Comparator/nanoda checks."
+      ],
+      "relations": [
+        "openai-unique-games-family-102",
+        "formal-math-vp-vnp",
+        "paperlib-shared-library"
+      ],
+      "next_checks": [
+        "Rebuild EndStatement and PaperStatements independently under Lean 4.33.1.",
+        "Run both Comparator configurations and retain their exact outputs.",
+        "Audit all theorem axioms and confirm the word-RAM conventions against the source paper version.",
+        "Keep unproved real-RAM and conditional runtime claims outside the verified result set."
+      ]
+    },
+    {
+      "record_id": "paperlib-shared-library",
+      "kind": "shared_formal_library",
+      "title": "DeepMind Formal Papers / PaperLib",
+      "source": {
+        "repository": "Kier73/formal-papers",
+        "upstream_repository": "google-deepmind/formal-papers",
+        "commit": "0064af3f0656667c3d203811981d719758be19cf",
+        "license": "Apache-2.0",
+        "license_scope": "Repository-level Apache-2.0; inspect per-module notices and dependencies when reusing code.",
+        "files": [
+          "README.md",
+          "LICENSE",
+          "PaperLib.lean",
+          "PaperLib/"
+        ]
+      },
+      "evidence_status": "shared_library_only",
+      "claim": {
+        "summary": "PaperLib is a reusable Lean 4 library of mathematical definitions, structures, and theorems built on Mathlib and TauCeti.",
+        "scope": "Use as a dependency and discovery source for candidate definitions and established library theorems, not as a single paper-level result.",
+        "source_reported_status": "The source README describes megatheorems as tagged declarations backed by private Lean axioms, with transitive megatheorem-corollary dependencies recorded in each downstream paper's formalization metadata.",
+        "formalization": {
+          "project_path": "PaperLib",
+          "lean_toolchain": null,
+          "mathlib_revision": null,
+          "challenge_module": null,
+          "solution_module": null,
+          "theorem_names": [],
+          "permitted_axioms": [],
+          "independent_kernel": null,
+          "source_build_policy": "No single project toolchain or theorem is asserted by this intake. Pin the consuming project's dependency graph and audit each selected declaration.",
+          "notes": [
+            "The repository is a shared library; formalized papers live in separate formal-papers-period repositories.",
+            "A megatheorem is not a proved theorem merely because a downstream theorem compiles.",
+            "The source explicitly warns that formalized statements and informal-to-formal translations can contain mistakes."
+          ]
+        }
+      },
+      "limitations": [
+        "Axiom dependencies must be inspected transitively, including PaperLib megatheorems.",
+        "Compilation does not establish that the formal statement matches the original paper.",
+        "This intake has not built PaperLib or selected a specific library declaration."
+      ],
+      "relations": [
+        "formal-math-vp-vnp",
+        "formal-math-3sum-apsp"
+      ],
+      "next_checks": [
+        "Select a concrete PaperLib module only when a candidate theorem needs it.",
+        "Pin the exact Mathlib, TauCeti, PaperLib and auxiliary dependency revisions.",
+        "Run the source axiom-report tooling for the selected root/module and preserve the complete dependency output."
+      ]
+    },
+    {
+      "record_id": "rea-software-analysis-capability",
+      "kind": "software_analysis_capability",
+      "title": "REA: Reverse Engineer Anything",
+      "source": {
+        "repository": "Kier73/rea",
+        "upstream_repository": "morluto/rea",
+        "commit": "45101a4e7cdeefdfa274ff237396bfad106266b8",
+        "license": "MIT",
+        "license_scope": "Repository-level MIT license; individual artifacts, captured data, and third-party targets may have separate rights and restrictions.",
+        "files": [
+          "README.md",
+          "LICENSE",
+          ".agents/skills/rea-artifact-format/SKILL.md",
+          ".agents/skills/reverse-engineer-anything/SKILL.md"
+        ]
+      },
+      "evidence_status": "source_inspected_not_executed",
+      "claim": {
+        "summary": "REA is a software-inspection capability intended to help agents inspect applications and software behavior, including native/binary-level evidence.",
+        "scope": "Potential evidence source for Structural Vision and Intelligent Emulation; not a mathematical theorem source.",
+        "source_reported_status": "Repository documentation and the artifact-format skill were inspected. No REA analysis was executed and no target artifact was examined.",
+        "formalization": {
+          "project_path": null,
+          "lean_toolchain": null,
+          "mathlib_revision": null,
+          "challenge_module": null,
+          "solution_module": null,
+          "theorem_names": [],
+          "permitted_axioms": [],
+          "independent_kernel": null,
+          "source_build_policy": "Do not execute or import REA results into accepted model state through the GitHub peer observer. A future host-side adapter must emit data-only, source-bound observations.",
+          "notes": [
+            "The artifact-format guidance requires sample-backed field boundaries and explicit observed/inferred/unknown distinctions.",
+            "The source repository contains local analysis workflows and provider integrations; these are not run by the GitHub repository-exchange workflow."
+          ]
+        }
+      },
+      "limitations": [
+        "No live REA tool execution has occurred.",
+        "A static or dynamic reverse-engineering report is bounded by the exact artifact, tool version, environment, and observed scope.",
+        "Observations and REA interpretations must remain separate from emulation hypotheses and independently verified behavior."
+      ],
+      "relations": [
+        "formal-math-vp-vnp",
+        "formal-math-3sum-apsp"
+      ],
+      "next_checks": [
+        "Design a host-side, data-only evidence adapter with artifact digest, tool version, target architecture, inspected scope and omissions.",
+        "Run one small redistributable sample program through REA and preserve raw evidence plus interpretation separately.",
+        "Send the observation to Structural Vision and Intelligent Emulation for independent held-out behavior comparison."
+      ]
+    },
+    {
+      "record_id": "vlmath-observer-tower-finite-prefix",
+      "kind": "native_vlmath_result",
+      "title": "Finite-prefix representation in profinite observer towers",
+      "source": {
+        "repository": "Kier73/VL-Math",
+        "upstream_repository": "Kier73/VL-Math",
+        "commit": "2e44c0098e5d1ecab0b899940c82ecc2cdd4c63d",
+        "license": "Repository license",
+        "license_scope": "Existing VL-MATH project source; no external code copied by this intake.",
+        "files": [
+          "VLMath/Core/ProfiniteObserverTower.lean",
+          "VLMath/Core/FiniteHorizonObserver.lean"
+        ]
+      },
+      "evidence_status": "merged_native_result_ci_unconfirmed",
+      "claim": {
+        "summary": "For every coherent observer tower and every finite depth, one source state has a canonical tower code agreeing with the tower at all levels up to that depth.",
+        "scope": "The theorem canonicalTowerCode_matches_finite_prefix proves finite-prefix representability through the tower coherence equations. It does not prove that one source state realizes the entire infinite tower.",
+        "source_reported_status": "Merged in VL-MATH PR #12. This intake has not independently confirmed the merge commit's final CI status.",
+        "formalization": {
+          "project_path": "VLMath/Core/ProfiniteObserverTower.lean",
+          "lean_toolchain": null,
+          "mathlib_revision": null,
+          "challenge_module": null,
+          "solution_module": "VLMath.RepresentationFamily.canonicalTowerCode_matches_finite_prefix",
+          "theorem_names": [
+            "VLMath.RepresentationFamily.canonicalTowerCode_matches_finite_prefix"
+          ],
+          "permitted_axioms": [],
+          "independent_kernel": null,
+          "source_build_policy": "Treat as merged mainline source; confirm the exact mainline build and axiom report before using it as a dependency of new external-intake theorems.",
+          "notes": [
+            "This is a useful mathematical anchor for finite, provenance-bounded evidence slices.",
+            "It must not be overextended into global infinite-tower realizability or compactness."
+          ]
+        }
+      },
+      "limitations": [
+        "Finite-prefix agreement does not imply agreement at every infinite level.",
+        "The exact merge commit's CI status is not confirmed in this intake.",
+        "No external paper or proof is imported by this record."
+      ],
+      "relations": [
+        "openai-unique-games-family-102",
+        "formal-math-vp-vnp",
+        "formal-math-3sum-apsp",
+        "paperlib-shared-library"
+      ],
+      "next_checks": [
+        "Confirm the merged commit's Lean CI and axiom status.",
+        "Use the theorem only for finite evidence prefixes with explicit coherence maps.",
+        "Formalize a provenance-preserving bridge before importing external formalization claims into VL-MATH."
+      ]
+    }
+  ]
+}
