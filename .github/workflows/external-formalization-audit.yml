@@ -1,0 +1,136 @@
+name: External formalization audit
+
+on:
+  pull_request:
+    paths:
+      - "research/external-intake/**"
+  push:
+    branches: [main]
+    paths:
+      - "research/external-intake/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: external-formalization-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    if: hashFiles('research/external-intake/manifest.json') != ''
+    name: ${{ matrix.project }} source build and comparator
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: vp-vnp
+            record_id: formal-math-vp-vnp
+          - project: 3sum-apsp
+            record_id: formal-math-3sum-apsp
+    env:
+      ELAN_VERSION: v4.2.3
+      ELAN_SHA256: df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2
+      COMPARATOR_COMMIT: 575674928e239f5bc452aab72d1dd7b0f1326494
+      NANODA_COMMIT: 68d5ca9db226849b41a6fff59d796ff19d0a8840
+      LANDRUN_COMMIT: 811cfff51ceaf3d9843708aa6d22e9b84ccac8b4
+      LOG_DIR: ${{ runner.temp }}/comparator-logs
+    steps:
+      - name: Checkout VL-MATH intake and manifest
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Read source commit from intake manifest
+        id: pin
+        shell: bash
+        run: |
+          source_sha="$(jq -er --arg id "${{ matrix.record_id }}" '.records[] | select(.record_id == $id) | .source.commit' research/external-intake/manifest.json)"
+          [[ "$source_sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::invalid source commit pin"; exit 1; }
+          echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+          echo "Pinned ${{ matrix.project }} to $source_sha"
+
+      - name: Checkout pinned formal-math source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Kier73/formal-math
+          ref: ${{ steps.pin.outputs.source_sha }}
+          path: external/formal-math
+          persist-credentials: false
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Add swap space for independent proof checking
+        run: |
+          swap=/swapfile-ci
+          if sudo fallocate -l 6G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" && sudo swapon "$swap"; then
+            free -h
+          else
+            echo "::warning::no additional swap space"
+          fi
+
+      - name: Install pinned elan
+        shell: bash
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --location --proto '=https' --tlsv1.2 --output "$RUNNER_TEMP/elan.tar.gz" \
+              "https://github.com/leanprover/elan/releases/download/${ELAN_VERSION}/elan-x86_64-unknown-linux-gnu.tar.gz"
+            echo "${ELAN_SHA256}  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+            mkdir -p "$RUNNER_TEMP/elan"
+            tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP/elan"
+            "$RUNNER_TEMP/elan/elan-init" -y --no-modify-path --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache and build source project
+        working-directory: external/formal-math/${{ matrix.project }}
+        shell: bash
+        run: |
+          lean --version
+          lake exe cache get
+          lake build 2>&1 | tee "$RUNNER_TEMP/lake-build.log"
+          if grep -E 'declaration uses .sorry.' "$RUNNER_TEMP/lake-build.log" \
+               | grep -v -E '(^|[ /])Challenge(/[^ :]*)?\\.lean:'; then
+            echo "::error::sorry outside trusted Challenge files"
+            exit 1
+          fi
+
+      - name: Audit VP-VNP theorem axioms
+        if: matrix.project == 'vp-vnp' && hashFiles('research/external-intake/PrintObserverAxioms.lean') != ''
+        working-directory: external/formal-math/vp-vnp
+        shell: bash
+        run: |
+          lake env lean scripts/PrintAxioms.lean 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+
+      - name: Run pinned Palomar comparator and nanoda checks
+        working-directory: external/formal-math/${{ matrix.project }}
+        shell: bash
+        run: |
+          bash ../.github/scripts/comparator-check.sh
+
+      - name: Audit native VL-MATH observer theorem axioms
+        if: matrix.project == 'vp-vnp'
+        shell: bash
+        run: |
+          lake exe cache get
+          lake build VLMath.Core.ProfiniteObserverTower
+          lake env lean research/external-intake/PrintObserverAxioms.lean 2>&1 | tee "$RUNNER_TEMP/vlmath-observer-axioms.log"
+
+      - name: Upload build, axiom and comparator logs
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: external-formalization-${{ matrix.project }}
+          path: |
+            ${{ runner.temp }}/lake-build.log
+            ${{ runner.temp }}/axioms.log
+            ${{ runner.temp }}/vlmath-observer-axioms.log
+            ${{ runner.temp }}/comparator-logs/
+          if-no-files-found: ignore
+          retention-days: 30
