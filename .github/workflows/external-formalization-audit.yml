@@ -134,3 +134,124 @@ jobs:
             ${{ runner.temp }}/comparator-logs/
           if-no-files-found: ignore
           retention-days: 30
+
+
+  openai-math-bsd-audit:
+    if: hashFiles('research/external-intake/manifest.json') != ''
+    name: OpenAI math BSD proof-family audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      ELAN_VERSION: v4.2.3
+      ELAN_SHA256: df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2
+      COMPARATOR_COMMIT: 575674928e239f5bc452aab72d1dd7b0f1326494
+      NANODA_COMMIT: 68d5ca9db226849b41a6fff59d796ff19d0a8840
+      LANDRUN_COMMIT: 811cfff51ceaf3d9843708aa6d22e9b84ccac8b4
+      LOG_DIR: ${{ runner.temp }}/openai-math-comparator-logs
+      GLIBC_TUNABLES: glibc.malloc.mmap_max=0:glibc.malloc.arena_max=1
+      LEAN_ABORT_ON_PANIC: "1"
+    steps:
+      - name: Checkout VL-MATH intake and manifest
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Read exact OpenAI/math and Comparator script commits
+        id: pin
+        shell: bash
+        run: |
+          math_sha="$(jq -er --arg id "openai-math-bsd-number-field-abelian-variety" '.records[] | select(.record_id == $id) | .source.commit' research/external-intake/manifest.json)"
+          formal_math_sha="$(jq -er --arg id "formal-math-vp-vnp" '.records[] | select(.record_id == $id) | .source.commit' research/external-intake/manifest.json)"
+          [[ "$math_sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::invalid OpenAI/math commit pin"; exit 1; }
+          [[ "$formal_math_sha" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::invalid Comparator script commit pin"; exit 1; }
+          echo "math_sha=$math_sha" >> "$GITHUB_OUTPUT"
+          echo "formal_math_sha=$formal_math_sha" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout pinned OpenAI/math fork
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Kier73/math
+          ref: ${{ steps.pin.outputs.math_sha }}
+          path: external/math
+          persist-credentials: false
+
+      - name: Checkout pinned Comparator acceptance scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Kier73/formal-math
+          ref: ${{ steps.pin.outputs.formal_math_sha }}
+          path: external/formal-math
+          persist-credentials: false
+
+      - name: Free disk space and raise memory-map limit
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo sysctl -w vm.max_map_count=262144
+          df -h /
+
+      - name: Add swap space for large Lean dependencies
+        run: |
+          swap=/swapfile-ci
+          if sudo fallocate -l 6G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" && sudo swapon "$swap"; then
+            free -h
+          else
+            echo "::warning::no additional swap space"
+          fi
+
+      - name: Install pinned elan
+        shell: bash
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl --fail --location --proto '=https' --tlsv1.2 --output "$RUNNER_TEMP/elan.tar.gz" \
+              "https://github.com/leanprover/elan/releases/download/${ELAN_VERSION}/elan-x86_64-unknown-linux-gnu.tar.gz"
+            echo "${ELAN_SHA256}  $RUNNER_TEMP/elan.tar.gz" | sha256sum --check
+            mkdir -p "$RUNNER_TEMP/elan"
+            tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP/elan"
+            "$RUNNER_TEMP/elan/elan-init" -y --no-modify-path --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch pinned Mathlib cache and build BSD proof modules
+        working-directory: external/math/lean
+        shell: bash
+        run: |
+          lean --version
+          lake exe cache get
+          lake build \
+            OAI.NumberTheory.BSD.WeakBSD \
+            OAI.NumberTheory.EllipticCurve.BSD.MinimalEquation \
+            OAI.AlgebraicGeometry.AbelianVariety.BirchSwinnertonDyer \
+            OAI.NumberTheory.EllipticCurve.BSD.FormalConjectures \
+            OAI.NumberTheory.BirchSwinnertonDyer.EquivariantBSDRank \
+            2>&1 | tee "$RUNNER_TEMP/openai-math-bsd-build.log"
+
+      - name: Capture transitive theorem axioms and reject sorryAx
+        working-directory: external/math/lean
+        shell: bash
+        run: |
+          cp "$GITHUB_WORKSPACE/research/external-intake/PrintOpenAIMathBSDAxioms.lean" .
+          lake env lean PrintOpenAIMathBSDAxioms.lean 2>&1 | tee "$RUNNER_TEMP/openai-math-bsd-axioms.log"
+          if grep -q "sorryAx" "$RUNNER_TEMP/openai-math-bsd-axioms.log"; then
+            echo "::error::one or more BSD solution theorems depend on sorryAx"
+            exit 1
+          fi
+
+      - name: Run pinned Comparator and nanoda on BSD family
+        working-directory: external/math/lean
+        env:
+          COMPARATOR_CONFIGS: "ComparatorChallenges/BSD.json ComparatorChallenges/StrongBSD.json ComparatorChallenges/NumberFieldBSD.json ComparatorChallenges/FCStrongBSD.json ComparatorChallenges/EquivariantBSDRank.json"
+        shell: bash
+        run: |
+          bash ../formal-math/.github/scripts/comparator-check.sh
+
+      - name: Upload OpenAI/math BSD build, axiom and comparator logs
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: openai-math-bsd-audit
+          path: |
+            ${{ runner.temp }}/openai-math-bsd-build.log
+            ${{ runner.temp }}/openai-math-bsd-axioms.log
+            ${{ runner.temp }}/openai-math-comparator-logs/
+          if-no-files-found: ignore
+          retention-days: 30
