@@ -1,0 +1,3 @@
+import VLMath.Core.ProfiniteObserverTower
+
+#print axioms VLMath.RepresentationFamily.canonicalTowerCode_matches_finite_prefix
