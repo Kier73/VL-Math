@@ -88,3 +88,5 @@ import VLMath.Core.Phase2DiscoveryDefs
 import VLMath.Core.Phase2DiscoverySoundness
 import VLMath.Examples.Phase2DiscoveryCertificates
 import VLMath.Core.ProfiniteObserverTower
+import VLMath.Core.LRATExtendedResolution
+import VLMath.Examples.LRATExtendedResolution
