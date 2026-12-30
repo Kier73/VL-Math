@@ -1,0 +1,6 @@
+# Enforce deterministic LF line endings for SHA-256-sealed capability artifacts & manifests
+.gitattributes text eol=lf
+capabilities/*.capability.json text eol=lf
+tools/compile_lrat_to_lean.py text eol=lf
+VLMath/Core/LRATTreeBridge.lean text eol=lf
+VLMath/Core/LRATExtendedResolution.lean text eol=lf
