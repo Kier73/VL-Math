@@ -1,0 +1,231 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "platforms": [
+      "windows",
+      "linux",
+      "darwin"
+    ],
+    "python": ">=3.11"
+  },
+  "dependencies": [],
+  "executable_artifacts": [
+    {
+      "entrypoint": "compile_lrat_to_lean:run_capability_lrat_lean_compiler",
+      "id": "lrat_lean_compiler_callable",
+      "kind": "python_callable",
+      "path": "tools/compile_lrat_to_lean.py",
+      "pythonpath": [
+        "tools"
+      ],
+      "sha256": "26d05cbdab81c64f067491484e8c6d6dd1a43e81b46cf39ec6fd27b78210570d"
+    },
+    {
+      "entrypoint": [
+        "{python}",
+        "tools/compile_lrat_to_lean.py"
+      ],
+      "id": "lrat_lean_compiler_cli",
+      "kind": "cli_command",
+      "path": "tools/compile_lrat_to_lean.py",
+      "pythonpath": [
+        "tools"
+      ],
+      "sha256": "26d05cbdab81c64f067491484e8c6d6dd1a43e81b46cf39ec6fd27b78210570d"
+    },
+    {
+      "entrypoint": "VLMath.LRATTreeBridge.checkLRATERTree_unsat_sound",
+      "id": "lrat_tree_bridge_lean",
+      "kind": "lean_module",
+      "path": "VLMath/Core/LRATTreeBridge.lean",
+      "sha256": "a90056888bfb3173df7981b18aa5a7ccfa94e3dce7bf1da95ffb8220d4b2376a"
+    },
+    {
+      "entrypoint": "VLMath.LRATExtendedResolution.checkLRAT_unsat_sound",
+      "id": "lrat_extended_resolution_lean",
+      "kind": "lean_module",
+      "path": "VLMath/Core/LRATExtendedResolution.lean",
+      "sha256": "3bbe8c932c0f6192f0d4a0b76390b15a507234084da757e1a7e3c9cc72ec0140"
+    }
+  ],
+  "identity": "vl-math.lrat-lean-compiler",
+  "input_contract": {
+    "properties": {
+      "dimacs_cnf": {
+        "min_length": 1,
+        "type": "string"
+      },
+      "kernel_check": {
+        "type": "boolean"
+      },
+      "lrat_proof": {
+        "min_length": 1,
+        "type": "string"
+      },
+      "name": {
+        "min_length": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "dimacs_cnf",
+      "lrat_proof"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "intention": {
+    "domain": "formal-verification",
+    "goal": "Compile standard DIMACS CNF + LRAT/Extended-Resolution (RUP + RAT + deletion) certificates into pure Lean 4.36.0 kernel-checked theorems with 0 sorry and 0 custom axioms.",
+    "operations": [
+      "compile_lrat_to_lean",
+      "kernel_certify_lrat"
+    ],
+    "tags": [
+      "lean4",
+      "lrat",
+      "extended-resolution",
+      "rat",
+      "kernel-certification",
+      "proof-compiler",
+      "unsat"
+    ]
+  },
+  "invariants": [
+    {
+      "description": "Compilation produces valid balanced LRATERTree Lean 4 module",
+      "field": "status",
+      "id": "inv.status_compiled",
+      "op": "eq",
+      "value": "compiled"
+    },
+    {
+      "description": "Input DIMACS CNF SHA-256",
+      "field": "cnf_sha256",
+      "id": "inv.cnf_sha256",
+      "op": "sha256_hex"
+    },
+    {
+      "description": "Input LRAT/ER proof SHA-256",
+      "field": "lrat_sha256",
+      "id": "inv.lrat_sha256",
+      "op": "sha256_hex"
+    },
+    {
+      "description": "Compiled Lean 4 module SHA-256",
+      "field": "lean_sha256",
+      "id": "inv.lean_sha256",
+      "op": "sha256_hex"
+    },
+    "Zero-axiom soundness: checkLRATERTree_unsat_sound proves ¬Satisfiable T.toCNF via pure rfl with 0 sorry, 0 native_decide, 0 custom axioms"
+  ],
+  "output_contract": {
+    "properties": {
+      "cnf_sha256": {
+        "max_length": 64,
+        "min_length": 64,
+        "type": "string"
+      },
+      "deletions": {
+        "min": 0,
+        "type": "integer"
+      },
+      "elapsed_ms": {
+        "min": 1,
+        "type": "integer"
+      },
+      "fuel": {
+        "min": 1,
+        "type": "integer"
+      },
+      "kernel_checked": {
+        "type": "boolean"
+      },
+      "kernel_ms": {
+        "min": 0,
+        "type": "integer"
+      },
+      "kernel_verified": {
+        "type": "boolean"
+      },
+      "lean_sha256": {
+        "max_length": 64,
+        "min_length": 64,
+        "type": "string"
+      },
+      "lean_source": {
+        "min_length": 1,
+        "type": "string"
+      },
+      "lrat_sha256": {
+        "max_length": 64,
+        "min_length": 64,
+        "type": "string"
+      },
+      "rat_steps": {
+        "min": 0,
+        "type": "integer"
+      },
+      "rup_steps": {
+        "min": 0,
+        "type": "integer"
+      },
+      "status": {
+        "enum": [
+          "compiled"
+        ],
+        "type": "string"
+      },
+      "theorem_name": {
+        "min_length": 1,
+        "type": "string"
+      },
+      "tree_clauses": {
+        "min": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "status",
+      "theorem_name",
+      "fuel",
+      "tree_clauses",
+      "rup_steps",
+      "rat_steps",
+      "deletions",
+      "cnf_sha256",
+      "lrat_sha256",
+      "lean_sha256",
+      "kernel_checked",
+      "kernel_verified",
+      "kernel_ms",
+      "elapsed_ms",
+      "lean_source"
+    ],
+    "schema": "vl.contract.v1",
+    "type": "object"
+  },
+  "provenance": {
+    "author": "Kier73 <kier73research@gmail.com>",
+    "created_at": "2026-12-29T21:00:00Z",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "078df213c1a3ac5df072d1ec6aed6916153706aa0d48c715d7440de183c6e87d"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_memory_bytes": 536870912,
+    "max_wall_seconds": 60,
+    "network_policy": "none"
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "VL-Math",
+  "source_revision": "0a8b1999ff135473510ad1cfb74369dc6be5f4f9",
+  "verification_evidence": {
+    "failed_count": 0,
+    "passed": true,
+    "protocol": "Live lake build VLMath + #print axioms <= [propext, Classical.choice, Quot.sound]",
+    "status": "verified",
+    "suite": "tools/test_compile_lrat_to_lean.py"
+  },
+  "version": "1.0.0"
+}
