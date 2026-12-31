@@ -1,5 +1,6 @@
 import VLMath.Core.TriangularBatch
 import VLMath.Core.TriangularBatchOffDiagonal
+import VLMath.Core.TriangularBatchNilpotence
 
 import VLMath.Core.Structure
 import VLMath.Core.Representation
