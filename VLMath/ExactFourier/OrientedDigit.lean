@@ -97,7 +97,8 @@ def orientedDigitSeed : OrientedFactor (Fin 3) (Fin 2) where
     fin_cases i <;> norm_num
   directed := by
     intro i j h₁ h₂
-    fin_cases i <;> fin_cases j <;> norm_num at h₁ h₂ ⊢
+    fin_cases i <;> fin_cases j
+    all_goals norm_num at h₁ h₂ ⊢
   edge := by
     refine ⟨0, 1, by decide, ?_⟩
     norm_num
