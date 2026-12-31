@@ -65,7 +65,7 @@ def compose
       · have hki' : k < i := by
           rcases lt_or_eq_of_le (le_of_not_gt hik) with hlt | heq
           · exact hlt
-          · exact (hki heq.symm).elim
+          · exact (hki heq).elim
         rw [B.lower k i hki']
         simp
     · simp
