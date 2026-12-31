@@ -11,8 +11,8 @@ variable [Fintype State] [DecidableEq State]
 
 /-- A block matrix is strictly lower triangular when all blocks on or above
 the diagonal vanish. -/
-def StrictlyLower
-    (M : Matrix Copy Copy (Matrix State State R)) : Prop :=
+def StrictlyLower {S : Type*} [Zero S]
+    (M : Matrix Copy Copy S) : Prop :=
   ∀ i j, i ≤ j → M i j = 0
 
 /--
