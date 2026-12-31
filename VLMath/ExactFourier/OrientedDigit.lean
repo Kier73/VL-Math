@@ -70,12 +70,23 @@ def tensor (A : OrientedFactor Y R) (B : OrientedFactor Z T) :
       exact hy (Prod.mk.inj h).1
     · simpa [Matrix.kronecker_apply, B.diagonal z₁] using hedge
 
-/-- The tensor factorization remains explicit and its intermediate cardinality
-is the product of the two intermediate cardinalities. -/
-theorem tensor_intermediate_card
+/-- Tensoring multiplies the relative intermediate dimension. -/
+theorem tensor_relative_dimension
     (A : OrientedFactor Y R) (B : OrientedFactor Z T) :
-    Fintype.card (R × T) = Fintype.card R * Fintype.card T := by
-  simp
+    (Fintype.card (R × T) : ℚ) / Fintype.card (Y × Z) =
+      ((Fintype.card R : ℚ) / Fintype.card Y) *
+      ((Fintype.card T : ℚ) / Fintype.card Z) := by
+  obtain ⟨y, _, _, _⟩ := A.edge
+  obtain ⟨z, _, _, _⟩ := B.edge
+  have hy : (Fintype.card Y : ℚ) ≠ 0 := by
+    have hpos : 0 < Fintype.card Y := Fintype.card_pos_iff.mpr ⟨y⟩
+    exact_mod_cast (ne_of_gt hpos)
+  have hz : (Fintype.card Z : ℚ) ≠ 0 := by
+    have hpos : 0 < Fintype.card Z := Fintype.card_pos_iff.mpr ⟨z⟩
+    exact_mod_cast (ne_of_gt hpos)
+  simp only [Fintype.card_prod, Nat.cast_mul]
+  field_simp
+  <;> ring
 
 end OrientedFactor
 
@@ -109,5 +120,17 @@ theorem orientedDigitSeed_tensor_dimensions :
     Fintype.card (Fin 3 × Fin 3) = 9 ∧
     Fintype.card (Fin 2 × Fin 2) = 4 := by
   simp
+
+
+/-- The seed uses two intermediate coordinates for three states. -/
+theorem orientedDigitSeed_relative_dimension :
+    (Fintype.card (Fin 2) : ℚ) / Fintype.card (Fin 3) = 2 / 3 := by
+  norm_num
+
+/-- Tensoring two seed digits squares the relative intermediate dimension. -/
+theorem orientedDigitSeed_tensor_relative_dimension :
+    (Fintype.card (Fin 2 × Fin 2) : ℚ) /
+      Fintype.card (Fin 3 × Fin 3) = 4 / 9 := by
+  norm_num
 
 end VLMath.ExactFourier
