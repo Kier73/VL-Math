@@ -37,7 +37,7 @@ def tensor (A : OrientedFactor Y R) (B : OrientedFactor Z T) :
   V := A.V ⊗ₖ B.V
   P := A.P ⊗ₖ B.P
   factor := by
-    rw [Matrix.mul_kronecker_mul, A.factor, B.factor]
+    rw [← Matrix.mul_kronecker_mul, A.factor, B.factor]
   diagonal := by
     rintro ⟨y, z⟩
     simp [Matrix.kronecker_apply, A.diagonal y, B.diagonal z]
