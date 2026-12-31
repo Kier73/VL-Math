@@ -41,6 +41,6 @@ theorem offDiagonal_strictlyLower
   · subst j
     exact offDiagonal_diagonal A i
   · have hlt : i < j := lt_of_le_of_ne hij h
-    simp [offDiagonal, A.lower i j hlt]
+    simp [offDiagonal, A.lower i j hlt, Matrix.diagonal_apply_ne _ h]
 
 end VLMath.TriangularBatch
