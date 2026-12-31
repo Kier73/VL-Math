@@ -78,3 +78,17 @@ This result is a useful case study for the repository's central distinction betw
 - [Lean submission used by the board](https://github.com/bigospeedrun/verifier/blob/76cb19c486ebc5dcc5cb2686f52b2cd33b1ff16d/submissions/dft/jalman-sharp/Submission.lean) — exact DFT theorem wrapper and imports.
 
 This record is an applicability and formalization plan. It does not claim that the external circuit has been ported, independently rebuilt, or benchmarked in VL-Math.
+
+
+## Formalization progress (2026-12-31)
+
+The following reusable mathematical components are now implemented in Lean and merged:
+
+- `VLMath.Core.TriangularBatch`: block-lower-triangular batches with a shared diagonal target; composition preserves the triangular form and composes the diagonal targets.
+- `VLMath.Core.TriangularBatchOffDiagonal` and `TriangularBatchNilpotence`: the off-diagonal error is strictly lower triangular, and a finite copy-rank argument proves the explicit bound \(E^{|C|}=0\).
+- `VLMath.ExactFourier.OrientedDigit`: an exact three-state/two-coordinate factorization, its unit diagonal and one-way orientation properties, and tensor closure.
+- The tensor construction multiplies relative intermediate dimensions. The seed ratio is \(2/3\); tensoring two copies gives \(4/9\). The full recursive existence bound remains a follow-on formalization target.
+
+The oriented factorization and triangular-batch results formalize distinct mechanisms. The first reduces an intermediate representation; the second preserves independent diagonal computations while allowing lower-triangular dependencies. They should not be collapsed into one generic optimization claim.
+
+The exact prime-length cyclotomic DFT oracle is implemented in In-Formation-Space TCN-015. The actual \(O(N\sqrt{\log N})\) construction has not yet been ported into either circuit representation. The next step is to reconstruct its uniform WHT circuit builder and verify its exact matrix against the cyclotomic oracle (for DFT) or rational circuit oracle (for WHT).
