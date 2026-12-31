@@ -95,7 +95,7 @@ theorem rankLower_pow
       have hne : i ≠ j := by
         intro heq
         subst j
-        exact (Nat.lt_irrefl _ hij)
+        omega
       simp [hne]
   | succ n ih =>
       simpa [pow_succ, Nat.succ_mul] using
