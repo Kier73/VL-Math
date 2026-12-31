@@ -1,4 +1,6 @@
 import VLMath.Core.TriangularBatch
+import VLMath.ExactFourier.OrientedDigit
+
 import VLMath.Core.Structure
 import VLMath.Core.Representation
 import VLMath.Core.RepresentationTransformation
