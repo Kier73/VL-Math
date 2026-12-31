@@ -85,8 +85,7 @@ theorem tensor_relative_dimension
     have hpos : 0 < Fintype.card Z := Fintype.card_pos_iff.mpr ⟨z⟩
     exact_mod_cast (ne_of_gt hpos)
   simp only [Fintype.card_prod, Nat.cast_mul]
-  field_simp
-  <;> ring
+  field_simp [hy, hz]
 
 end OrientedFactor
 
@@ -109,7 +108,11 @@ def orientedDigitSeed : OrientedFactor (Fin 3) (Fin 2) where
   directed := by
     intro i j h₁ h₂
     fin_cases i <;> fin_cases j
-    all_goals norm_num at h₁ h₂ ⊢
+    all_goals
+      first
+      | rfl
+      | norm_num at h₁
+      | norm_num at h₂
   edge := by
     refine ⟨0, 1, by decide, ?_⟩
     norm_num
