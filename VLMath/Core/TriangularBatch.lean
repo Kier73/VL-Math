@@ -40,9 +40,7 @@ def compose
   target := A.target * B.target
   lower := by
     intro i j hij
-    apply Matrix.ext
-    intro x y
-    change (∑ k, (A.blocks i k * B.blocks k j) x y) = 0
+    rw [Matrix.mul_apply]
     apply Finset.sum_eq_zero
     intro k hk
     by_cases hik : i < k
@@ -57,10 +55,7 @@ def compose
       simp
   diagonal := by
     intro i
-    apply Matrix.ext
-    intro x y
-    change (∑ k, (A.blocks i k * B.blocks k i) x y) =
-      (A.target * B.target) x y
+    rw [Matrix.mul_apply]
     rw [Finset.sum_eq_single i]
     · rw [A.diagonal i, B.diagonal i]
     · intro k hk hki
@@ -80,7 +75,7 @@ theorem compose_target
     (A B : TriangularBatch Copy State R) :
     (A.compose B).target = A.target * B.target := rfl
 
-/-- The diagonal invariant survives any finite composition of batches. -/
+/-- The diagonal invariant survives composition in the shared copy basis. -/
 theorem compose_diagonal
     (A B : TriangularBatch Copy State R) (i : Copy) :
     (A.compose B).blocks i i = A.target * B.target := by
