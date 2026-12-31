@@ -20,21 +20,21 @@ The off-diagonal error of a triangular batch, obtained by subtracting its
 repeated diagonal target from every copy-diagonal block.
 -/
 def offDiagonal
-    (A : VLMath.TriangularBatch Copy State R)
-    [Ring R] : Matrix Copy Copy (Matrix State State R) :=
+    [Ring R]
+    (A : VLMath.TriangularBatch Copy State R) : Matrix Copy Copy (Matrix State State R) :=
   A.blocks - Matrix.diagonal (fun _ => A.target)
 
 /-- The diagonal blocks of the off-diagonal error vanish exactly. -/
 theorem offDiagonal_diagonal
-    (A : VLMath.TriangularBatch Copy State R)
-    [Ring R] (i : Copy) :
+    [Ring R]
+    (A : VLMath.TriangularBatch Copy State R) (i : Copy) :
     offDiagonal A i i = 0 := by
   simp [offDiagonal, A.diagonal i]
 
 /-- The off-diagonal error is strictly lower triangular in the copy order. -/
 theorem offDiagonal_strictlyLower
-    (A : VLMath.TriangularBatch Copy State R)
-    [Ring R] :
+    [Ring R]
+    (A : VLMath.TriangularBatch Copy State R) :
     StrictlyLower (offDiagonal A) := by
   intro i j hij
   by_cases h : i = j
