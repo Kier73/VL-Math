@@ -37,6 +37,13 @@ jobs:
           ref: 083fb608452c828aad0467874ec26c8413f02806
           path: VL-64-main
           persist-credentials: false
+      - name: Checkout pinned P-NP proof-emitting cascade producer
+        uses: actions/checkout@v4
+        with:
+          repository: Kier73/P-NP
+          ref: 68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9
+          path: P-NP-main
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -48,7 +55,8 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
-      - name: Execute native LRAT -> independent VL-64 -> Lean kernel handoff
+      - name: Execute native LRAT -> independent VL-64 -> Lean kernel handoffs
         env:
           VL64_SRC: ${{ github.workspace }}/VL-64-main/src
+          PNP_ADAPTERS_DIR: ${{ github.workspace }}/P-NP-main/adapters
         run: python -m pytest -q tools/test_algosolve_handoff.py
