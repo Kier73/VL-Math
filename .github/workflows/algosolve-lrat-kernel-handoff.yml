@@ -1,0 +1,54 @@
+name: Algosolve to VL-Math kernel handoff
+
+on:
+  pull_request:
+    paths:
+      - "tools/test_algosolve_handoff.py"
+      - "tools/compile_lrat_to_lean.py"
+      - ".github/workflows/algosolve-lrat-kernel-handoff.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/test_algosolve_handoff.py"
+      - "tools/compile_lrat_to_lean.py"
+      - ".github/workflows/algosolve-lrat-kernel-handoff.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-proof-handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned Algosolve LRAT producer
+        uses: actions/checkout@v4
+        with:
+          repository: Kier73/Algosolve
+          ref: 34f9d01003ed013f133c20d112584e8500d18a49
+          path: Algosolve-main
+          persist-credentials: false
+      - name: Checkout pinned VL-64 independent proof verifier
+        uses: actions/checkout@v4
+        with:
+          repository: Kier73/VL-64
+          ref: 083fb608452c828aad0467874ec26c8413f02806
+          path: VL-64-main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install and build pinned Algosolve native C11 producer
+        run: |
+          python -m pip install --upgrade pip setuptools wheel pytest
+          python -m pip install --no-build-isolation -e ./Algosolve-main
+      - name: Install Lean toolchain and build VL-Math formal library
+        uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+      - name: Execute native LRAT -> independent VL-64 -> Lean kernel handoff
+        env:
+          VL64_SRC: ${{ github.workspace }}/VL-64-main/src
+        run: python -m pytest -q tools/test_algosolve_handoff.py
