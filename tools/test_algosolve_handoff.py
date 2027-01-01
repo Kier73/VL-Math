@@ -7,7 +7,7 @@ import sys
 import unittest
 from pathlib import Path
 
-PNP_ADAPTERS = Path(os.environ.get("PNP_ADAPTERS_DIR", ""))
+PNP_ADAPTERS = Path(os.environ.get("PNP_ADAPTERS_DIR", str(Path(__file__).resolve().parents[1] / "P-NP-main" / "adapters")))
 if str(PNP_ADAPTERS) not in sys.path:
     sys.path.insert(0, str(PNP_ADAPTERS))
 
@@ -58,11 +58,6 @@ class AlgosolveToVLMathKernelHandoffTests(unittest.TestCase):
         self.assertTrue(compiled["theorem_name"].endswith("_unsat"))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
-
 class PNPToVLMathKernelHandoffTests(unittest.TestCase):
     def test_pnp_cascade_proof_becomes_kernel_checked_lean_theorem(self) -> None:
         # Two pigeons competing for one hole: x1 and x2, with at most one occupant.
@@ -96,3 +91,7 @@ class PNPToVLMathKernelHandoffTests(unittest.TestCase):
         self.assertEqual(compiled["cnf_sha256"], proof["cnf_sha256"])
         self.assertEqual(compiled["lrat_sha256"], proof["lrat_sha256"])
         self.assertTrue(compiled["theorem_name"].endswith("_unsat"))
+
+
+if __name__ == "__main__":
+    unittest.main()
