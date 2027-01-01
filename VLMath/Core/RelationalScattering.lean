@@ -215,3 +215,39 @@ theorem joint_injective_iff_right_of_factor
     exact Prod.ext hleft hright
   · intro hr x y hpair
     exact hr (congrArg Prod.snd hpair)
+
+
+/-- First one-bit observer: the high bit of a two-bit state address. -/
+def highBitObserver (x : Fin 4) : Fin 2 :=
+  ⟨x.val / 2, by omega⟩
+
+/-- Second one-bit observer: the low bit of a two-bit state address. -/
+def lowBitObserver (x : Fin 4) : Fin 2 :=
+  ⟨x.val % 2, by omega⟩
+
+/-- Neither one-bit observer identifies all four states. -/
+theorem highBitObserver_not_injective :
+    ¬ Function.Injective highBitObserver := by
+  intro h
+  have h01 : (0 : Fin 4) ≠ 1 := by decide
+  apply h01
+  apply h
+  decide
+
+theorem lowBitObserver_not_injective :
+    ¬ Function.Injective lowBitObserver := by
+  intro h
+  have h02 : (0 : Fin 4) ≠ 2 := by decide
+  apply h02
+  apply h
+  decide
+
+/-- Their joint observation recovers the complete two-bit state address. -/
+theorem two_bit_joint_observation_injective :
+    Function.Injective (jointObservation highBitObserver lowBitObserver) := by
+  apply joint_injective_iff.mp
+  intro x y hhigh hlow
+  apply Fin.ext
+  have hhigh' := congrArg Fin.val hhigh
+  have hlow' := congrArg Fin.val hlow
+  omega
