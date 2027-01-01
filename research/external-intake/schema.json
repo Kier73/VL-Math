@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Kier73/VL-Math/blob/main/research/external-intake/schema.json",
+  "title": "VL-MATH external evidence intake manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "snapshot_date",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "snapshot_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "record_id",
+          "kind",
+          "title",
+          "source",
+          "evidence_status",
+          "claim",
+          "limitations"
+        ],
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]+$"
+          },
+          "kind": {
+            "enum": [
+              "manuscript_collection",
+              "formalization_project",
+              "shared_formal_library",
+              "software_analysis_capability",
+              "native_vlmath_result"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "repository",
+              "upstream_repository",
+              "commit",
+              "license",
+              "files"
+            ],
+            "properties": {
+              "repository": {
+                "type": "string"
+              },
+              "upstream_repository": {
+                "type": "string"
+              },
+              "commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              },
+              "license": {
+                "type": "string"
+              },
+              "license_scope": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "evidence_status": {
+            "enum": [
+              "research_candidate",
+              "source_reported_formalization",
+              "source_reported_machine_checked_proof",
+              "shared_library_only",
+              "source_inspected_not_executed",
+              "merged_native_result_ci_unconfirmed",
+              "merged_native_result_ci_failed_repair_open",
+              "independently_reproduced_machine_checked_proof",
+              "merged_native_result_ci_passed"
+            ]
+          },
+          "claim": {
+            "type": "object",
+            "required": [
+              "summary",
+              "scope"
+            ],
+            "properties": {
+              "summary": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "source_reported_status": {
+                "type": "string"
+              },
+              "formalization": {
+                "type": "object",
+                "properties": {
+                  "project_path": {
+                    "type": "string"
+                  },
+                  "lean_toolchain": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mathlib_revision": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "challenge_module": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "solution_module": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "theorem_names": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "permitted_axioms": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "independent_kernel": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "source_build_policy": {
+                    "type": "string"
+                  },
+                  "notes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "formalization_catalog_path": {
+                    "type": "string"
+                  },
+                  "formalization_catalog_version": {
+                    "type": "string"
+                  },
+                  "formalization_catalog_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "lakefile_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "lake_manifest_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "comparator_config": {
+                    "type": "string"
+                  },
+                  "comparator_config_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "challenge_file_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "solution_file_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "source_paper_title": {
+                    "type": "string"
+                  },
+                  "source_paper_path": {
+                    "type": "string"
+                  },
+                  "build_status": {
+                    "enum": [
+                      "pending",
+                      "passed",
+                      "failed",
+                      "not_run"
+                    ]
+                  },
+                  "comparator_status": {
+                    "enum": [
+                      "pending",
+                      "passed",
+                      "failed",
+                      "not_run"
+                    ]
+                  },
+                  "axiom_audit_status": {
+                    "enum": [
+                      "pending",
+                      "passed",
+                      "failed",
+                      "not_run"
+                    ]
+                  },
+                  "lean_toolchain_sha": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "next_checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

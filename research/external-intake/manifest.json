@@ -1,0 +1,832 @@
+{
+  "schema_version": "1.1.0",
+  "snapshot_date": "2026-12-28",
+  "records": [
+    {
+      "record_id": "openai-unique-games-family-102",
+      "kind": "manuscript_collection",
+      "title": "OpenAI math family 102: The Unique Games Conjecture and optimal approximation thresholds",
+      "source": {
+        "repository": "Kier73/math",
+        "upstream_repository": "openai/math",
+        "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+        "license": "Apache-2.0",
+        "license_scope": "Repository-level license; verify individual manuscript and third-party source rights before copying or redistributing manuscript content.",
+        "files": [
+          "CONTENTS.md",
+          "lean/formalization.yaml",
+          "lean/docs/102.md",
+          "lean/ComparatorChallenges/UniqueGamesTheorem.json",
+          "lean/ComparatorChallenges/UniqueGamesTheorem.lean",
+          "lean/OAI/Computability/UniqueGames/Main.lean",
+          "README.md",
+          "LICENSE",
+          "lean/lean-toolchain",
+          "lean/lakefile.lean",
+          "lean/lake-manifest.json"
+        ]
+      },
+      "evidence_status": "source_reported_formalization",
+      "claim": {
+        "summary": "Family 102 contains the Unique Games Theorem and companion approximation-hardness results for Max-Cut, Vertex Cover, Min-UnCut, and directed feedback vertex set.",
+        "scope": "The Unique Games formalization describes a deterministic polynomial-time reduction from binary 3SAT to nonempty unweighted simple bipartite Unique Games, with fixed alphabet depending on the error parameters, completeness at least 1-epsilon and soundness at most delta. Companion reductions establish the stated approximation thresholds.",
+        "source_reported_status": "The source repository includes a formalization catalogue entry and a Comparator configuration. Its family-specific documentation describes the intended scope. No GitHub check-run records were attached to the pinned OpenAI/math commit at snapshot time. Current repository README reports 764 manuscripts across 382 families (the earlier 756/381 checkpoint count is stale).",
+        "formalization": {
+          "project_path": "lean/",
+          "lean_toolchain": "leanprover/lean4:v4.34.1",
+          "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+          "challenge_module": "ComparatorChallenges.UniqueGamesTheorem",
+          "solution_module": "OAI.Computability.UniqueGames.Main",
+          "theorem_names": [
+            "OAI.UniqueGamesTheorem.theorem11"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": false,
+          "source_build_policy": "Comparator configuration exists; nanoda is disabled for this challenge. No local reproduction or independent semantic review has been performed in this intake.",
+          "notes": [
+            "The family-specific Lean documentation describes the formalized Unique Games and companion hardness results.",
+            "The comparator configuration identifies the theorem name and permitted axioms.",
+            "The source formalization is a research artifact, not a VL-MATH-verified theorem."
+          ],
+          "formalization_catalog_path": "lean/formalization.yaml",
+          "formalization_catalog_version": "v0.4",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
+          "comparator_config": "lean/ComparatorChallenges/UniqueGamesTheorem.json",
+          "comparator_config_sha": "9eafa9cbbd76b1d3bbaa0ad85fe3a6af483cd78b",
+          "challenge_file_sha": "5e0e18daac92b039a30dc500decc576b91fddb91",
+          "solution_file_sha": "5f568e978156537b8ed92bcceb02943b2751a898",
+          "build_status": "not_run",
+          "comparator_status": "not_run",
+          "axiom_audit_status": "not_run",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
+        }
+      },
+      "limitations": [
+        "Unique Games hardness and approximation-hardness results are not a proof that P differs from NP.",
+        "A Lean theorem proves its encoded statement; correspondence with the manuscript's informal theorem still requires review.",
+        "The comparator configuration has enable_nanoda=false, so this entry does not claim an independent nanoda kernel check.",
+        "The repository-level license does not replace review of per-manuscript and third-party rights."
+      ],
+      "relations": [
+        "formal-math-vp-vnp",
+        "formal-math-3sum-apsp",
+        "vlmath-observer-tower-finite-prefix"
+      ],
+      "next_checks": [
+        "Pin the Lean library toolchain and transitive dependency manifest used for the selected challenge.",
+        "Build the selected source modules from the pinned commit.",
+        "Compare the formal statement and all hypotheses with the paper version referenced by family 102.",
+        "Audit the transitive axioms and document the reason nanoda is disabled."
+      ]
+    },
+    {
+      "record_id": "formal-math-vp-vnp",
+      "kind": "formalization_project",
+      "title": "VP != VNP over every field",
+      "source": {
+        "repository": "Kier73/formal-math",
+        "upstream_repository": "anthropics/formal-math",
+        "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+        "license": "Apache-2.0",
+        "license_scope": "Project-level LICENSE and NOTICE in vp-vnp; retain notices and dependency licenses.",
+        "files": [
+          "vp-vnp/README.md",
+          "vp-vnp/Statement.lean",
+          "vp-vnp/Challenge.lean",
+          "vp-vnp/Solution.lean",
+          "vp-vnp/scripts/PrintAxioms.lean",
+          "vp-vnp/comparator.json",
+          "vp-vnp/lean-toolchain",
+          "vp-vnp/lakefile.toml",
+          "vp-vnp/lake-manifest.json"
+        ]
+      },
+      "evidence_status": "source_reported_machine_checked_proof",
+      "claim": {
+        "summary": "The project states superpolynomial arithmetic-circuit lower bounds for the Hamiltonian cycle polynomial over every field and for the permanent outside characteristic two; it derives VP as a proper subset of VNP and a noncontainment result for the closure of VP.",
+        "scope": "The formal statement concerns arithmetic circuit size greater than m^(c (log_2 m)^(1/3)) for sufficiently large m, with the permanent restriction at characteristic two. It is an algebraic complexity result.",
+        "source_reported_status": "The source README says the Lean proofs are checked and reports no human mathematician has checked the paper or proof. The project declares a comparator configuration with nanoda enabled. No GitHub check-run records were attached to the pinned formal-math fork commit at snapshot time; the source workflow exists, but this intake has not observed a completed run for that commit.",
+        "formalization": {
+          "project_path": "vp-vnp",
+          "lean_toolchain": "leanprover/lean4:v4.33.1",
+          "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "challenge_module": "Challenge",
+          "solution_module": "Solution",
+          "theorem_names": [
+            "Solution.mainTheorem",
+            "Solution.mainTheoremApprox",
+            "Solution.separation",
+            "Solution.separationClosure",
+            "Solution.permanent_over_real"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": true,
+          "source_build_policy": "VL-MATH .github/workflows/external-formalization-audit.yml reads this source commit from the manifest, runs lake exe cache get and lake build, and invokes the source Comparator/nanoda acceptance script for every declared configuration. The VP-VNP job also captures PrintAxioms.lean. The workflow is configured in this PR; its first run is pending.",
+          "notes": [
+            "The source README explicitly says the result does not settle P versus NP.",
+            "PrintAxioms.lean audits the main theorem, approximate theorem, separation, closure separation, and real permanent result.",
+            "The challenge module contains sorry by design; the solution module supplies the proofs."
+          ]
+        }
+      },
+      "limitations": [
+        "This is an algebraic complexity result, not a resolution of P versus NP.",
+        "The source explicitly reports that no human mathematician has checked the paper or proof.",
+        "Machine checking does not by itself establish that the formal definitions and theorem statements exactly capture the intended informal result.",
+        "VL-MATH has not reproduced the build or independently reviewed the theorem correspondence."
+      ],
+      "relations": [
+        "openai-unique-games-family-102",
+        "formal-math-3sum-apsp",
+        "paperlib-shared-library"
+      ],
+      "next_checks": [
+        "Rebuild from the pinned toolchain and lake-manifest.",
+        "Capture the exact output of PrintAxioms.lean and compare it with the permitted axiom set.",
+        "Review the paper-to-Statement.lean translation and the proof's principal dependencies.",
+        "Re-run the declared Comparator/nanoda check at the pinned commit."
+      ]
+    },
+    {
+      "record_id": "formal-math-3sum-apsp",
+      "kind": "formalization_project",
+      "title": "Truly Subquadratic 3SUM and Truly Subcubic APSP via Triangles in Sparse Lopsided Graphs",
+      "source": {
+        "repository": "Kier73/formal-math",
+        "upstream_repository": "anthropics/formal-math",
+        "commit": "6bb031d7ecd6f25331359cd20e5d4333f389da9b",
+        "license": "Apache-2.0",
+        "license_scope": "Project-level LICENSE and NOTICE in 3sum-apsp; retain notices and dependency licenses.",
+        "files": [
+          "3sum-apsp/README.md",
+          "3sum-apsp/EndStatement.lean",
+          "3sum-apsp/PaperStatements.lean",
+          "3sum-apsp/Challenge/EndStatement.lean",
+          "3sum-apsp/Solution/EndStatement.lean",
+          "3sum-apsp/comparator-endstatement.json",
+          "3sum-apsp/comparator-paperstatements.json",
+          "3sum-apsp/lean-toolchain",
+          "3sum-apsp/lakefile.toml",
+          "3sum-apsp/lake-manifest.json"
+        ]
+      },
+      "evidence_status": "source_reported_machine_checked_proof",
+      "claim": {
+        "summary": "The project formalizes five headline word-RAM claims, including Exact Triangle, 3SUM, min-plus matrix product, APSP, and zero-weight k-Clique.",
+        "scope": "The README reports exponents 3-0.0017 for Exact Triangle, 1.9992 for 3SUM, 2.99942 for min-plus product and APSP, and a k-dependent exponent for zero-weight k-Clique. The formal statement fixes a specific word-RAM model and explicit input/output conventions.",
+        "source_reported_status": "The source README says the five headline claims are proved and describes two Comparator configurations with nanoda enabled. It also explicitly distinguishes the headline word-RAM claims from broader statements in the paper that are not proved for a machine. No GitHub check-run records were attached to the pinned formal-math fork commit at snapshot time; the source workflow exists, but this intake has not observed a completed run for that commit.",
+        "formalization": {
+          "project_path": "3sum-apsp",
+          "lean_toolchain": "leanprover/lean4:v4.33.1",
+          "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "challenge_module": "Challenge.EndStatement",
+          "solution_module": "Solution.EndStatement",
+          "theorem_names": [
+            "ThreeSumApsp.endStatement_theorem_19",
+            "ThreeSumApsp.endStatement_theorem_22_3SUM",
+            "ThreeSumApsp.endStatement_theorem_22_MinPlus",
+            "ThreeSumApsp.endStatement_theorem_22_APSP",
+            "ThreeSumApsp.endStatement_corollary_39_zeroWeight"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": true,
+          "source_build_policy": "VL-MATH .github/workflows/external-formalization-audit.yml reads this source commit from the manifest, runs lake exe cache get and lake build, and invokes the source Comparator/nanoda acceptance script for every declared configuration. The VP-VNP job also captures PrintAxioms.lean. The workflow is configured in this PR; its first run is pending.",
+          "notes": [
+            "The paper source is arXiv:2610.06783v1.",
+            "The headline word-RAM statements are separated from additional PaperStatements.",
+            "The source README explicitly lists running-time claims and real-input results that are not proved for any machine in this formalization."
+          ]
+        }
+      },
+      "limitations": [
+        "The word-RAM model has explicit conventions and some generous assumptions; these must be carried into every derived claim.",
+        "The source does not claim that all results or all running-time statements in the paper are formalized.",
+        "The README says several real-input and Section 5.1 running-time claims are not proved for any machine.",
+        "VL-MATH has not reproduced the pinned build or Comparator/nanoda checks."
+      ],
+      "relations": [
+        "openai-unique-games-family-102",
+        "formal-math-vp-vnp",
+        "paperlib-shared-library"
+      ],
+      "next_checks": [
+        "Rebuild EndStatement and PaperStatements independently under Lean 4.33.1.",
+        "Run both Comparator configurations and retain their exact outputs.",
+        "Audit all theorem axioms and confirm the word-RAM conventions against the source paper version.",
+        "Keep unproved real-RAM and conditional runtime claims outside the verified result set."
+      ]
+    },
+    {
+      "record_id": "paperlib-shared-library",
+      "kind": "shared_formal_library",
+      "title": "DeepMind Formal Papers / PaperLib",
+      "source": {
+        "repository": "Kier73/formal-papers",
+        "upstream_repository": "google-deepmind/formal-papers",
+        "commit": "0064af3f0656667c3d203811981d719758be19cf",
+        "license": "Apache-2.0",
+        "license_scope": "Repository-level Apache-2.0; inspect per-module notices and dependencies when reusing code.",
+        "files": [
+          "README.md",
+          "LICENSE",
+          "PaperLib.lean",
+          "PaperLib/"
+        ]
+      },
+      "evidence_status": "shared_library_only",
+      "claim": {
+        "summary": "PaperLib is a reusable Lean 4 library of mathematical definitions, structures, and theorems built on Mathlib and TauCeti.",
+        "scope": "Use as a dependency and discovery source for candidate definitions and established library theorems, not as a single paper-level result.",
+        "source_reported_status": "The source README describes megatheorems as tagged declarations backed by private Lean axioms, with transitive megatheorem-corollary dependencies recorded in each downstream paper's formalization metadata. On the pinned fork commit, static gates passed while the build job was skipped; no theorem-specific build is claimed.",
+        "formalization": {
+          "project_path": "PaperLib",
+          "lean_toolchain": null,
+          "mathlib_revision": null,
+          "challenge_module": null,
+          "solution_module": null,
+          "theorem_names": [],
+          "permitted_axioms": [],
+          "independent_kernel": null,
+          "source_build_policy": "No single project toolchain or theorem is asserted by this intake. Pin the consuming project's dependency graph and audit each selected declaration.",
+          "notes": [
+            "The repository is a shared library; formalized papers live in separate formal-papers-period repositories.",
+            "A megatheorem is not a proved theorem merely because a downstream theorem compiles.",
+            "The source explicitly warns that formalized statements and informal-to-formal translations can contain mistakes.",
+            "The empty permitted_axioms array means no theorem-specific axiom set has been selected or audited; it is not a zero-axiom assertion."
+          ]
+        }
+      },
+      "limitations": [
+        "Axiom dependencies must be inspected transitively, including PaperLib megatheorems.",
+        "Compilation does not establish that the formal statement matches the original paper.",
+        "This intake has not built PaperLib or selected a specific library declaration."
+      ],
+      "relations": [
+        "formal-math-vp-vnp",
+        "formal-math-3sum-apsp"
+      ],
+      "next_checks": [
+        "Select a concrete PaperLib module only when a candidate theorem needs it.",
+        "Pin the exact Mathlib, TauCeti, PaperLib and auxiliary dependency revisions.",
+        "Run the source axiom-report tooling for the selected root/module and preserve the complete dependency output."
+      ]
+    },
+    {
+      "record_id": "rea-software-analysis-capability",
+      "kind": "software_analysis_capability",
+      "title": "REA: Reverse Engineer Anything",
+      "source": {
+        "repository": "Kier73/rea",
+        "upstream_repository": "morluto/rea",
+        "commit": "45101a4e7cdeefdfa274ff237396bfad106266b8",
+        "license": "MIT",
+        "license_scope": "Repository-level MIT license; individual artifacts, captured data, and third-party targets may have separate rights and restrictions.",
+        "files": [
+          "README.md",
+          "LICENSE",
+          ".agents/skills/rea-artifact-format/SKILL.md",
+          ".agents/skills/reverse-engineer-anything/SKILL.md"
+        ]
+      },
+      "evidence_status": "source_inspected_not_executed",
+      "claim": {
+        "summary": "REA is a software-inspection capability intended to help agents inspect applications and software behavior, including native/binary-level evidence.",
+        "scope": "Potential evidence source for Structural Vision and Intelligent Emulation; not a mathematical theorem source.",
+        "source_reported_status": "Repository documentation and the artifact-format skill were inspected. No REA analysis was executed and no target artifact was examined. No GitHub check-run records were attached to the pinned REA source commit; this is not evidence of a failed or passed local analysis.",
+        "formalization": {
+          "project_path": null,
+          "lean_toolchain": null,
+          "mathlib_revision": null,
+          "challenge_module": null,
+          "solution_module": null,
+          "theorem_names": [],
+          "permitted_axioms": [],
+          "independent_kernel": null,
+          "source_build_policy": "Do not execute or import REA results into accepted model state through the GitHub peer observer. A future host-side adapter must emit data-only, source-bound observations.",
+          "notes": [
+            "The artifact-format guidance requires sample-backed field boundaries and explicit observed/inferred/unknown distinctions.",
+            "The source repository contains local analysis workflows and provider integrations; these are not run by the GitHub repository-exchange workflow."
+          ]
+        }
+      },
+      "limitations": [
+        "No live REA tool execution has occurred.",
+        "A static or dynamic reverse-engineering report is bounded by the exact artifact, tool version, environment, and observed scope.",
+        "Observations and REA interpretations must remain separate from emulation hypotheses and independently verified behavior."
+      ],
+      "relations": [
+        "formal-math-vp-vnp",
+        "formal-math-3sum-apsp"
+      ],
+      "next_checks": [
+        "Design a host-side, data-only evidence adapter with artifact digest, tool version, target architecture, inspected scope and omissions.",
+        "Run one small redistributable sample program through REA and preserve raw evidence plus interpretation separately.",
+        "Send the observation to Structural Vision and Intelligent Emulation for independent held-out behavior comparison."
+      ]
+    },
+    {
+      "record_id": "vlmath-observer-tower-finite-prefix",
+      "kind": "native_vlmath_result",
+      "title": "Finite-prefix representation in profinite observer towers",
+      "source": {
+        "repository": "Kier73/VL-Math",
+        "upstream_repository": "Kier73/VL-Math",
+        "commit": "12f49f02bd94644041dfd82cbfefec2acb532bd8",
+        "license": "Repository license",
+        "license_scope": "Existing VL-MATH project source; no external code copied by this intake.",
+        "files": [
+          "VLMath/Core/ProfiniteObserverTower.lean",
+          "VLMath/Core/FiniteHorizonObserver.lean",
+          "lean-toolchain",
+          "lakefile.lean",
+          "lake-manifest.json"
+        ]
+      },
+      "evidence_status": "merged_native_result_ci_passed",
+      "claim": {
+        "summary": "For every coherent observer tower and every finite depth, one source state has a canonical tower code agreeing with the tower at all levels up to that depth.",
+        "scope": "The theorem canonicalTowerCode_matches_finite_prefix proves finite-prefix representability through the tower coherence equations. It does not prove that one source state realizes the entire infinite tower.",
+        "source_reported_status": "The theorem repair was merged in PR #15. The mainline Lean build and exact-rational invariant-kernel tests both passed on merge commit 12f49f02bd94644041dfd82cbfefec2acb532bd8. A separate #print axioms report is pending.",
+        "formalization": {
+          "project_path": "VLMath/Core/ProfiniteObserverTower.lean",
+          "lean_toolchain": "leanprover/lean4:v4.36.0",
+          "mathlib_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "challenge_module": null,
+          "solution_module": "VLMath.RepresentationFamily.canonicalTowerCode_matches_finite_prefix",
+          "theorem_names": [
+            "VLMath.RepresentationFamily.canonicalTowerCode_matches_finite_prefix"
+          ],
+          "permitted_axioms": [],
+          "independent_kernel": false,
+          "source_build_policy": "Mainline Lean build and exact-rational invariant-kernel tests passed on the pinned merge commit. The external audit workflow now builds this module and captures #print axioms; do not treat the empty permitted_axioms array as a zero-axiom claim until that report is reviewed.",
+          "notes": [
+            "This is a useful mathematical anchor for finite, provenance-bounded evidence slices.",
+            "It must not be overextended into global infinite-tower realizability or compactness.",
+            "No theorem-specific axiom report has been captured yet; the empty permitted_axioms array is not a zero-axiom assertion.",
+            "PR #15 repaired the proof/test boundary and was merged; mainline build and exact-rational kernel checks passed on merge commit 12f49f02bd94644041dfd82cbfefec2acb532bd8."
+          ],
+          "lean_toolchain_sha": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+          "lakefile_sha": "83239de230cdf15a0ae6c208dc6ff6d5eca8702d",
+          "lake_manifest_sha": "c02e0b259081bb62c9e3d373dc5890b3fa9a920b",
+          "build_status": "passed",
+          "comparator_status": "not_run",
+          "axiom_audit_status": "pending"
+        }
+      },
+      "limitations": [
+        "Finite-prefix agreement does not imply agreement at every infinite level.",
+        "The merge commit's Lean build failed; repair PR #15 is open and must pass before this result can be treated as a verified dependency.",
+        "No external paper or proof is imported by this record."
+      ],
+      "relations": [
+        "openai-unique-games-family-102",
+        "formal-math-vp-vnp",
+        "formal-math-3sum-apsp",
+        "paperlib-shared-library"
+      ],
+      "next_checks": [
+        "Merge PR #15 only after its full Lean build succeeds and confirm the mainline build remains green.",
+        "Use the theorem only for finite evidence prefixes with explicit coherence maps.",
+        "Formalize a provenance-preserving bridge before importing external formalization claims into VL-MATH."
+      ]
+    },
+    {
+      "record_id": "openai-math-bsd-weak-elliptic-curve",
+      "kind": "formalization_project",
+      "title": "OpenAI/math: weak Birch–Swinnerton-Dyer theorem for elliptic curves over Q",
+      "source": {
+        "repository": "Kier73/math",
+        "upstream_repository": "openai/math",
+        "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+        "license": "Apache-2.0",
+        "license_scope": "Repository code and Lean formalization files are under the repository Apache-2.0 license. Preprint PDFs are retained as source references; verify their individual reuse terms before redistributing paper text.",
+        "files": [
+          "README.md",
+          "LICENSE",
+          "lean/formalization.yaml",
+          "lean/lean-toolchain",
+          "lean/lakefile.lean",
+          "lean/lake-manifest.json",
+          "lean/ComparatorChallenges/BSD.json",
+          "lean/ComparatorChallenges/BSD.lean",
+          "lean/OAI/NumberTheory/BSD/WeakBSD.lean",
+          "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf"
+        ]
+      },
+      "evidence_status": "source_reported_machine_checked_proof",
+      "claim": {
+        "summary": "A formal proof of the weak BSD rank equality for elliptic curves over Q, relating analytic order at s=1 to Mordell–Weil rank under the formalized L-function hypotheses.",
+        "scope": "ComparatorChallenges.BSD is matched to WeierstrassCurve.Affine.Rat.weakBSD in OAI.NumberTheory.BSD.WeakBSD.",
+        "source_reported_status": "The OpenAI/math formalization catalog v0.4 maps BSD.json to OAI.NumberTheory.BSD.WeakBSD and WeierstrassCurve.Affine.Rat.weakBSD. The pinned solution source file contains no sorry placeholder; the corresponding ComparatorChallenges file contains a sorry placeholder by design. The source repository has no build workflow for this project, and transitive dependencies have not yet been independently audited.",
+        "formalization": {
+          "project_path": "lean/",
+          "lean_toolchain": "leanprover/lean4:v4.34.1",
+          "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+          "challenge_module": "ComparatorChallenges.BSD",
+          "solution_module": "OAI.NumberTheory.BSD.WeakBSD",
+          "theorem_names": [
+            "WeierstrassCurve.Affine.Rat.weakBSD"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": false,
+          "source_build_policy": "A downstream VL-MATH audit will check out the exact source commit, use the pinned lake-manifest.json without lake update, run lake exe cache get, build the solution modules, print transitive axioms, and run the Comparator acceptance script with nanoda forced on. Source comparator JSON currently declares enable_nanoda=false. All checks are pending; no source CI result is claimed.",
+          "notes": [
+            "The proof module imports rank-circuit and Euler-product developments; the transitive dependency and axiom closure remain to be audited.",
+            "The source Comparator config permits propext, Quot.sound and Classical.choice, but disables nanoda; the downstream audit will force nanoda on."
+          ],
+          "formalization_catalog_path": "lean/formalization.yaml",
+          "formalization_catalog_version": "v0.4",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
+          "comparator_config": "lean/ComparatorChallenges/BSD.json",
+          "comparator_config_sha": "4cd80d86e09143bf9c226a3ecd0c3e698abeb920",
+          "challenge_file_sha": "c3ea383b41d990a4c104ffecf493d81a6cd90494",
+          "solution_file_sha": "e3dea140c52d7759bedda0b1aade219e1d3ddcc6",
+          "source_paper_title": "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over Q",
+          "source_paper_path": "preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf",
+          "build_status": "pending",
+          "comparator_status": "pending",
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
+        },
+        "limitations": [
+          "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
+          "No transitive axiom report or independent-kernel replay has been captured yet.",
+          "A successful Lean build does not by itself establish that the formal statement faithfully captures every hypothesis and conclusion of the source paper.",
+          "The repository's manuscript collection is research data; formalization status does not imply human mathematical review."
+        ],
+        "relations": [
+          "openai-math-bsd-strong-elliptic-curve",
+          "openai-math-bsd-number-field-abelian-variety",
+          "paperlib-shared-library"
+        ],
+        "next_checks": [
+          "Build the exact solution module at the pinned source commit and Lean toolchain using the pinned lake-manifest.json.",
+          "Run the matching Comparator config with nanoda forced on and preserve its complete logs.",
+          "Capture #print axioms for the solution theorem and fail the audit if sorryAx appears or any axiom exceeds the declared policy.",
+          "Compare the paper statement, Comparator challenge statement and solution theorem, recording any hypothesis or definition translation.",
+          "Map the transitive proof dependency graph, including PaperLib and any megatheorem dependencies."
+        ]
+      }
+    },
+    {
+      "record_id": "openai-math-bsd-strong-elliptic-curve",
+      "kind": "formalization_project",
+      "title": "OpenAI/math: strong Birch–Swinnerton-Dyer theorem for elliptic curves over Q",
+      "source": {
+        "repository": "Kier73/math",
+        "upstream_repository": "openai/math",
+        "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+        "license": "Apache-2.0",
+        "license_scope": "Repository code and Lean formalization files are under the repository Apache-2.0 license. Preprint PDFs are retained as source references; verify their individual reuse terms before redistributing paper text.",
+        "files": [
+          "README.md",
+          "LICENSE",
+          "lean/formalization.yaml",
+          "lean/lean-toolchain",
+          "lean/lakefile.lean",
+          "lean/lake-manifest.json",
+          "lean/ComparatorChallenges/StrongBSD.json",
+          "lean/ComparatorChallenges/StrongBSD.lean",
+          "lean/OAI/NumberTheory/EllipticCurve/BSD/MinimalEquation.lean",
+          "preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf"
+        ]
+      },
+      "evidence_status": "source_reported_machine_checked_proof",
+      "claim": {
+        "summary": "A formal strong BSD theorem for elliptic curves over Q, including the arithmetic rank statement, finiteness of the Tate–Shafarevich group and the leading-coefficient formula.",
+        "scope": "ComparatorChallenges.StrongBSD is matched to OAI.NumberTheory.EllipticCurve.BSD.strong_bsd in OAI.NumberTheory.EllipticCurve.BSD.MinimalEquation.",
+        "source_reported_status": "The OpenAI/math formalization catalog v0.4 maps StrongBSD.json to OAI.NumberTheory.EllipticCurve.BSD.MinimalEquation and OAI.NumberTheory.EllipticCurve.BSD.strong_bsd. The pinned solution source file contains no sorry placeholder; the corresponding ComparatorChallenges file contains a sorry placeholder by design. The source repository has no build workflow for this project, and transitive dependencies have not yet been independently audited.",
+        "formalization": {
+          "project_path": "lean/",
+          "lean_toolchain": "leanprover/lean4:v4.34.1",
+          "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+          "challenge_module": "ComparatorChallenges.StrongBSD",
+          "solution_module": "OAI.NumberTheory.EllipticCurve.BSD.MinimalEquation",
+          "theorem_names": [
+            "OAI.NumberTheory.EllipticCurve.BSD.strong_bsd"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": false,
+          "source_build_policy": "A downstream VL-MATH audit will check out the exact source commit, use the pinned lake-manifest.json without lake update, run lake exe cache get, build the solution modules, print transitive axioms, and run the Comparator acceptance script with nanoda forced on. Source comparator JSON currently declares enable_nanoda=false. All checks are pending; no source CI result is claimed.",
+          "notes": [
+            "The solution module develops height comparison, minimal factors, all-places Tate–Shafarevich finiteness and P6 interpolation; no sorry placeholder occurs in the pinned top-level solution file.",
+            "The catalog also provides an alternate FormalConjectures encoding of the strong BSD statement; that comparator is tracked separately."
+          ],
+          "formalization_catalog_path": "lean/formalization.yaml",
+          "formalization_catalog_version": "v0.4",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
+          "comparator_config": "lean/ComparatorChallenges/StrongBSD.json",
+          "comparator_config_sha": "90c7981233a5b4b653cff573c767acc4f77434d7",
+          "challenge_file_sha": "33ae176bb407cab59ef944c658bd198a4d292b4d",
+          "solution_file_sha": "49828b1e9871925bbe6e785fe4a1fbf4de720889",
+          "source_paper_title": "The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q",
+          "source_paper_path": "preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf",
+          "build_status": "pending",
+          "comparator_status": "pending",
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
+        },
+        "limitations": [
+          "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
+          "No transitive axiom report or independent-kernel replay has been captured yet.",
+          "A successful Lean build does not by itself establish that the formal statement faithfully captures every hypothesis and conclusion of the source paper.",
+          "The repository's manuscript collection is research data; formalization status does not imply human mathematical review."
+        ],
+        "relations": [
+          "openai-math-bsd-weak-elliptic-curve",
+          "openai-math-bsd-number-field-abelian-variety",
+          "openai-math-bsd-formalconjectures-strong",
+          "openai-math-bsd-equivariant-rank",
+          "paperlib-shared-library"
+        ],
+        "next_checks": [
+          "Build the exact solution module at the pinned source commit and Lean toolchain using the pinned lake-manifest.json.",
+          "Run the matching Comparator config with nanoda forced on and preserve its complete logs.",
+          "Capture #print axioms for the solution theorem and fail the audit if sorryAx appears or any axiom exceeds the declared policy.",
+          "Compare the paper statement, Comparator challenge statement and solution theorem, recording any hypothesis or definition translation.",
+          "Map the transitive proof dependency graph, including PaperLib and any megatheorem dependencies."
+        ]
+      }
+    },
+    {
+      "record_id": "openai-math-bsd-number-field-abelian-variety",
+      "kind": "formalization_project",
+      "title": "OpenAI/math: strong Birch–Swinnerton-Dyer theorem for abelian varieties over number fields",
+      "source": {
+        "repository": "Kier73/math",
+        "upstream_repository": "openai/math",
+        "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+        "license": "Apache-2.0",
+        "license_scope": "Repository code and Lean formalization files are under the repository Apache-2.0 license. Preprint PDFs are retained as source references; verify their individual reuse terms before redistributing paper text.",
+        "files": [
+          "README.md",
+          "LICENSE",
+          "lean/formalization.yaml",
+          "lean/lean-toolchain",
+          "lean/lakefile.lean",
+          "lean/lake-manifest.json",
+          "lean/ComparatorChallenges/NumberFieldBSD.json",
+          "lean/ComparatorChallenges/NumberFieldBSD.lean",
+          "lean/OAI/AlgebraicGeometry/AbelianVariety/BirchSwinnertonDyer.lean",
+          "preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf"
+        ]
+      },
+      "evidence_status": "source_reported_machine_checked_proof",
+      "claim": {
+        "summary": "A strong BSD theorem for abelian varieties over number fields, covering finite generation of rational points, finiteness of Tate–Shafarevich groups over finite extensions, arithmetic data, analytic rank equality and the leading-coefficient formula.",
+        "scope": "ComparatorChallenges.NumberFieldBSD is matched to OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer in OAI.AlgebraicGeometry.AbelianVariety.BirchSwinnertonDyer.",
+        "source_reported_status": "The OpenAI/math formalization catalog v0.4 maps NumberFieldBSD.json to OAI.AlgebraicGeometry.AbelianVariety.BirchSwinnertonDyer and OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer. The pinned solution source file contains no sorry placeholder; the corresponding ComparatorChallenges file contains a sorry placeholder by design. The source repository has no build workflow for this project, and transitive dependencies have not yet been independently audited.",
+        "formalization": {
+          "project_path": "lean/",
+          "lean_toolchain": "leanprover/lean4:v4.34.1",
+          "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+          "challenge_module": "ComparatorChallenges.NumberFieldBSD",
+          "solution_module": "OAI.AlgebraicGeometry.AbelianVariety.BirchSwinnertonDyer",
+          "theorem_names": [
+            "OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": false,
+          "source_build_policy": "A downstream VL-MATH audit will check out the exact source commit, use the pinned lake-manifest.json without lake update, run lake exe cache get, build the solution modules, print transitive axioms, and run the Comparator acceptance script with nanoda forced on. Source comparator JSON currently declares enable_nanoda=false. All checks are pending; no source CI result is claimed.",
+          "notes": [
+            "The top-level theorem delegates to BSDSpec.Abelian.strong; its proof chain includes P5/P7 developments, Euler-product comparison, Tate duality and L-function nonvanishing.",
+            "The source proof file contains no sorry placeholder, but its transitive dependency graph and axiom closure have not yet been audited.",
+            "This is the principal general-abelian-variety BSD track and is not automatically identical to the elliptic-curve comparator statements."
+          ],
+          "formalization_catalog_path": "lean/formalization.yaml",
+          "formalization_catalog_version": "v0.4",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
+          "comparator_config": "lean/ComparatorChallenges/NumberFieldBSD.json",
+          "comparator_config_sha": "4ef38c0048aace24057b145f387aeb6a8a604f34",
+          "challenge_file_sha": "9def5259b3d47525b1ad6841790dbe6d875de410",
+          "solution_file_sha": "6b6e662ee941641bf45289dee643b98a0167270e",
+          "source_paper_title": "The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields",
+          "source_paper_path": "preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf",
+          "build_status": "pending",
+          "comparator_status": "pending",
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
+        },
+        "limitations": [
+          "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
+          "No transitive axiom report or independent-kernel replay has been captured yet.",
+          "A successful Lean build does not by itself establish that the formal statement faithfully captures every hypothesis and conclusion of the source paper.",
+          "The repository's manuscript collection is research data; formalization status does not imply human mathematical review."
+        ],
+        "relations": [
+          "openai-math-bsd-weak-elliptic-curve",
+          "openai-math-bsd-strong-elliptic-curve",
+          "openai-math-bsd-equivariant-rank",
+          "paperlib-shared-library",
+          "formal-math-vp-vnp"
+        ],
+        "next_checks": [
+          "Build the exact solution module at the pinned source commit and Lean toolchain using the pinned lake-manifest.json.",
+          "Run the matching Comparator config with nanoda forced on and preserve its complete logs.",
+          "Capture #print axioms for the solution theorem and fail the audit if sorryAx appears or any axiom exceeds the declared policy.",
+          "Compare the paper statement, Comparator challenge statement and solution theorem, recording any hypothesis or definition translation.",
+          "Map the transitive proof dependency graph, including PaperLib and any megatheorem dependencies."
+        ]
+      }
+    },
+    {
+      "record_id": "openai-math-bsd-formalconjectures-strong",
+      "kind": "formalization_project",
+      "title": "OpenAI/math: FormalConjectures encoding of strong BSD over Q",
+      "source": {
+        "repository": "Kier73/math",
+        "upstream_repository": "openai/math",
+        "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+        "license": "Apache-2.0",
+        "license_scope": "Repository code and Lean formalization files are under the repository Apache-2.0 license. Preprint PDFs are retained as source references; verify their individual reuse terms before redistributing paper text.",
+        "files": [
+          "README.md",
+          "LICENSE",
+          "lean/formalization.yaml",
+          "lean/lean-toolchain",
+          "lean/lakefile.lean",
+          "lean/lake-manifest.json",
+          "lean/ComparatorChallenges/FCStrongBSD.json",
+          "lean/ComparatorChallenges/FCStrongBSD.lean",
+          "lean/OAI/NumberTheory/EllipticCurve/BSD/FormalConjectures.lean",
+          "preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf"
+        ]
+      },
+      "evidence_status": "source_reported_machine_checked_proof",
+      "claim": {
+        "summary": "An alternate formalization of the strong BSD theorem over Q using the FormalConjectures statement, matched to a separate comparator challenge.",
+        "scope": "ComparatorChallenges.FCStrongBSD is matched to WeierstrassCurve.Affine.Rat.strongBSD in OAI.NumberTheory.EllipticCurve.BSD.FormalConjectures.",
+        "source_reported_status": "The OpenAI/math formalization catalog v0.4 maps FCStrongBSD.json to OAI.NumberTheory.EllipticCurve.BSD.FormalConjectures and WeierstrassCurve.Affine.Rat.strongBSD. The pinned solution source file contains no sorry placeholder; the corresponding ComparatorChallenges file contains a sorry placeholder by design. The source repository has no build workflow for this project, and transitive dependencies have not yet been independently audited.",
+        "formalization": {
+          "project_path": "lean/",
+          "lean_toolchain": "leanprover/lean4:v4.34.1",
+          "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+          "challenge_module": "ComparatorChallenges.FCStrongBSD",
+          "solution_module": "OAI.NumberTheory.EllipticCurve.BSD.FormalConjectures",
+          "theorem_names": [
+            "WeierstrassCurve.Affine.Rat.strongBSD"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": false,
+          "source_build_policy": "A downstream VL-MATH audit will check out the exact source commit, use the pinned lake-manifest.json without lake update, run lake exe cache get, build the solution modules, print transitive axioms, and run the Comparator acceptance script with nanoda forced on. Source comparator JSON currently declares enable_nanoda=false. All checks are pending; no source CI result is claimed.",
+          "notes": [
+            "This is an alternate FormalConjectures-facing statement/solution route, not an independent mathematical result from the MinimalEquation strong BSD theorem.",
+            "The Comparator challenge file contains a sorry placeholder by design; the solution module contains the proof candidate."
+          ],
+          "formalization_catalog_path": "lean/formalization.yaml",
+          "formalization_catalog_version": "v0.4",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
+          "comparator_config": "lean/ComparatorChallenges/FCStrongBSD.json",
+          "comparator_config_sha": "deb167e064f81c6e1b7f468677adcfd4744fa0cd",
+          "challenge_file_sha": "8e8fb579779532b81b3d2144a49ec14d38d9b9c5",
+          "solution_file_sha": "c81cd58ead35364b0967d7ced98da51fb6145042",
+          "source_paper_title": "The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q",
+          "source_paper_path": "preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf",
+          "build_status": "pending",
+          "comparator_status": "pending",
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
+        },
+        "limitations": [
+          "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
+          "No transitive axiom report or independent-kernel replay has been captured yet.",
+          "A successful Lean build does not by itself establish that the formal statement faithfully captures every hypothesis and conclusion of the source paper.",
+          "The repository's manuscript collection is research data; formalization status does not imply human mathematical review."
+        ],
+        "relations": [
+          "openai-math-bsd-strong-elliptic-curve",
+          "paperlib-shared-library"
+        ],
+        "next_checks": [
+          "Build the exact solution module at the pinned source commit and Lean toolchain using the pinned lake-manifest.json.",
+          "Run the matching Comparator config with nanoda forced on and preserve its complete logs.",
+          "Capture #print axioms for the solution theorem and fail the audit if sorryAx appears or any axiom exceeds the declared policy.",
+          "Compare the paper statement, Comparator challenge statement and solution theorem, recording any hypothesis or definition translation.",
+          "Map the transitive proof dependency graph, including PaperLib and any megatheorem dependencies."
+        ]
+      }
+    },
+    {
+      "record_id": "openai-math-bsd-equivariant-rank",
+      "kind": "formalization_project",
+      "title": "OpenAI/math: equivariant BSD rank theorem for Artin twists",
+      "source": {
+        "repository": "Kier73/math",
+        "upstream_repository": "openai/math",
+        "commit": "0364b3e06d1c3b91010358658966a9ae79491f15",
+        "license": "Apache-2.0",
+        "license_scope": "Repository code and Lean formalization files are under the repository Apache-2.0 license. Preprint PDFs are retained as source references; verify their individual reuse terms before redistributing paper text.",
+        "files": [
+          "README.md",
+          "LICENSE",
+          "lean/formalization.yaml",
+          "lean/lean-toolchain",
+          "lean/lakefile.lean",
+          "lean/lake-manifest.json",
+          "lean/ComparatorChallenges/EquivariantBSDRank.json",
+          "lean/ComparatorChallenges/EquivariantBSDRank.lean",
+          "lean/OAI/NumberTheory/BirchSwinnertonDyer/EquivariantBSDRank.lean",
+          "preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf"
+        ]
+      },
+      "evidence_status": "source_reported_machine_checked_proof",
+      "claim": {
+        "summary": "A formal equivariant BSD rank statement for Artin twists, extending the BSD family beyond the non-equivariant rank formula.",
+        "scope": "ComparatorChallenges.EquivariantBSDRank is matched to OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank.",
+        "source_reported_status": "The OpenAI/math formalization catalog v0.4 maps EquivariantBSDRank.json to OAI.NumberTheory.BirchSwinnertonDyer.EquivariantBSDRank and OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank. The pinned solution source file contains no sorry placeholder; the corresponding ComparatorChallenges file contains a sorry placeholder by design. The source repository has no build workflow for this project, and transitive dependencies have not yet been independently audited.",
+        "formalization": {
+          "project_path": "lean/",
+          "lean_toolchain": "leanprover/lean4:v4.34.1",
+          "mathlib_revision": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+          "challenge_module": "ComparatorChallenges.EquivariantBSDRank",
+          "solution_module": "OAI.NumberTheory.BirchSwinnertonDyer.EquivariantBSDRank",
+          "theorem_names": [
+            "OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.P7.equivariant_bsd_rank"
+          ],
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "independent_kernel": false,
+          "source_build_policy": "A downstream VL-MATH audit will check out the exact source commit, use the pinned lake-manifest.json without lake update, run lake exe cache get, build the solution modules, print transitive axioms, and run the Comparator acceptance script with nanoda forced on. Source comparator JSON currently declares enable_nanoda=false. All checks are pending; no source CI result is claimed.",
+          "notes": [
+            "This is a distinct equivariant rank extension, not simply another encoding of the classical elliptic-curve BSD theorem.",
+            "The proof source contains no sorry placeholder; the transitive dependency and axiom closure remain pending."
+          ],
+          "formalization_catalog_path": "lean/formalization.yaml",
+          "formalization_catalog_version": "v0.4",
+          "formalization_catalog_sha": "326f0583796c0e44be9bb0380703565c15d42566",
+          "lakefile_sha": "9261f4c4edd39f4b4633c8a965a2bcabddd0b2b1",
+          "lake_manifest_sha": "96a8aea368379c8c445bd622c6b98fde7659f45e",
+          "comparator_config": "lean/ComparatorChallenges/EquivariantBSDRank.json",
+          "comparator_config_sha": "44d9fa1fc54576f18f4decdb69d071dac94f13d6",
+          "challenge_file_sha": "092df1c8eb2248dffa1cfb6904a50cd6aa26552c",
+          "solution_file_sha": "c3e177a434d6921f1e5ba397062034d1932062df",
+          "source_paper_title": "Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture",
+          "source_paper_path": "preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf",
+          "build_status": "pending",
+          "comparator_status": "pending",
+          "axiom_audit_status": "pending",
+          "lean_toolchain_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
+        },
+        "limitations": [
+          "The Comparator challenge file contains a sorry placeholder by design; the solution module is the proof candidate and must be checked independently.",
+          "No transitive axiom report or independent-kernel replay has been captured yet.",
+          "A successful Lean build does not by itself establish that the formal statement faithfully captures every hypothesis and conclusion of the source paper.",
+          "The repository's manuscript collection is research data; formalization status does not imply human mathematical review."
+        ],
+        "relations": [
+          "openai-math-bsd-number-field-abelian-variety",
+          "openai-math-bsd-strong-elliptic-curve",
+          "paperlib-shared-library"
+        ],
+        "next_checks": [
+          "Build the exact solution module at the pinned source commit and Lean toolchain using the pinned lake-manifest.json.",
+          "Run the matching Comparator config with nanoda forced on and preserve its complete logs.",
+          "Capture #print axioms for the solution theorem and fail the audit if sorryAx appears or any axiom exceeds the declared policy.",
+          "Compare the paper statement, Comparator challenge statement and solution theorem, recording any hypothesis or definition translation.",
+          "Map the transitive proof dependency graph, including PaperLib and any megatheorem dependencies."
+        ]
+      }
+    }
+  ]
+}
