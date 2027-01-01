@@ -42,3 +42,19 @@ Next steps:
 4. connect a verified finite transition system to the VGI interpreter contract;
 5. investigate finite spectral invariants with explicit separation and
    stability hypotheses.
+
+
+## Spectral moment invariance under state relabeling
+
+The Lean module now defines finite-horizon fixed-point sets for an endomap and
+proves that conjugating the map by a state-space equivalence induces an
+equivalence of those fixed-point sets at every horizon. Consequently, their
+finite cardinalities are equal.
+
+For a functional graph, these cardinalities are the exact trace moments
+\(\operatorname{tr}(A^k)\). Thus the trace-moment sequence is invariant under
+renaming/relabeling states. This formalizes one of the key empirical tests in
+the E-CPU implementation.
+
+The theorem does not assert that the trace sequence uniquely identifies the
+map. It identifies a relabeling-invariant structural summary.
