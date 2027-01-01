@@ -213,11 +213,11 @@ theorem joint_injective_iff_right_of_factor
 
 /-- First one-bit observer: the high bit of a two-bit state address. -/
 def highBitObserver (x : Fin 4) : Fin 2 :=
-  ⟨x.val / 2, by omega⟩
+  ⟨x.val / 2, by have hx := x.isLt; omega⟩
 
 /-- Second one-bit observer: the low bit of a two-bit state address. -/
 def lowBitObserver (x : Fin 4) : Fin 2 :=
-  ⟨x.val % 2, by omega⟩
+  ⟨x.val % 2, by have hx := x.isLt; omega⟩
 
 /-- Neither one-bit observer identifies all four states. -/
 theorem highBitObserver_not_injective :
@@ -244,6 +244,8 @@ theorem two_bit_joint_observation_injective :
   apply Fin.ext
   have hhigh' := congrArg Fin.val hhigh
   have hlow' := congrArg Fin.val hlow
+  have hx := x.isLt
+  have hy := y.isLt
   omega
 
 end VLMath.RelationalObservation
