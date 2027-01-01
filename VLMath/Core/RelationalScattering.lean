@@ -128,7 +128,7 @@ def conjugateFixedPoints {α β : Type*} (e : α ≃ β) (f : α → α) (n : Na
 /-- Exact fixed-point counts, hence functional-graph trace moments, are invariant under state relabeling. -/
 theorem fixedPointCount_conjugate {α β : Type*} [Fintype α] [Fintype β]
     (e : α ≃ β) (f : α → α) (n : Nat)
-    [Fintype (fixedPoints f n)] [Fintype (fixedPoints (conjugate e f) n) :
+    [Fintype (fixedPoints f n)] [Fintype (fixedPoints (conjugate e f) n)] :
     Fintype.card (fixedPoints f n) =
       Fintype.card (fixedPoints (conjugate e f) n) := by
   exact Fintype.card_congr (conjugateFixedPoints e f n)
