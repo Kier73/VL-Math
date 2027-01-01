@@ -102,6 +102,12 @@ theorem conjugate_iterate {α β : Type*} (e : α ≃ β) (f : α → α) (n : N
 def fixedPoints {α : Type*} (f : α → α) (n : Nat) :=
   {x : α // iterateMap f n x = x}
 
+/-- Finite Grounds induce finite fixed-point subtypes at every horizon. -/
+noncomputable instance fixedPointsFintype {α : Type*} [Fintype α]
+    (f : α → α) (n : Nat) : Fintype (fixedPoints f n) :=
+  Fintype.ofInjective (fun x : fixedPoints f n => x.1)
+    (by intro x y h; exact Subtype.ext h)
+
 /-- Conjugate Grounds have equivalent fixed-point sets at every horizon. -/
 def conjugateFixedPoints {α β : Type*} (e : α ≃ β) (f : α → α) (n : Nat) :
     fixedPoints f n ≃ fixedPoints (conjugate e f) n where
@@ -130,11 +136,6 @@ theorem fixedPointCount_conjugate {α β : Type*} [Fintype α] [Fintype β]
     (e : α ≃ β) (f : α → α) (n : Nat) :
     Fintype.card (fixedPoints f n) =
       Fintype.card (fixedPoints (conjugate e f) n) := by
-  classical
-  letI : Fintype (fixedPoints f n) :=
-    Fintype.ofFinite (fixedPoints f n)
-  letI : Fintype (fixedPoints (conjugate e f) n) :=
-    Fintype.ofFinite (fixedPoints (conjugate e f) n)
   exact Fintype.card_congr (conjugateFixedPoints e f n)
 
 
@@ -245,9 +246,11 @@ theorem lowBitObserver_not_injective :
 /-- Their joint observation recovers the complete two-bit state address. -/
 theorem two_bit_joint_observation_injective :
     Function.Injective (jointObservation highBitObserver lowBitObserver) := by
-  apply joint_injective_iff.mp
+  apply (joint_injective_iff highBitObserver lowBitObserver).2
   intro x y hhigh hlow
   apply Fin.ext
   have hhigh' := congrArg Fin.val hhigh
   have hlow' := congrArg Fin.val hlow
   omega
+
+end VLMath.RelationalObservation
