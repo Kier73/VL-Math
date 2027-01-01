@@ -76,3 +76,56 @@ theorem finite_path_identity_right {n : Nat} (f : FinitePath n) :
   compose_identity_right f
 
 end VLMath.RelationalScattering
+
+
+/-- Iterate a transition map by composing one additional stage on the left. -/
+def iterateMap {α : Type*} (f : α → α) : Nat → α → α
+  | 0 => id
+  | n + 1 => f ∘ iterateMap f n
+
+/-- Relabel a Ground by an equivalence, transporting a transition map. -/
+def conjugate {α β : Type*} (e : α ≃ β) (f : α → α) : β → β :=
+  fun y => e (f (e.symm y))
+
+theorem conjugate_iterate {α β : Type*} (e : α ≃ β) (f : α → α) (n : Nat) :
+    iterateMap (conjugate e f) n =
+      fun y => e (iterateMap f n (e.symm y)) := by
+  induction n with
+  | zero =>
+      funext y
+      rfl
+  | succ n ih =>
+      funext y
+      simp [iterateMap, conjugate, ih]
+
+/-- The states fixed after n transitions, as a finite subtype when α is finite. -/
+def fixedPoints {α : Type*} (f : α → α) (n : Nat) :=
+  {x : α // iterateMap f n x = x}
+
+/-- Conjugate Grounds have equivalent fixed-point sets at every horizon. -/
+def conjugateFixedPoints {α β : Type*} (e : α ≃ β) (f : α → α) (n : Nat) :
+    fixedPoints f n ≃ fixedPoints (conjugate e f) n where
+  toFun x := by
+    refine ⟨e x.1, ?_⟩
+    change iterateMap (conjugate e f) n (e x.1) = e x.1
+    rw [conjugate_iterate]
+    simp [x.2]
+  invFun y := by
+    refine ⟨e.symm y.1, ?_⟩
+    change iterateMap f n (e.symm y.1) = e.symm y.1
+    have h := congrArg e.symm y.2
+    rw [conjugate_iterate] at h
+    simpa using h
+  left_inv := by
+    intro x
+    simp
+  right_inv := by
+    intro y
+    simp
+
+/-- Exact fixed-point counts, hence functional-graph trace moments, are invariant under state relabeling. -/
+theorem fixedPointCount_conjugate {α β : Type*} [Fintype α] [Fintype β]
+    (e : α ≃ β) (f : α → α) (n : Nat) :
+    Fintype.card (fixedPoints f n) =
+      Fintype.card (fixedPoints (conjugate e f) n) :=
+  Fintype.card_congr (conjugateFixedPoints e f n)
