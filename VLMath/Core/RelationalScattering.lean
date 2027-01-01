@@ -129,3 +129,56 @@ theorem fixedPointCount_conjugate {α β : Type*} [Fintype α] [Fintype β]
     Fintype.card (fixedPoints f n) =
       Fintype.card (fixedPoints (conjugate e f) n) :=
   Fintype.card_congr (conjugateFixedPoints e f n)
+
+
+namespace VLMath.RelationalObservation
+
+variable {α β γ : Type*}
+
+/-- Joint observation retains both observer symbols for each Ground state. -/
+def jointObservation (left : α → β) (right : α → γ) : α → β × γ :=
+  fun x => (left x, right x)
+
+/-- A distinction made by either observer survives the joint observation. -/
+theorem joint_distinguishes_left
+    (left : α → β) (right : α → γ) {x y : α}
+    (h : left x ≠ left y) :
+    jointObservation left right x ≠ jointObservation left right y := by
+  intro pair_eq
+  exact h (congrArg Prod.fst pair_eq)
+
+/-- Joint observation is injective exactly when the two observers jointly
+    separate every pair of distinct Ground states. -/
+theorem joint_injective_iff
+    (left : α → β) (right : α → γ) :
+    Function.Injective (jointObservation left right) ↔
+      ∀ x y, left x = left y → right x = right y → x = y := by
+  constructor
+  · intro h x y hleft hright
+    apply h
+    simp [jointObservation, hleft, hright]
+  · intro h x y hpair
+    apply h x y
+    · exact congrArg Prod.fst hpair
+    · exact congrArg Prod.snd hpair
+
+/-- If one observer already identifies every state, adding another observer
+    cannot destroy that injectivity. -/
+theorem joint_injective_of_left
+    (left : α → β) (right : α → γ)
+    (hleft : Function.Injective left) :
+    Function.Injective (jointObservation left right) := by
+  intro x y hpair
+  apply hleft
+  exact congrArg Prod.fst hpair
+
+/-- Symmetric injectivity result for the right observer. -/
+theorem joint_injective_of_right
+    (left : α → β) (right : α → γ)
+    (hright : Function.Injective right) :
+    Function.Injective (jointObservation left right) := by
+  intro x y hpair
+  apply hright
+  exact congrArg Prod.snd hpair
+
+end VLMath.RelationalObservation
