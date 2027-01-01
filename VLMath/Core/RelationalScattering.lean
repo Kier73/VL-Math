@@ -113,22 +113,25 @@ def conjugateFixedPoints {α β : Type*} (e : α ≃ β) (f : α → α) (n : Na
   invFun y := by
     refine ⟨e.symm y.1, ?_⟩
     change iterateMap f n (e.symm y.1) = e.symm y.1
-    have h := congrArg e.symm y.2
-    rw [conjugate_iterate] at h
-    simpa using h
+    have hy : e (iterateMap f n (e.symm y.1)) = e (e.symm y.1) := by
+      simpa [conjugate_iterate] using y.2
+    exact e.injective hy
   left_inv := by
     intro x
+    apply Subtype.ext
     simp
   right_inv := by
     intro y
+    apply Subtype.ext
     simp
 
 /-- Exact fixed-point counts, hence functional-graph trace moments, are invariant under state relabeling. -/
 theorem fixedPointCount_conjugate {α β : Type*} [Fintype α] [Fintype β]
     (e : α ≃ β) (f : α → α) (n : Nat) :
     Fintype.card (fixedPoints f n) =
-      Fintype.card (fixedPoints (conjugate e f) n) :=
-  Fintype.card_congr (conjugateFixedPoints e f n)
+      Fintype.card (fixedPoints (conjugate e f) n) := by
+  classical
+  exact Fintype.card_congr (conjugateFixedPoints e f n)
 
 
 namespace VLMath.RelationalObservation
