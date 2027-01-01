@@ -135,7 +135,7 @@
     "created_at": "2026-12-29T21:00:00Z",
     "created_by": "Kier73 <kier73research@gmail.com>",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "caf5ca65e7ab3228eb85482cd602d73d4f70332e58f13595af48514038e399a2",
+    "envelope_sha256": "433374bcdd41fc9ed86cee480677a5c82c1dff14f0c7890749b019fe70619649",
     "lineage_kind": "atomic_peer",
     "parent_capabilities": [],
     "source_revision": "dd69b00cea05af730057312468e525fede0e7154",
@@ -156,6 +156,68 @@
   "source_revision": "dd69b00cea05af730057312468e525fede0e7154",
   "verification_evidence": {
     "checks_passed": 1,
+    "cross_repository_handoffs": [
+      {
+        "consumer_artifact_sha256": "26d05cbdab81c64f067491484e8c6d6dd1a43e81b46cf39ec6fd27b78210570d",
+        "consumer_identity": "vl-math.lrat-lean-compiler",
+        "consumer_repository": "Kier73/VL-Math",
+        "consumer_revision": "dd69b00cea05af730057312468e525fede0e7154",
+        "edge_kind": "CONTRACT_COMPATIBILITY",
+        "evidence_id": "pnp-vl64-vlmath-53163877425",
+        "evidence_status": "verified",
+        "matched_fields": [
+          "dimacs_cnf",
+          "lrat_proof"
+        ],
+        "preserved_invariants": [
+          "cnf_sha256",
+          "lrat_sha256",
+          "independent_vl64_verification",
+          "lean_kernel_verified"
+        ],
+        "provider_artifact_sha256": "582a1a81da7a84cdc368d5e5dd705c911625ea17413c86b68fda99f13030ad02",
+        "provider_identity": "pnp.proof-emitting-cascade",
+        "provider_repository": "Kier73/P-NP",
+        "provider_revision": "68defbbb4d2c1e1cc2ba9ebe9dcc2aeebedd23a9",
+        "schema": "vl.contract.v1",
+        "test_case": "PNPToVLMathKernelHandoffTests.test_pnp_cascade_proof_becomes_kernel_checked_lean_theorem",
+        "test_suite": "tools/test_algosolve_handoff.py",
+        "workflow_run_conclusion": "success",
+        "workflow_run_id": 53163877425,
+        "workflow_run_repository": "Kier73/VL-Math",
+        "workflow_run_url": "https://github.com/Kier73/VL-Math/actions/runs/53163877425"
+      },
+      {
+        "consumer_artifact_sha256": "26d05cbdab81c64f067491484e8c6d6dd1a43e81b46cf39ec6fd27b78210570d",
+        "consumer_identity": "vl-math.lrat-lean-compiler",
+        "consumer_repository": "Kier73/VL-Math",
+        "consumer_revision": "dd69b00cea05af730057312468e525fede0e7154",
+        "edge_kind": "CONTRACT_COMPATIBILITY",
+        "evidence_id": "algosolve-vlmath-53163877425",
+        "evidence_status": "verified",
+        "matched_fields": [
+          "dimacs_cnf",
+          "lrat_proof"
+        ],
+        "preserved_invariants": [
+          "cnf_sha256",
+          "lrat_sha256",
+          "independent_vl64_verification",
+          "lean_kernel_verified"
+        ],
+        "provider_artifact_sha256": "1fcd8ca5cdcbe88d67140e126cf0da120fc8d6c3543fc24ea03d7204f1d25475",
+        "provider_identity": "algosolve.lrat-symbreak-proof-factory",
+        "provider_repository": "Kier73/Algosolve",
+        "provider_revision": "34f9d01003ed013f133c20d112584e8500d18a49",
+        "schema": "vl.contract.v1",
+        "test_case": "AlgosolveToVLMathKernelHandoffTests.test_native_lrat_proof_becomes_kernel_checked_lean_theorem",
+        "test_suite": "tools/test_algosolve_handoff.py",
+        "workflow_run_conclusion": "success",
+        "workflow_run_id": 53163877425,
+        "workflow_run_repository": "Kier73/VL-Math",
+        "workflow_run_url": "https://github.com/Kier73/VL-Math/actions/runs/53163877425"
+      }
+    ],
     "evidence_digest": "2a0e013bba56f97515b68df75c905f46611a79b055fd568fc6fbcec9a96686e1",
     "failed_count": 0,
     "passed": true,
