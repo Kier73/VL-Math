@@ -204,7 +204,10 @@ theorem joint_injective_iff_right_of_factor
   rcases factor with ⟨g, hg⟩
   constructor
   · intro hj x y hright
-    have hleft : left x = left y := by rw [hg, hright]
+    have hleft : left x = left y := by
+      rw [hg]
+      change g (right x) = g (right y)
+      exact congrArg g hright
     apply hj
     exact Prod.ext hleft hright
   · intro hr x y hpair
@@ -242,8 +245,10 @@ theorem two_bit_joint_observation_injective :
   apply (joint_injective_iff highBitObserver lowBitObserver).2
   intro x y hhigh hlow
   apply Fin.ext
-  have hhigh' := congrArg Fin.val hhigh
-  have hlow' := congrArg Fin.val hlow
+  have hhigh' : x.val / 2 = y.val / 2 := by
+    simpa [highBitObserver] using congrArg Fin.val hhigh
+  have hlow' : x.val % 2 = y.val % 2 := by
+    simpa [lowBitObserver] using congrArg Fin.val hlow
   have hx := x.isLt
   have hy := y.isLt
   omega
