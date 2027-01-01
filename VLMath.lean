@@ -97,3 +97,4 @@ import VLMath.Core.LRATExtendedResolution
 import VLMath.Examples.LRATExtendedResolution
 import VLMath.Core.LRATTreeBridge
 import VLMath.Examples.AutoCompiledCombinatorialCerts
+import VLMath.Core.RelationalScattering
