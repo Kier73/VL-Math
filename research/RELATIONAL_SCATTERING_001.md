@@ -58,3 +58,26 @@ the E-CPU implementation.
 
 The theorem does not assert that the trace sequence uniquely identifies the
 map. It identifies a relabeling-invariant structural summary.
+
+
+## Joint-observer separation and redundancy
+
+For observers \(a:X\to A\) and \(b:X\to B\), define
+\(J(x)=(a(x),b(x))\). The Lean development proves that \(J\) is injective
+exactly when every pair of states that agrees under both observers is equal.
+A distinction made by either observer survives the joint map.
+
+It also proves a redundancy criterion: if \(a=g\circ b\), then adding \(a\)
+to \(b\) creates no new distinctions; the joint map is injective exactly
+when \(b\) already is. This gives a formal criterion for eliminating
+communication paths whose observations factor through stronger paths.
+
+The concrete four-state example uses the high and low bit maps
+\(a(x)=\lfloor x/2\rfloor\) and \(b(x)=x\bmod 2\) on \(\mathrm{Fin}(4)\).
+Each observer separately is non-injective, but their joint map is injective.
+The result is proved in Lean, not merely checked by a test fixture.
+
+The fixed-point-set conjugacy theorem establishes an equivalence of
+finite-horizon periodic-state subtypes under Ground relabeling. The
+cardinality theorem is stated with explicit finite instances for the
+subtypes, avoiding any unverified automatic finiteness inference.
