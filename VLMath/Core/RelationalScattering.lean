@@ -189,3 +189,29 @@ theorem joint_injective_of_right
   exact congrArg Prod.snd hpair
 
 end VLMath.RelationalObservation
+
+
+/-- Symmetric form: a distinction made by the right observer survives the join. -/
+theorem joint_distinguishes_right
+    (left : α → β) (right : α → γ) {x y : α}
+    (h : right x ≠ right y) :
+    jointObservation left right x ≠ jointObservation left right y := by
+  intro pair_eq
+  exact h (congrArg Prod.snd pair_eq)
+
+/-- If one observer factors through another, it contributes no new state
+    distinctions: the joint map is injective exactly when the stronger
+    observer is injective. -/
+theorem joint_injective_iff_right_of_factor
+    (left : α → β) (right : α → γ)
+    (factor : ∃ g : γ → β, left = g ∘ right) :
+    Function.Injective (jointObservation left right) ↔
+      Function.Injective right := by
+  rcases factor with ⟨g, hg⟩
+  constructor
+  · intro hj x y hright
+    have hleft : left x = left y := by rw [hg, hright]
+    apply hj
+    exact Prod.ext hleft hright
+  · intro hr x y hpair
+    exact hr (congrArg Prod.snd hpair)
