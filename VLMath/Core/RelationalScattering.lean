@@ -131,8 +131,12 @@ theorem fixedPointCount_conjugate {α β : Type*} [Fintype α] [Fintype β]
     Fintype.card (fixedPoints f n) =
       Fintype.card (fixedPoints (conjugate e f) n) := by
   classical
-  letI : Fintype (fixedPoints f n) := Fintype.ofFinite _
-  letI : Fintype (fixedPoints (conjugate e f) n) := Fintype.ofFinite _
+  letI : Fintype (fixedPoints f n) :=
+    Fintype.ofInjective (fun x : fixedPoints f n => x.1)
+      (by intro x y h; exact Subtype.ext h)
+  letI : Fintype (fixedPoints (conjugate e f) n) :=
+    Fintype.ofInjective (fun x : fixedPoints (conjugate e f) n => x.1)
+      (by intro x y h; exact Subtype.ext h)
   exact Fintype.card_congr (conjugateFixedPoints e f n)
 
 
