@@ -102,12 +102,6 @@ theorem conjugate_iterate {α β : Type*} (e : α ≃ β) (f : α → α) (n : N
 def fixedPoints {α : Type*} (f : α → α) (n : Nat) :=
   {x : α // iterateMap f n x = x}
 
-/-- Finite Grounds induce finite fixed-point subtypes at every horizon. -/
-noncomputable instance fixedPointsFintype {α : Type*} [Fintype α]
-    (f : α → α) (n : Nat) : Fintype (fixedPoints f n) :=
-  Fintype.ofInjective (fun x : fixedPoints f n => x.1)
-    (by intro x y h; exact Subtype.ext h)
-
 /-- Conjugate Grounds have equivalent fixed-point sets at every horizon. -/
 def conjugateFixedPoints {α β : Type*} (e : α ≃ β) (f : α → α) (n : Nat) :
     fixedPoints f n ≃ fixedPoints (conjugate e f) n where
@@ -133,6 +127,7 @@ def conjugateFixedPoints {α β : Type*} (e : α ≃ β) (f : α → α) (n : Na
 
 /-- Exact fixed-point counts, hence functional-graph trace moments, are invariant under state relabeling. -/
 theorem fixedPointCount_conjugate {α β : Type*} [Fintype α] [Fintype β]
+    [Fintype (fixedPoints f n)] [Fintype (fixedPoints (conjugate e f) n)]
     (e : α ≃ β) (f : α → α) (n : Nat) :
     Fintype.card (fixedPoints f n) =
       Fintype.card (fixedPoints (conjugate e f) n) := by
@@ -188,8 +183,6 @@ theorem joint_injective_of_right
   intro x y hpair
   apply hright
   exact congrArg Prod.snd hpair
-
-end VLMath.RelationalObservation
 
 
 /-- Symmetric form: a distinction made by the right observer survives the join. -/
