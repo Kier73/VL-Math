@@ -93,7 +93,7 @@ theorem conjugate_iterate {α β : Type*} (e : α ≃ β) (f : α → α) (n : N
   induction n with
   | zero =>
       funext y
-      rfl
+      simp [iterateMap]
   | succ n ih =>
       funext y
       simp [iterateMap, conjugate, ih]
