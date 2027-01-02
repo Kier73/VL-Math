@@ -31,8 +31,9 @@ for _path in (_REPO_ROOT, PNP_ADAPTERS, VL64_SRC, ALGOSOLVE_ROOT):
 
 from algosolve.lrat_proof_factory import run_capability_proof_factory
 from proof_emitting_cascade import run_capability_proof_cascade
-from tools.compile_lrat_to_lean import run_capability_lrat_lean_compiler
 from vld64.micro_proof import verify_lrat as vl64_verify_lrat
+
+from tools.compile_lrat_to_lean import run_capability_lrat_lean_compiler
 
 
 class AlgosolveToVLMathKernelHandoffTests(unittest.TestCase):
