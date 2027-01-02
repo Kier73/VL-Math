@@ -7,17 +7,32 @@ import sys
 import unittest
 from pathlib import Path
 
-PNP_ADAPTERS = Path(os.environ.get("PNP_ADAPTERS_DIR", str(Path(__file__).resolve().parents[1] / "P-NP-main" / "adapters")))
-VL64_SRC = Path(os.environ.get("VL64_SRC", str(Path(__file__).resolve().parents[1] / "VL-64-main" / "src")))
-for _path in (PNP_ADAPTERS, VL64_SRC):
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _resolve_peer_dir(env_var: str, rel_parts: tuple[str, ...]) -> Path:
+    raw = os.environ.get(env_var)
+    if raw:
+        return Path(raw).resolve()
+    for base in (_WORKSPACE_ROOT, _REPO_ROOT):
+        cand = base.joinpath(*rel_parts)
+        if cand.is_dir():
+            return cand
+    return _WORKSPACE_ROOT.joinpath(*rel_parts)
+
+
+PNP_ADAPTERS = _resolve_peer_dir("PNP_ADAPTERS_DIR", ("P-NP-main", "adapters"))
+VL64_SRC = _resolve_peer_dir("VL64_SRC", ("VL-64-main", "src"))
+ALGOSOLVE_ROOT = _resolve_peer_dir("ALGOSOLVE_DIR", ("algosolve",))
+for _path in (_REPO_ROOT, PNP_ADAPTERS, VL64_SRC, ALGOSOLVE_ROOT):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 
-from proof_emitting_cascade import run_capability_proof_cascade
-from vld64.micro_proof import verify_lrat as vl64_verify_lrat
-
 from algosolve.lrat_proof_factory import run_capability_proof_factory
+from proof_emitting_cascade import run_capability_proof_cascade
 from tools.compile_lrat_to_lean import run_capability_lrat_lean_compiler
+from vld64.micro_proof import verify_lrat as vl64_verify_lrat
 
 
 class AlgosolveToVLMathKernelHandoffTests(unittest.TestCase):
